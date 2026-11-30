@@ -27,7 +27,7 @@
 <body>
   <main>
     <h1>ISPROJECTS Portal</h1>
-    <p id="status" role="status" aria-live="polite">Reading the current portal address…</p>
+    <p id="status" role="status" aria-live="polite">Connecting to the current ISProjects portal…</p>
     <button id="retry" type="button" onclick="openPortal()">Try again</button>
   </main>
   <script>
@@ -39,7 +39,7 @@
       const status = document.getElementById("status");
       const retry = document.getElementById("retry");
       retry.style.display = "none";
-      status.textContent = "Reading the current portal address…";
+      status.textContent = "Connecting to the current ISProjects portal…";
 
       try {
         // Read the public GitHub text file; no GitHub token is needed.
@@ -66,8 +66,24 @@
           throw new Error("Line 1 must be a valid HTTPS trycloudflare.com URL.");
         }
 
-        // Preserve the existing ISProjects route.
-        window.location.replace(parsed.origin + "/isprojects");
+        // Permanent vehicle QR links use:
+        // launcher.html?vehicle=VEHICLE_ID
+        // The vehicle ID is forwarded to the current Cloudflare portal.
+        const params = new URLSearchParams(window.location.search);
+        const vehicleId = (params.get("vehicle") || "").trim();
+
+        let destination;
+        if (vehicleId) {
+          // Open the vehicle reservation page and preserve its vehicle selector.
+          const target = new URL("/car-monitoring.html", parsed.origin);
+          target.searchParams.set("vehicle", vehicleId);
+          destination = target.toString();
+        } else {
+          // Keep the original default behavior for ordinary portal access.
+          destination = new URL("/isprojects", parsed.origin).toString();
+        }
+
+        window.location.replace(destination);
       } catch (error) {
         status.textContent =
           "Unable to read the first line of the GitHub URL file. Check that the repository is public " +
@@ -79,5 +95,6 @@
 
     openPortal();
   </script>
+<script src="/isprojects-global-ui.js" defer></script>
 </body>
 </html>
