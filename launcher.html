@@ -4,32 +4,170 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>ISPROJECTS Portal</title>
+  <meta name="theme-color" content="#68172b">
+  <title>ISProjects | Secure Portal Gateway</title>
   <style>
+    :root {
+      color-scheme: light;
+      --maroon: #68172b;
+      --maroon-deep: #42101e;
+      --ink: #20242d;
+      --muted: #697180;
+      --line: #e8e9ed;
+      --canvas: #f5f6f8;
+      --danger: #a92335;
+    }
+    * { box-sizing: border-box; }
     body {
       margin: 0; min-height: 100vh; display: grid; place-items: center;
-      background: #f3f5f8; color: #1f2937;
-      font-family: Arial, Helvetica, sans-serif;
+      padding: 26px 16px; color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(ellipse at 10% 10%, rgba(104,23,43,.09), transparent 34%),
+        radial-gradient(ellipse at 90% 90%, rgba(104,23,43,.07), transparent 32%),
+        var(--canvas);
+    }
+    .shell { width: min(100%, 470px); }
+    .brandline {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      margin: 0 0 18px; color: var(--maroon); font-size: 11px;
+      font-weight: 800; letter-spacing: .2em; text-transform: uppercase;
+    }
+    .brandmark {
+      width: 34px; height: 34px; display: grid; place-items: center;
+      color: #fff; border-radius: 10px;
+      background: linear-gradient(145deg, #84253d, #4b1021);
+      box-shadow: 0 5px 13px rgba(104,23,43,.2);
     }
     main {
-      width: min(440px, calc(100% - 40px)); box-sizing: border-box;
-      padding: 32px 24px; text-align: center; background: white;
-      border: 1px solid #e5e7eb; border-radius: 16px;
-      box-shadow: 0 8px 28px rgba(0,0,0,.07);
+      overflow: hidden; width: 100%; padding: 0; text-align: left;
+      background: #fff; border: 1px solid rgba(30,35,45,.08);
+      border-radius: 21px;
+      box-shadow: 0 22px 65px rgba(35,25,30,.10), 0 3px 10px rgba(35,25,30,.04);
     }
-    h1 { margin: 0 0 12px; font-size: 1.5rem; }
-    p { line-height: 1.5; color: #4b5563; overflow-wrap: anywhere; }
-    #retry { display: none; margin-top: 12px; padding: 10px 16px;
-      border: 0; border-radius: 8px; background: #1d4ed8; color: white;
-      cursor: pointer; font-size: 1rem; }
+    .hero {
+      padding: 30px 28px 26px; text-align: center; color: white;
+      background: linear-gradient(125deg, var(--maroon-deep), var(--maroon) 65%, #81263d);
+    }
+    .symbol {
+      width: 60px; height: 60px; margin: 0 auto 16px;
+      display: grid; place-items: center; color: white;
+      border-radius: 18px; background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+    }
+    .eyebrow {
+      margin: 0 0 8px; color: rgba(255,255,255,.72);
+      font-size: 10px; font-weight: 800; letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: clamp(24px, 6vw, 30px); letter-spacing: -.04em; }
+    .intro {
+      max-width: 340px; margin: 10px auto 0; color: rgba(255,255,255,.82);
+      font-size: 13px; line-height: 1.6;
+    }
+    .content { padding: 25px 27px 27px; }
+    .statusbox {
+      display: flex; align-items: flex-start; gap: 13px; padding: 15px;
+      background: #fbfbfc; border: 1px solid var(--line); border-radius: 14px;
+    }
+    .statusicon {
+      flex: 0 0 38px; width: 38px; height: 38px;
+      display: grid; place-items: center; color: var(--maroon);
+      background: #f6eaf0; border-radius: 11px;
+    }
+    .statuscopy { min-width: 0; flex: 1; }
+    .statuslabel {
+      margin: 1px 0 4px; color: var(--muted); font-size: 10px;
+      font-weight: 800; letter-spacing: .13em; text-transform: uppercase;
+    }
+    #status {
+      margin: 0; color: var(--ink); font-size: 13px; line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+    .spinner {
+      width: 17px; height: 17px; border: 2px solid rgba(104,23,43,.18);
+      border-top-color: var(--maroon); border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .steps { display: grid; gap: 13px; margin: 22px 2px 0; }
+    .step { display: flex; align-items: center; gap: 11px; color: #555d69; font-size: 12px; }
+    .stepnum {
+      width: 23px; height: 23px; flex: 0 0 23px;
+      display: grid; place-items: center; border-radius: 50%;
+      color: var(--maroon); background: #f6eaf0; font-size: 10px; font-weight: 800;
+    }
+    #retry {
+      display: none; width: 100%; min-height: 45px; margin-top: 19px;
+      padding: 11px 16px; border: 0; border-radius: 11px;
+      color: #fff; background: var(--maroon); cursor: pointer;
+      font: inherit; font-size: 13px; font-weight: 750;
+      box-shadow: 0 5px 12px rgba(104,23,43,.17);
+      transition: transform .15s ease, background .15s ease;
+    }
+    #retry:hover { background: #501021; transform: translateY(-1px); }
+    #retry:focus-visible { outline: 3px solid rgba(104,23,43,.25); outline-offset: 3px; }
+    .footer {
+      margin: 17px 0 0; text-align: center; color: #8a909a;
+      font-size: 10px; letter-spacing: .04em;
+    }
+    .footer strong { color: #626976; }
+    @media (max-width: 420px) {
+      body { padding: 18px 13px; }
+      main { border-radius: 18px; }
+      .hero { padding: 26px 20px 23px; }
+      .content { padding: 21px 19px 23px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <h1>ISPROJECTS Portal</h1>
-    <p id="status" role="status" aria-live="polite">Connecting to the current ISProjects portal…</p>
-    <button id="retry" type="button" onclick="openPortal()">Try again</button>
-  </main>
+  <div class="shell">
+    <div class="brandline">
+      <span class="brandmark" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+          <path d="M5 19V5h14v14H5Z" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M8 9h8M8 12h8M8 15h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </span>
+      ISProjects Gateway
+    </div>
+
+    <main>
+      <header class="hero">
+        <div class="symbol" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+            <path d="M4 20V7.5L12 3l8 4.5V20H4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M8 20v-6h8v6M8 9h.01M12 9h.01M16 9h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="eyebrow">Secure access point</p>
+        <h1>Welcome to ISProjects</h1>
+        <p class="intro">Connecting you to the current portal address. Please keep this page open while the connection is verified.</p>
+      </header>
+
+      <section class="content">
+        <div class="statusbox">
+          <div class="statusicon" id="statusIcon" aria-hidden="true"><span class="spinner"></span></div>
+          <div class="statuscopy">
+            <p class="statuslabel" id="statusLabel">Establishing connection</p>
+            <p id="status" role="status" aria-live="polite">Connecting to the current ISProjects portal…</p>
+          </div>
+        </div>
+        <div class="steps" aria-label="Connection process">
+          <div class="step"><span class="stepnum">01</span><span>Retrieve the latest portal address</span></div>
+          <div class="step"><span class="stepnum">02</span><span>Verify the secure connection</span></div>
+          <div class="step"><span class="stepnum">03</span><span>Open your requested ISProjects page</span></div>
+        </div>
+        <button id="retry" type="button" onclick="openPortal()">Try connecting again</button>
+      </section>
+    </main>
+
+    <p class="footer"><strong>ISProjects</strong> &nbsp;·&nbsp; Portal connection service</p>
+  </div>
+
   <script>
     // Public GitHub Raw URL containing the current portal addresses.
     const URL_FILE =
@@ -102,6 +240,20 @@
     }
 
     openPortal();
+  </script>
+  <script>
+    // Keep the existing launcher behavior and IDs, while improving status presentation.
+    const statusObserver = new MutationObserver(() => {
+      const text = document.getElementById("status").textContent || "";
+      const isError = document.getElementById("retry").style.display !== "none";
+      document.getElementById("statusLabel").textContent =
+        isError ? "Connection needs attention" :
+        (text.toLowerCase().includes("opening") ? "Connection verified" : "Establishing connection");
+      document.getElementById("statusIcon").innerHTML = isError
+        ? '<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 8v5m0 4h.01M10.3 3.9 2.8 17.2A2 2 0 0 0 4.5 20h15a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        : '<span class="spinner"></span>';
+    });
+    statusObserver.observe(document.getElementById("status"), { childList: true, characterData: true, subtree: true });
   </script>
 </body>
 </html>
