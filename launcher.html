@@ -71,10 +71,18 @@
         // The vehicle ID is forwarded to the current Cloudflare portal.
         const params = new URLSearchParams(window.location.search);
         const vehicleId = (params.get("vehicle") || "").trim();
+        const assignedQr = (params.get("qr") || "").trim();
+        const assignedBranch = (params.get("branch") || "").trim();
 
         let destination;
-        if (vehicleId) {
-          // Open the vehicle reservation page and preserve its vehicle selector.
+        if (assignedQr) {
+          // Assigned Monitoring QR: preserve the type token and branch.
+          const target = new URL("/assigned-monitoring.html", parsed.origin);
+          target.searchParams.set("qr", assignedQr);
+          if (assignedBranch) target.searchParams.set("branch", assignedBranch);
+          destination = target.toString();
+        } else if (vehicleId) {
+          // Vehicle QR: preserve the selected vehicle ID.
           const target = new URL("/car-monitoring.html", parsed.origin);
           target.searchParams.set("vehicle", vehicleId);
           destination = target.toString();
