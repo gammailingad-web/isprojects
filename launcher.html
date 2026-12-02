@@ -171,7 +171,7 @@
   <script>
     // Public GitHub Raw URL containing the current portal addresses.
     const URL_FILE =
-      "https://raw.githubusercontent.com/gammailingad-web/GA Monitor-URL-Manager/main/isportal-url.txt";
+      "https://raw.githubusercontent.com/gammailingad-web/ISProjects-URL-Manager/main/isportal-url.txt";
 
     async function openPortal() {
       const status = document.getElementById("status");
@@ -226,7 +226,7 @@
           destination = target.toString();
         } else {
           // Keep the original default behavior for ordinary portal access.
-          destination = new URL("/isprojects", parsed.origin).toString();
+          destination = new URL("/ga-monitor", parsed.origin).toString();
         }
 
         window.location.replace(destination);
