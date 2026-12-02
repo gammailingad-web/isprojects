@@ -361,6 +361,59 @@ I likewise understand that any action in connection with the loan application sh
  </div>
 </div>
 <script>
+/*
+ * If this form is opened from GitHub Pages, move it to the current live
+ * Cloudflare portal first. The form's /api routes are served by that portal,
+ * not by GitHub Pages. This keeps all API calls same-origin and avoids CORS.
+ */
+if (location.hostname.toLowerCase() === 'gammailingad-web.github.io') {
+  (async function redirectLoanFormToLivePortal() {
+    const branchPicker = document.getElementById('branchPicker');
+    const status = document.getElementById('status');
+    if (branchPicker) {
+      branchPicker.disabled = true;
+      branchPicker.placeholder = 'Connecting to the loan application service...';
+    }
+    try {
+      const urlFile = 'https://raw.githubusercontent.com/gammailingad-web/ISProjects-URL-Manager/main/isportal-url.txt';
+      const response = await fetch(urlFile + '?loan_form_cache=' + Date.now(), {
+        cache: 'no-store',
+        redirect: 'follow'
+      });
+      if (!response.ok) throw new Error('Unable to read the current portal address (HTTP ' + response.status + ').');
+
+      const fileText = await response.text();
+      const firstLine = (fileText.split(/\r?\n/)[0] || '').trim();
+      const portal = new URL(firstLine);
+      if (
+        portal.protocol !== 'https:' ||
+        !(portal.hostname === 'trycloudflare.com' || portal.hostname.endsWith('.trycloudflare.com')) ||
+        portal.username || portal.password
+      ) {
+        throw new Error('The first line of isportal-url.txt is not a valid HTTPS portal address.');
+      }
+
+      // GitHub Pages hosts this file under /isprojects/. The live portal
+      // serves the form from its root, so remove that repository prefix.
+      let targetPath = location.pathname.replace(/^\/isprojects(?=\/)/i, '');
+      if (!targetPath) targetPath = '/loan-application.html';
+      const target = new URL(targetPath, portal.origin);
+      target.search = location.search;
+      target.hash = location.hash;
+      location.replace(target.toString());
+    } catch (error) {
+      console.error('[Loan Application] Portal redirect failed:', error);
+      if (branchPicker) {
+        branchPicker.disabled = true;
+        branchPicker.placeholder = 'Unable to connect to the loan application service';
+      }
+      if (status) {
+        status.className = 'status error';
+        status.textContent = error.message + ' Please check the portal URL manager and try again.';
+      }
+    }
+  })();
+} else {
 const $=id=>document.getElementById(id);let submissionKey=crypto.randomUUID();
 
 const URL_PARAMS=new URLSearchParams(location.search);
@@ -1059,4 +1112,5 @@ $('employer').addEventListener('change',()=>{
 });
 loadPhilippineSchoolDirectory();
 
+}
 </script></body></html>
