@@ -454,8 +454,6 @@ html.isprojects-embedded-module #isprojectsGlobalHeaderStyle {
   <div class="field"><label for="type">Application type</label><select id="type"><option value="">All types</option><option>NEW</option><option>RELOAN</option><option>RENEW</option><option>RECONSTRUCT</option></select></div>
   <div class="field"><label for="status">Status</label><select id="status"><option value="">All statuses</option><option>Received</option><option>CI Assessment Draft</option><option>For Manager Approval</option><option>CI Assessment Returned</option><option>Client Approved - For Processing</option><option>Client Not Approved</option><option>For CI</option><option>For Approval</option><option>For Processing</option><option>For Release</option><option>Rejected</option><option>Released</option></select></div>
   <button class="btn" id="searchBtn">Search</button><button class="btn secondary" id="refreshBtn">Refresh</button>
-  <button class="btn" id="openLoanApplication" type="button">＋ Loan Application</button>
-  <button class="btn secondary" id="copyLoanApplicationLink" type="button">Copy Loan Link</button>
   <button class="btn" id="openReloanApplication" type="button">＋ Reloan Application</button>
   <button class="btn secondary" id="copyReloanApplicationLink" type="button">Copy Reloan Link</button>
  </section>
@@ -514,7 +512,6 @@ const money=v=>'₱'+Number(v||0).toLocaleString('en-PH',{minimumFractionDigits:
 const dateText=v=>v?new Date(v).toLocaleString('en-PH',{dateStyle:'medium',timeStyle:'short'}):'—';
 let INIT=null,BRANCH='',PAGE=1,PAGE_SIZE=15,TOTAL_PAGES=1,STAFF=[],CURRENT_DETAIL=null,CREDIT_INSTITUTIONS=[];
 async function api(action,extra={}){const r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,token:TOKEN,...extra}),cache:'no-store'});const j=await r.json().catch(()=>({}));if(!r.ok||j.ok===false)throw Error(j.error||'Request failed');return j.data??j}
-function loanApplicationUrl(){const u=new URL('https://gammailingad-web.github.io/isprojects/launcher');u.searchParams.set('module','loan-application');if(BRANCH)u.searchParams.set('branch',BRANCH);return u.toString()}
 function reloanApplicationUrl(){const u=new URL('https://gammailingad-web.github.io/isprojects/launcher');u.searchParams.set('module','reloan-application');if(BRANCH)u.searchParams.set('branch',BRANCH);return u.toString()}
 async function copyTextToClipboard(value){if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);return}const t=document.createElement('textarea');t.value=value;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw new Error('Clipboard access is unavailable.')}
 function showError(msg){$('error').textContent=msg;$('error').style.display='block'}function clearError(){$('error').style.display='none';$('error').textContent=''}
@@ -1180,8 +1177,6 @@ async function downloadDocument(appId,attachmentId,btn){
 }
 document.addEventListener('input',e=>{const input=e.target.closest('.ci-expense-item');if(!input)return;const items=[...document.querySelectorAll('.ci-expense-item')];let total=0;const lines=[];items.forEach(el=>{const n=Math.max(0,Number(el.value)||0);total+=n;const label=el.closest('label')?.querySelector('span')?.textContent||el.dataset.expenseKey;if(n>0)lines.push(`${label}: ₱${n.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})}`)});const totalEl=$('ciExpenseItemsTotal');if(totalEl)totalEl.textContent='₱'+total.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});const expenseField=$('ciMonthlyExpenses');if(expenseField)expenseField.value=total.toFixed(2);const breakdown=$('ciMonthlyExpensesBreakdown');if(breakdown)breakdown.value=lines.join(' · ');if(typeof updateLoanRecommendationAnalysis==='function')updateLoanRecommendationAnalysis();});
 $('searchBtn').addEventListener('click',()=>{PAGE=1;loadRows()});$('refreshBtn').addEventListener('click',()=>loadRows());
-$('openLoanApplication').addEventListener('click',()=>window.open(loanApplicationUrl(),'_blank','noopener'));
-$('copyLoanApplicationLink').addEventListener('click',async()=>{const b=$('copyLoanApplicationLink');try{await copyTextToClipboard(loanApplicationUrl());const old=b.textContent;b.textContent='Copied!';setTimeout(()=>b.textContent=old,1800)}catch(e){showError('Unable to copy the loan application link: '+e.message)}});
 $('openReloanApplication').addEventListener('click',()=>window.open(reloanApplicationUrl(),'_blank','noopener'));
 $('copyReloanApplicationLink').addEventListener('click',async()=>{const b=$('copyReloanApplicationLink');try{await copyTextToClipboard(reloanApplicationUrl());const old=b.textContent;b.textContent='Copied!';setTimeout(()=>b.textContent=old,1800)}catch(e){showError('Unable to copy the reloan link: '+e.message)}});
 $('search').addEventListener('keydown',e=>{if(e.key==='Enter'){PAGE=1;loadRows()}});
