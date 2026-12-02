@@ -1,265 +1,1198 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#68172b">
-  <title>GA Monitor | Secure Portal Gateway</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --maroon: #68172b;
-      --maroon-deep: #42101e;
-      --ink: #20242d;
-      --muted: #697180;
-      --line: #e8e9ed;
-      --canvas: #f5f6f8;
-      --danger: #a92335;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="isprojects-module" content='{"key":"loan-branch-inbox","label":"Loan Application Inbox","icon":"📥","group":"Loan Processing"}'>
+<title>Loan Application Inbox | GA Monitor</title>
+<style>
+:root{--maroon:#741b36;--maroon2:#922747;--ink:#202638;--muted:#667085;--line:#e1e5eb;--bg:#f5f6f8;--white:#fff;--green:#16764a;--red:#b42318;--amber:#9a6700;--blue:#2459a9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+header{background:var(--maroon);color:#fff;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 2px 8px #0002}
+.brand{display:flex;align-items:center;gap:12px}.brand .mark{width:38px;height:38px;border-radius:9px;background:#ffffff20;display:grid;place-items:center;font-size:20px}.brand h1{font-size:18px;margin:0}.brand small{display:block;opacity:.82;margin-top:2px}
+header a{color:#fff;text-decoration:none;border:1px solid #ffffff70;border-radius:7px;padding:8px 12px}
+.wrap{max-width:1500px;margin:22px auto;padding:0 18px 32px}
+.toolbar,.panel,.stat{background:#fff;border:1px solid var(--line);border-radius:11px;box-shadow:0 2px 7px #17203308}
+.toolbar{padding:14px;display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin-bottom:15px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:145px}.field.grow{flex:1;min-width:210px}label{font-size:12px;font-weight:700;color:#596273}
+input,select{height:38px;border:1px solid #cfd5df;border-radius:7px;padding:0 10px;background:#fff;color:var(--ink);min-width:0}
+.btn{height:38px;border:0;border-radius:7px;background:var(--maroon);color:#fff;font-weight:650;padding:0 15px}.btn:hover{background:var(--maroon2)}.btn.secondary{background:#fff;color:var(--maroon);border:1px solid #caaab5}.btn.secondary:hover{background:#fbf5f7}.btn:disabled{opacity:.55;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:15px}.stat{padding:13px 15px}.stat .k{font-size:12px;color:var(--muted);font-weight:650}.stat .v{font-size:24px;font-weight:750;margin-top:4px;color:var(--maroon);font-variant-numeric:tabular-nums}
+.panel{overflow:hidden}.panelhead{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.panelhead h2{font-size:15px;margin:0}.muted{color:var(--muted)}.small{font-size:12px}
+.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:980px}th,td{padding:11px 12px;border-bottom:1px solid #edf0f3;text-align:left;vertical-align:middle}th{background:#fafbfc;color:#5c6574;font-size:11px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}td{font-size:13px}tbody tr:hover{background:#fcf8fa}.ref{font-weight:750;color:var(--maroon)}.sub{display:block;color:var(--muted);font-size:11px;margin-top:2px}.pill{display:inline-flex;align-items:center;border-radius:99px;padding:3px 8px;font-size:11px;font-weight:700;background:#f1f3f6;color:#505a6a}.pill.received{background:#fff2d7;color:#895c00}.pill.assigned{background:#e9f1ff;color:#2459a9}.pill.done{background:#e7f6ed;color:#16764a}.view{border:1px solid #c9aab5;background:#fff;color:var(--maroon);border-radius:6px;padding:6px 10px;font-weight:650}
+.pager{padding:12px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px}.pager .actions{display:flex;gap:7px}
+.empty{padding:38px 18px;text-align:center;color:var(--muted)}.error{background:#fff0ef;color:#a51f18;border:1px solid #f2c4c0;border-radius:8px;padding:10px 12px;margin-bottom:12px;display:none}.notice{background:#fdf8e9;border:1px solid #ead8a0;color:#705400;padding:10px 12px;border-radius:8px;margin-bottom:14px}
+.modal{position:fixed;inset:0;background:#10182880;display:none;align-items:center;justify-content:center;padding:18px;z-index:2147483000}.modal.show{display:flex}.dialog{position:relative;z-index:1;width:min(100%,1050px);max-height:92vh;overflow:auto;background:#fff;border-radius:13px;box-shadow:0 18px 55px #0004}
+.dialoghead{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;z-index:2}.dialoghead h2{margin:0;font-size:17px}.close{border:0;background:#f1f2f4;border-radius:7px;width:34px;height:34px;font-size:20px}
+.dialogbody{padding:18px}.detailgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.detail{border:1px solid var(--line);border-radius:8px;padding:10px;min-width:0}.detail label{display:block;color:var(--muted);font-size:11px}.detail strong{display:block;overflow-wrap:anywhere;margin-top:3px;font-size:13px;font-weight:650}
+ .application-overview{border:1px solid #d9d5cd;border-radius:7px;background:#fffefa;box-shadow:0 2px 7px rgba(31,41,55,.07);overflow:hidden;position:relative}.application-overview:before{content:"";display:block;height:4px;background:var(--maroon)}.application-overview-main{padding:13px 16px 11px;border-bottom:1px solid #e9e6df}.application-overview-kicker{font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--maroon);margin-bottom:3px}.application-overview-name{font-size:18px;font-weight:800;line-height:1.25;color:#202638;overflow-wrap:anywhere}.application-overview-no{font-size:11px;color:var(--muted);margin-top:3px}.application-overview-grid{display:grid;grid-template-columns:minmax(130px,.7fr) minmax(150px,.8fr) minmax(0,2fr);gap:0}.application-overview-item{padding:10px 14px;min-width:0;border-right:1px solid #e9e6df}.application-overview-item:last-child{border-right:0}.application-overview-label{display:block;font-size:10px;font-weight:800;letter-spacing:.045em;text-transform:uppercase;color:#667085;margin-bottom:3px}.application-overview-value{display:block;font-size:12.5px;font-weight:650;color:#202638;overflow-wrap:anywhere;white-space:pre-wrap}.applicant-info-collapse{margin-top:9px;border:1px solid #d9d5cd;border-radius:7px;background:#fffefa;overflow:hidden}.applicant-info-collapse>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;font-size:12px;font-weight:750;color:var(--maroon);background:#fbf8f4}.applicant-info-collapse>summary::-webkit-details-marker{display:none}.applicant-info-collapse>summary:after{content:'+';font-size:18px;line-height:1;color:var(--maroon);font-weight:500}.applicant-info-collapse[open]>summary:after{content:'−'}.applicant-info-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;row-gap:0;padding:8px 14px 11px;border-top:1px solid #e9e6df}.applicant-info-row{display:grid;grid-template-columns:minmax(110px,40%) minmax(0,1fr);gap:8px;padding:7px 2px;border-bottom:1px solid #e9e6df;align-items:start;min-width:0}.applicant-info-label{font-weight:700;color:#596273;overflow-wrap:anywhere;font-size:11.5px;line-height:1.35}.applicant-info-value{color:#202638;overflow-wrap:anywhere;white-space:pre-wrap;font-size:12px;line-height:1.4;font-weight:550}.applicant-info-row:nth-last-child(-n+2){border-bottom:0}.section:has(>.application-overview){padding:0}.section:has(>.application-overview) h3{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.section{margin-top:20px}.section h3{font-size:14px;margin:0 0 9px;color:var(--maroon)}.docrow,.historyrow{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin:7px 0}.docrow .fname{font-weight:650;overflow-wrap:anywhere}.assignbar{display:flex;align-items:end;gap:9px;flex-wrap:wrap;background:#fbf6f8;border:1px solid #ead8df;border-radius:9px;padding:12px}.assignbar .field{flex:1;min-width:220px}
+.ci-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ci-field{display:flex;flex-direction:column;gap:5px}.ci-field.full{grid-column:1/-1}.ci-field label{font-size:12px;font-weight:700;color:#475467}.ci-field input,.ci-field textarea,.ci-field select{width:100%;border:1px solid #cbd1d8;border-radius:7px;padding:9px;font:inherit;background:#fff}.ci-field textarea{min-height:72px;resize:vertical}.ci-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.ci-note{background:#f8f4f6;border:1px solid #ead8df;border-radius:8px;padding:10px;margin:8px 0}.decisionbar{display:flex;gap:9px;align-items:end;flex-wrap:wrap;background:#f6f8fb;border:1px solid #dce2ea;border-radius:9px;padding:12px}.decisionbar .ci-field{flex:1;min-width:220px}.btn.green{background:#16764a}.btn.red{background:#b42318}.btn.gray{background:#475467}.ci-history{border:1px solid var(--line);border-radius:8px;padding:11px;margin:8px 0}.ci-history h4{margin:0 0 6px;color:var(--maroon)}
+ .reloan-figures-field{min-width:0}.reloan-figures-title{display:block;margin-bottom:6px;font-size:12px;font-weight:750;color:#475467}.reloan-figures-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:9px;background:#fff}.reloan-figures-table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed}.reloan-figures-table th,.reloan-figures-table td{padding:9px 12px;border-bottom:1px solid #edf0f3;text-align:left;vertical-align:middle}.reloan-figures-table thead th{background:#fafbfc;color:#5c6574;font-size:11px;text-transform:uppercase;letter-spacing:.04em}.reloan-figures-table tbody th{width:42%;background:#fcfcfd;font-size:12px;font-weight:700;color:#475467;text-transform:none;letter-spacing:0;white-space:normal}.reloan-figures-table tbody th label{font-size:12px;color:inherit}.reloan-figures-table tbody td input{width:100%;height:38px;min-width:0;border:1px solid #cbd1d8;border-radius:7px;padding:8px 10px;font:inherit;background:#fff}.reloan-figures-table tbody tr:last-child th,.reloan-figures-table tbody tr:last-child td{border-bottom:0}
+ .creditor-label-row{display:flex!important;align-items:center;justify-content:space-between;gap:8px}.add-credit-inline{width:27px;height:27px;flex:0 0 27px;border:0;border-radius:6px;background:var(--maroon);color:#fff;font-size:20px;font-weight:700;line-height:1;display:grid;place-items:center;padding:0}.add-credit-inline:hover{background:var(--maroon2)}
+ .credit-entry{border:1px solid #d8c4cc;background:#fff;border-radius:8px;padding:12px;margin:9px 0}.credit-entry-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}.credit-entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.credit-entry .ci-field.full{grid-column:1/-1}.credit-entry .remove-credit{background:#fff;color:#b42318;border:1px solid #e5b7b4;border-radius:7px;padding:7px 10px;font-weight:650}.credit-entry-grid input,.credit-entry-grid select,.credit-entry-grid textarea{width:100%;min-width:0}.credit-entry-grid textarea{min-height:58px}
+ @media(max-width:520px){.credit-entry-grid{grid-template-columns:1fr}.credit-entry .ci-field.full{grid-column:auto}}
+
+/* RELOAN editable sections use the same compact paper-card treatment as Application Overview. */
+.reloan-paper-card{display:block!important;min-width:0;width:100%;padding:0!important;border:1px solid #d9d5cd;border-radius:7px;background:#fffefa;box-shadow:0 2px 7px rgba(31,41,55,.07);overflow:hidden;position:relative;margin:2px 0 12px!important}
+.reloan-paper-card:before{content:"";display:block;height:4px;background:var(--maroon)}
+.reloan-paper-title{display:block;margin:0!important;padding:11px 15px 9px;border-bottom:1px solid #e9e6df;background:#fbf8f4;color:var(--maroon);font-size:12px;font-weight:850;letter-spacing:.055em;text-transform:uppercase;line-height:1.35}
+.reloan-paper-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 15px;padding:13px 15px 15px;min-width:0}
+.reloan-paper-grid .ci-field{min-width:0;display:grid;grid-template-columns:minmax(112px,38%) minmax(0,1fr);align-items:center;column-gap:9px;row-gap:4px}
+.reloan-paper-grid .ci-field.full{grid-column:1/-1}
+.reloan-paper-grid .ci-field label{font-size:11px;font-weight:750;letter-spacing:.01em;color:#596273;margin:0;line-height:1.35}
+.reloan-paper-grid .ci-field input,.reloan-paper-grid .ci-field select,.reloan-paper-grid .ci-field textarea{width:100%;max-width:100%;min-width:0;border:1px solid #d4d0c8;border-radius:5px;background:#fff;padding:8px 10px;color:#202638;font:13px/1.4 "Segoe UI",Arial,sans-serif;box-shadow:inset 0 1px 2px rgba(31,41,55,.025)}
+.reloan-paper-grid .ci-field input,.reloan-paper-grid .ci-field select{height:38px}
+.reloan-paper-grid .ci-field textarea{min-height:54px;resize:vertical}
+.reloan-paper-grid .ci-field input:focus,.reloan-paper-grid .ci-field select:focus,.reloan-paper-grid .ci-field textarea:focus{outline:2px solid rgba(116,27,54,.13);border-color:var(--maroon2)}
+.reloan-paper-grid .ci-field input[readonly]{background:#f7f5f1;color:#4b5563}
+.reloan-paper-grid .reloan-figures-field{padding:0;border:0;display:block}
+.reloan-paper-grid .reloan-figures-wrap{border:1px solid #e3dfd7;border-radius:5px;overflow:hidden}
+.reloan-paper-grid .reloan-figures-table th,.reloan-paper-grid .reloan-figures-table td{padding:8px 11px;border-bottom:1px solid #eeeae3}
+.reloan-paper-grid .reloan-figures-table thead th{background:#f7f5f1;color:#596273;font-size:10px}
+.reloan-paper-grid .reloan-figures-table tbody th{background:#fcfbf8;width:45%;font-size:11px}
+.reloan-paper-grid .reloan-figures-table tbody td input{height:36px}
+.reloan-paper-card .small.muted{line-height:1.4}
+@media(max-width:620px){.reloan-paper-grid{grid-template-columns:minmax(0,1fr);gap:10px;padding:11px 12px 13px}.reloan-paper-grid .ci-field.full{grid-column:auto}.reloan-paper-grid .ci-field{grid-template-columns:minmax(105px,34%) minmax(0,1fr);column-gap:8px}.reloan-paper-title{padding:10px 12px}.reloan-paper-grid .reloan-figures-field{grid-column:auto!important}}
+.toast{position:fixed;bottom:18px;right:18px;z-index:40;background:#1d2939;color:#fff;border-radius:8px;padding:11px 15px;box-shadow:0 5px 20px #0003;display:none;max-width:min(90vw,500px)}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.detailgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:0 10px 25px}header{padding:12px 14px}}
+@media(max-width:700px){.application-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.application-overview-item:nth-child(2){border-right:0}.application-overview-item:nth-child(3){grid-column:1/-1;border-top:1px solid #e9e6df;border-right:0}.applicant-info-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;padding:8px 12px 10px}.applicant-info-row{grid-template-columns:minmax(0,1fr);gap:3px;padding:7px 2px}}
+@media(max-width:520px){.application-overview-main{padding:11px 12px 9px}.application-overview-name{font-size:16px}.application-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.application-overview-item{padding:9px 11px}.application-overview-item:nth-child(3){grid-column:1/-1}.applicant-info-list{grid-template-columns:1fr;padding:8px 11px 10px}.applicant-info-row{grid-template-columns:minmax(0,1fr);gap:2px;padding:7px 2px}.applicant-info-row:nth-last-child(-n+2){border-bottom:1px solid #e9e6df}.applicant-info-row:last-child{border-bottom:0}.applicant-info-label{font-size:11.5px}.applicant-info-value{font-size:12px}.reloan-figures-table thead{display:none}.reloan-figures-table,.reloan-figures-table tbody{display:block;width:100%}.reloan-figures-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid #edf0f3}.reloan-figures-table tbody tr:last-child{border-bottom:0}.reloan-figures-table tbody th,.reloan-figures-table tbody td{display:block;width:auto;padding:0;border:0;background:transparent}.reloan-figures-table tbody th label{display:block;line-height:1.3}.reloan-figures-table tbody td input{height:40px}}
+@media(max-width:520px){.ci-grid{grid-template-columns:1fr}.ci-field.full{grid-column:auto}.detailgrid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:10px}.stat .v{font-size:20px}.brand h1{font-size:16px}}
+
+.capacity-subtitle{grid-column:1/-1;margin:10px 0 6px;padding:6px 9px;border-left:3px solid var(--maroon);background:#fbf6f8;color:var(--maroon);font-size:11px;font-weight:800;letter-spacing:.06em}.capacity-expense-note{display:block;font-size:10px;font-weight:400;color:#667085;text-transform:none;letter-spacing:0;line-height:1.35;margin-top:2px}.capacity-expenses-field input[readonly]{background:#f7f7f8}.application-expense-summary{margin-top:8px;padding:10px 12px;border:1px solid #e7dce1;border-radius:6px;background:#fcf8fa}.application-expense-summary-title{font-size:10px;font-weight:800;letter-spacing:.05em;color:var(--maroon);margin-bottom:7px;text-transform:uppercase}.application-expense-summary-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 14px}.application-expense-summary-item{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#475467;min-width:0}.application-expense-summary-item span:first-child{overflow-wrap:anywhere}.application-expense-summary-item strong{white-space:nowrap;color:#202638;font-weight:700}.application-expense-summary-total{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #e7dce1;margin-top:8px;padding-top:8px;color:var(--maroon);font-size:12px;font-weight:850}.application-expense-summary-empty{font-size:11px;color:#667085}@media(max-width:520px){.application-expense-summary-list{grid-template-columns:1fr}}.application-bank-summary{margin:0 0 9px;padding:10px 12px;border:1px solid #e7dce1;border-radius:6px;background:#fcf8fa}.application-bank-summary-title{font-size:10px;font-weight:800;letter-spacing:.05em;color:var(--maroon);margin-bottom:7px;text-transform:uppercase}.application-bank-summary-list{display:grid;gap:6px}.application-bank-summary-item{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;font-size:11px;color:#475467}.application-bank-summary-item strong{color:#202638;min-width:100px}.application-bank-summary-item span{text-align:right;overflow-wrap:anywhere}.application-bank-summary-empty{font-size:11px;color:#667085}@media(max-width:520px){.application-bank-summary-item{display:block}.application-bank-summary-item span{display:block;text-align:left;margin-top:3px}}
+.recommendation-accounts-table{width:100%;border-collapse:collapse;min-width:720px;background:#fff}
+.recommendation-accounts-table th,.recommendation-accounts-table td{padding:8px 9px;border-bottom:1px solid #eeeae3;text-align:left;vertical-align:middle}
+.recommendation-accounts-table thead th{background:#f7f5f1;color:#596273;font-size:10px;white-space:nowrap}
+.recommendation-accounts-table td:first-child{white-space:nowrap;background:#fcfbf8}
+.recommendation-accounts-table input{width:100%;min-width:95px;height:36px;border:1px solid #d4d0c8;border-radius:5px;padding:7px 8px;font:13px "Segoe UI",Arial,sans-serif}
+.recommendation-accounts-table input:focus{outline:2px solid rgba(116,27,54,.13);border-color:var(--maroon2)}
+.recommendation-accounts-table button:disabled{opacity:.35;cursor:not-allowed}
+
+.comaker-collapse > summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;user-select:none}
+.comaker-collapse > summary::-webkit-details-marker{display:none}
+.comaker-collapse > summary::after{content:"+";font-size:20px;font-weight:700;line-height:1;flex:0 0 auto}
+.comaker-collapse[open] > summary::after{content:"−"}
+.comaker-collapse > .ci-grid{padding-top:12px}
+ .credit-extra-fields{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .credit-extra-fields[hidden]{display:none!important}
+
+/* Consistent section cards across NEW, RENEW, RELOAN and other CI assessments. */
+#detailBody .ci-section-uniform{
+  display:block!important;min-width:0;width:100%;padding:0!important;
+  border:1px solid #d9d5cd;border-radius:7px;background:#fffefa;
+  box-shadow:0 2px 7px rgba(31,41,55,.07);overflow:hidden;position:relative;
+  margin:2px 0 12px!important;
+}
+#detailBody .ci-section-uniform:before{content:"";display:block;height:4px;background:var(--maroon)}
+#detailBody .ci-section-uniform>.ci-section-heading{
+  display:block;margin:0!important;padding:11px 15px 9px;
+  border-bottom:1px solid #e9e6df;background:#fbf8f4;color:var(--maroon);
+  font-size:12px;font-weight:850;letter-spacing:.055em;text-transform:uppercase;line-height:1.35;
+}
+#detailBody .ci-section-uniform>.ci-section-body{padding:13px 15px 15px;min-width:0}
+#detailBody .ci-section-uniform>.ci-section-body>.ci-grid{margin:0}
+#detailBody .ci-section-uniform>.ci-section-body>.ci-note{margin:0 0 9px}
+#detailBody .ci-section-uniform .ci-field{min-width:0}
+#detailBody .ci-section-uniform textarea,#detailBody .ci-section-uniform input,#detailBody .ci-section-uniform select{max-width:100%}
+#detailBody #recommendationAccountsCard .detail{
+  border:1px solid #e3dfd7;border-radius:5px;background:#fff;padding:10px 12px;
+}
+#detailBody #recommendationAccountsCard .detail label{
+  display:block;margin:0 0 4px;color:#596273;font-size:11px;font-weight:750;
+}
+#detailBody #recommendationAccountsCard .detail strong{
+  display:block;color:var(--maroon);font-size:18px;font-weight:850;font-variant-numeric:tabular-nums;
+}
+@media(max-width:620px){
+ #detailBody .ci-section-uniform>.ci-section-heading{padding:10px 12px}
+ #detailBody .ci-section-uniform>.ci-section-body{padding:11px 12px 13px}
+}
+
+
+/* RELOAN: force-hide standard CI groups even when grid layout rules use !important. */
+#detailBody .reloan-hide-standard-ci,
+#detailBody #standardCIInterviewAndRecommendation.reloan-hide-standard-ci,
+#detailBody #standardCIOtherFindings.reloan-hide-standard-ci{display:none!important;}
+/* Full-width CI assessment sections: Character through Collateral. */
+#detailBody .ci-section-uniform{
+  grid-column:1 / -1!important;
+  width:100%!important;
+  max-width:none!important;
+  justify-self:stretch!important;
+}
+#detailBody #standardCIInterviewAndRecommendation>.ci-section-uniform{
+  grid-column:1 / -1!important;
+}
+#detailBody #recommendationAccountsCard .detail input{
+  width:100%;min-width:0;height:40px;border:1px solid #d4d0c8;border-radius:5px;
+  padding:8px 10px;font:13px/1.4 "Segoe UI",Arial,sans-serif;
+}
+#detailBody #recommendationAccountsCard .detail input:focus{
+  outline:2px solid rgba(116,27,54,.13);border-color:var(--maroon2);
+}
+
+
+
+#detailBody #standardCIInterviewAndRecommendation{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;gap:12px;width:100%;max-width:none;margin:0;
+}
+#detailBody #standardCIInterviewAndRecommendation>.ci-section-uniform{
+  grid-column:1/-1!important;justify-self:stretch!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+}
+/* This nested grid previously constrained the last three cards to half width. */
+#detailBody #standardCIOtherFindings{
+  grid-column:1/-1!important;display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;gap:12px;
+  width:100%!important;max-width:none!important;min-width:0!important;margin:0;
+}
+#detailBody #standardCIOtherFindings>.ci-section-uniform{
+  grid-column:1/-1!important;width:100%!important;max-width:none!important;
+}
+#detailBody .ci-section-uniform>.ci-section-body,
+#detailBody .ci-section-uniform>details,
+#detailBody .ci-section-uniform>details>.ci-grid{
+  width:100%;max-width:none;min-width:0;
+}
+#detailBody .ci-section-uniform textarea{width:100%;min-width:0;}
+@media(max-width:620px){
+  #detailBody #standardCIInterviewAndRecommendation{grid-template-columns:minmax(0,1fr)}
+  #detailBody #standardCIInterviewAndRecommendation>.ci-section-uniform,
+  #detailBody #standardCIOtherFindings{grid-column:1/-1!important}
+}
+
+
+/* FIX: make the CI group container span BOTH columns of its parent grid.
+   The popup dimensions remain unchanged. Inside it, CI sections stack in one column. */
+#detailBody .section > .ci-grid > #standardCIInterviewAndRecommendation{
+  grid-column:1 / -1!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  justify-self:stretch!important;
+  box-sizing:border-box!important;
+}
+#detailBody #standardCIInterviewAndRecommendation > .ci-section-uniform{
+  grid-column:1!important;
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  justify-self:stretch!important;
+  box-sizing:border-box!important;
+}
+#detailBody #standardCIInterviewAndRecommendation > #standardCIOtherFindings{
+  grid-column:1!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+}
+#detailBody #standardCIOtherFindings > .ci-section-uniform{
+  grid-column:1!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+
+
+/* Responsive CI popup: contained modal, with the already-working full-width
+   CI section cards kept inside the popup. */
+.modal:has(#detailBody #standardCIInterviewAndRecommendation){
+  padding:clamp(10px,2.5vw,24px)!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+.modal:has(#detailBody #standardCIInterviewAndRecommendation) > .dialog{
+  width:min(100%,1050px)!important;
+  max-width:1050px!important;
+  height:auto!important;
+  max-height:92vh!important;
+  max-height:92dvh!important;
+  overflow:auto!important;
+  border-radius:13px!important;
+}
+.modal:has(#detailBody #standardCIInterviewAndRecommendation) > .dialog > .dialoghead{
+  position:sticky!important;
+  top:0!important;
+  z-index:5!important;
+}
+.modal:has(#detailBody #standardCIInterviewAndRecommendation) > .dialog > .dialogbody{
+  padding:clamp(12px,2vw,18px)!important;
+  min-width:0!important;
+}
+@media(max-width:700px){
+  .modal:has(#detailBody #standardCIInterviewAndRecommendation){
+    padding:8px!important;
+  }
+  .modal:has(#detailBody #standardCIInterviewAndRecommendation) > .dialog{
+    width:100%!important;
+    max-width:100%!important;
+    max-height:96vh!important;
+    max-height:96dvh!important;
+    border-radius:10px!important;
+  }
+  .modal:has(#detailBody #standardCIInterviewAndRecommendation) > .dialog > .dialogbody{
+    padding:10px!important;
+  }
+}
+
+
+/* Interview details: three fields in one aligned row on desktop, responsive on smaller screens. */
+#detailBody #standardCIInterviewAndRecommendation > .ci-interview-row{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:end!important;
+  gap:10px 12px!important;
+  width:100%!important;
+  min-width:0!important;
+  grid-column:1!important;
+}
+#detailBody #standardCIInterviewAndRecommendation > .ci-interview-row > .ci-field{
+  min-width:0!important;
+  width:100%!important;
+}
+#detailBody #standardCIInterviewAndRecommendation > .ci-interview-row input{
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:760px){
+  #detailBody #standardCIInterviewAndRecommendation > .ci-interview-row{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  #detailBody #standardCIInterviewAndRecommendation > .ci-interview-row > .ci-field:last-child{
+    grid-column:1/-1!important;
+  }
+}
+@media(max-width:480px){
+  #detailBody #standardCIInterviewAndRecommendation > .ci-interview-row{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  #detailBody #standardCIInterviewAndRecommendation > .ci-interview-row > .ci-field:last-child{
+    grid-column:1!important;
+  }
+}
+
+/* FINAL RELOAN VISIBILITY OVERRIDE:
+   Hide ONLY the five standard CI sections and interview fields.
+   Keep the parent CI group visible so Co-Maker and Credit Confirmation remain available. */
+#detailBody #standardCIInterviewAndRecommendation > .ci-interview-row.reloan-hide-standard-ci,
+#detailBody #standardCIInterviewAndRecommendation > .ci-field.full.ci-section-uniform.reloan-hide-standard-ci{
+  display:none!important;
+}
+#detailBody #standardCIOtherFindings.reloan-hide-standard-ci{display:none!important;}
+</style>
+<style id="isprojectsGlobalHeaderStyle">
+#isprojectsGlobalHeader{position:sticky;top:0;z-index:9999;display:flex;align-items:center;gap:15px;min-height:82px;padding:12px clamp(14px,2.2vw,30px);background:var(--portal-head-bg,#10243a);color:var(--portal-head-fg,#fff);box-shadow:0 3px 14px rgba(15,23,42,.15);font:14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+#isprojectsGlobalHeader .igh-logo,#isprojectsGlobalHeader .igh-mark{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:9px;padding:4px;flex:0 0 58px}#isprojectsGlobalHeader .igh-mark{display:grid;place-items:center;background:rgba(255,255,255,.14);font-weight:800}
+#isprojectsGlobalHeader .igh-brand{min-width:0;display:flex;flex-direction:column;gap:2px}#isprojectsGlobalHeader .igh-company{font-size:12px;font-weight:750;letter-spacing:.035em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(45vw,600px);opacity:.88}#isprojectsGlobalHeader .igh-title{font-size:clamp(18px,2vw,24px);line-height:1.2;font-weight:800;margin:0;white-space:normal}#isprojectsGlobalHeader .igh-sub{font-size:12px;opacity:.78;white-space:normal}#isprojectsGlobalHeader .igh-spacer{flex:1}#isprojectsGlobalHeader .igh-user{font-size:12px;opacity:.85;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#isprojectsGlobalHeader button,#isprojectsGlobalHeader a{border:1px solid rgba(255,255,255,.3);border-radius:8px;background:rgba(255,255,255,.08);color:var(--portal-head-fg,#fff);padding:9px 12px;text-decoration:none;font:inherit;white-space:nowrap;cursor:pointer}#isprojectsGlobalHeader button:hover,#isprojectsGlobalHeader a:hover{background:rgba(255,255,255,.18)}
+@media(max-width:760px){#isprojectsGlobalHeader{gap:7px;padding:9px 10px;min-height:66px;flex-wrap:wrap}#isprojectsGlobalHeader .igh-logo,#isprojectsGlobalHeader .igh-mark{width:42px;height:42px;flex-basis:42px}#isprojectsGlobalHeader .igh-user{display:none}#isprojectsGlobalHeader .igh-company{font-size:10px;max-width:55vw}#isprojectsGlobalHeader .igh-title{font-size:16px}#isprojectsGlobalHeader .igh-sub{font-size:10px}#isprojectsGlobalHeader button,#isprojectsGlobalHeader a{padding:7px 8px;font-size:12px}}
+@media print{#isprojectsGlobalHeader,#isprojectsGlobalHeaderStyle{display:none!important}}
+
+.workflow-backdrop{position:fixed;inset:0;z-index:2147483001;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,20,34,.62)}.workflow-backdrop.open{display:flex}.workflow-dialog{position:relative;z-index:1;width:min(920px,100%);max-height:92vh;overflow:auto;background:#fff;color:#172033;border-radius:14px;box-shadow:0 20px 70px #0005}.workflow-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;background:#10243a;color:#fff}.workflow-head h2{margin:0;font-size:18px}.workflow-close{border:1px solid #ffffff55;border-radius:7px;background:#ffffff18;color:#fff;padding:6px 11px;font-size:20px;cursor:pointer}.workflow-content{padding:18px 22px}.workflow-step{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;padding:0 0 18px}.workflow-step:not(:last-child):before{content:'';position:absolute;left:20px;top:40px;bottom:0;width:2px;background:#d9e1eb}.workflow-number{position:relative;z-index:1;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#741d35;color:#fff;font-weight:800}.workflow-card{border:1px solid #dce3eb;border-radius:9px;padding:11px 13px;background:#fbfcfe}.workflow-card h3{margin:0 0 5px;font-size:14px;color:#741d35}.workflow-card p{margin:0;color:#475569;line-height:1.5}.workflow-role{display:inline-block;margin-top:7px;padding:3px 8px;border-radius:99px;background:#f2e8ec;color:#741d35;font-size:11px;font-weight:700}.workflow-note{padding:10px 12px;background:#fff8e8;border:1px solid #f0dfb4;border-radius:8px;color:#765516;font-size:12px;margin-top:4px}@media(max-width:600px){.workflow-backdrop{padding:7px}.workflow-content{padding:13px}.workflow-head{padding:13px}.workflow-step{grid-template-columns:34px minmax(0,1fr);gap:9px}.workflow-number{width:32px;height:32px}.workflow-step:not(:last-child):before{left:15px;top:32px}}
+</style>
+
+<style id="creditInstitutionModalStyles">
+.credit-inst-backdrop{position:fixed;inset:0;z-index:2147483200;background:rgba(15,23,42,.62);display:none;align-items:center;justify-content:center;padding:16px}.credit-inst-backdrop.open{display:flex}.credit-inst-dialog{width:min(560px,100%);max-height:92vh;overflow:auto;background:#fff;color:#172033;border-radius:14px;box-shadow:0 24px 70px #0005}.credit-inst-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;background:#741d35;color:#fff}.credit-inst-head h2{margin:0;font-size:18px}.credit-inst-close{border:1px solid #ffffff66;background:#ffffff18;color:#fff;border-radius:7px;font-size:22px;padding:3px 10px;cursor:pointer}.credit-inst-form{padding:20px;display:grid;gap:13px}.credit-inst-form label{display:grid;gap:6px;font-size:13px;font-weight:700;color:#344054}.credit-inst-form input,.credit-inst-form select,.credit-inst-form textarea{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:8px;padding:10px 11px;font:14px inherit;color:#172033;background:#fff}.credit-inst-form textarea{min-height:78px;resize:vertical}.credit-inst-actions{display:flex;justify-content:flex-end;gap:9px;padding-top:5px}.credit-inst-actions button{border-radius:8px;padding:9px 15px;font-weight:700;cursor:pointer}.credit-inst-cancel{border:1px solid #cbd5e1;background:#fff;color:#344054}.credit-inst-save{border:1px solid #741d35;background:#741d35;color:#fff}.credit-inst-save:disabled{opacity:.6;cursor:wait}@media(max-width:480px){.credit-inst-form{padding:14px}.credit-inst-head{padding:13px 15px}}
+</style>
+
+<style id="compactInboxPopups">
+
+/* Compact Loan Application Inbox popups */
+.modal{padding:9px!important}
+.modal>.dialog{
+  width:min(100%,980px)!important;
+  max-height:94vh!important;max-height:94dvh!important;
+  border-radius:10px!important
+}
+.dialoghead{padding:9px 13px!important;min-height:46px}
+.dialoghead h2{font-size:15px!important;line-height:1.25}
+.dialoghead .small{font-size:10px}
+.close{width:29px!important;height:29px!important;font-size:18px!important}
+.dialogbody{padding:11px!important}
+.detailgrid{gap:7px!important}
+.detail{padding:7px 9px!important;border-radius:6px}
+.detail label{font-size:10px!important}
+.detail strong{font-size:12px!important;margin-top:2px!important}
+.section{margin-top:12px!important}
+.section h3{font-size:12px!important;margin:0 0 6px!important}
+.application-overview-main{padding:10px 13px 8px!important}
+.application-overview-name{font-size:16px!important}
+.application-overview-item{padding:8px 11px!important}
+.application-overview-label{font-size:9px!important;margin-bottom:2px}
+.application-overview-value{font-size:11.5px!important}
+.applicant-info-collapse{margin-top:7px!important}
+.applicant-info-collapse>summary{padding:8px 11px!important;font-size:11px!important}
+.applicant-info-list{padding:6px 11px 8px!important;column-gap:15px!important}
+.applicant-info-row{padding:5px 2px!important;gap:6px!important}
+.applicant-info-label{font-size:10.5px!important}
+.applicant-info-value{font-size:11px!important;line-height:1.35!important}
+.docrow,.historyrow{padding:7px 9px!important;margin:5px 0!important;font-size:11px}
+.assignbar,.decisionbar{padding:9px!important;gap:7px!important;border-radius:7px}
+.assignbar .field{min-width:180px!important;gap:3px!important}
+.field{gap:3px!important}
+label,.ci-field label{font-size:10.5px!important}
+input,select{height:33px!important;padding:0 8px!important;font-size:12px!important;border-radius:6px!important}
+.btn{height:33px!important;padding:0 11px!important;font-size:12px!important;border-radius:6px!important}
+.view{padding:5px 8px!important;font-size:11px}
+.ci-grid{gap:7px!important}
+.ci-field{gap:3px!important}
+.ci-field input,.ci-field select,.ci-field textarea{padding:7px 8px!important;font-size:12px!important;border-radius:6px!important}
+.ci-field textarea{min-height:56px!important}
+.ci-actions{gap:6px!important;margin-top:8px!important}
+.ci-note{padding:8px 9px!important;margin:6px 0!important;font-size:11px}
+.ci-history{padding:8px!important;margin:6px 0!important}
+.ci-history h4{font-size:12px!important;margin-bottom:4px!important}
+.reloan-paper-card{margin:2px 0 9px!important}
+.reloan-paper-title{padding:8px 11px!important;font-size:11px!important}
+.reloan-paper-grid{gap:8px 11px!important;padding:9px 11px 11px!important}
+.reloan-paper-grid .ci-field{column-gap:7px!important}
+.reloan-paper-grid .ci-field label{font-size:10px!important}
+.reloan-paper-grid .ci-field input,.reloan-paper-grid .ci-field select{height:32px!important}
+.reloan-paper-grid .ci-field textarea{min-height:48px!important}
+.reloan-figures-table th,.reloan-figures-table td{padding:6px 8px!important}
+.reloan-figures-table tbody td input{height:31px!important}
+.credit-entry{padding:9px!important;margin:7px 0!important;border-radius:7px}
+.credit-entry-head{margin-bottom:6px!important;font-size:12px}
+.credit-entry-grid{gap:7px!important}
+.credit-entry-grid textarea{min-height:48px!important}
+.credit-entry .remove-credit{padding:5px 8px!important;font-size:11px}
+#detailBody .ci-section-uniform{margin:2px 0 9px!important;border-radius:6px}
+#detailBody .ci-section-uniform>.ci-section-heading{padding:8px 11px!important;font-size:11px!important}
+#detailBody .ci-section-uniform>.ci-section-body{padding:9px 11px 11px!important}
+#detailBody #recommendationAccountsCard .detail{padding:7px 9px!important}
+#detailBody #recommendationAccountsCard .detail strong{font-size:15px!important}
+#detailBody #recommendationAccountsCard .detail input{height:33px!important;padding:6px 8px!important;font-size:12px!important}
+
+/* Workflow & Guide popup */
+.workflow-backdrop{padding:9px!important}
+.workflow-dialog{width:min(820px,100%)!important;max-height:94vh!important;max-height:94dvh!important;border-radius:10px!important}
+.workflow-head{padding:9px 13px!important}
+.workflow-head h2{font-size:15px!important}
+.workflow-close{padding:4px 8px!important;font-size:18px!important}
+.workflow-content{padding:11px 14px!important}
+.workflow-step{grid-template-columns:32px minmax(0,1fr)!important;gap:9px!important;padding-bottom:10px!important}
+.workflow-step:not(:last-child):before{left:15px!important;top:30px!important}
+.workflow-number{width:30px!important;height:30px!important;font-size:12px}
+.workflow-card{padding:8px 10px!important;border-radius:7px}
+.workflow-card h3{font-size:12px!important;margin-bottom:3px!important}
+.workflow-card p{font-size:11px!important;line-height:1.4!important}
+.workflow-role{margin-top:5px!important;padding:2px 7px!important;font-size:10px!important}
+.workflow-note{padding:8px 10px!important;font-size:11px!important}
+
+/* Add / manage institution dialogs */
+.credit-inst-backdrop{padding:9px!important}
+.credit-inst-dialog{width:min(520px,100%)!important;max-height:94vh!important;max-height:94dvh!important;border-radius:10px!important}
+.credit-inst-head{padding:9px 13px!important}
+.credit-inst-head h2{font-size:14px!important;line-height:1.3}
+.credit-inst-close{font-size:18px!important;padding:2px 8px!important}
+.credit-inst-form{padding:11px 13px!important;gap:8px!important}
+.credit-inst-form label{gap:4px!important;font-size:11px!important}
+.credit-inst-form input,.credit-inst-form select,.credit-inst-form textarea{padding:7px 8px!important;font-size:12px!important;border-radius:6px!important}
+.credit-inst-form textarea{min-height:55px!important}
+.credit-inst-actions{gap:6px!important}
+.credit-inst-actions button{padding:7px 11px!important;font-size:12px!important;border-radius:6px}
+#creditInstitutionManagerModal .credit-inst-dialog{width:min(900px,100%)!important}
+#creditInstitutionManagerModal .credit-inst-dialog>div:nth-child(2){padding:11px 13px!important;gap:9px!important}
+#creditInstitutionManagerModal .tablewrap{max-height:55vh!important}
+#creditInstitutionManagerModal th,#creditInstitutionManagerModal td{padding:6px 8px!important;font-size:11px!important}
+#creditInstitutionManagerModal .btn{height:31px!important}
+
+/* Smaller screens */
+@media(max-width:700px){
+ .modal{padding:6px!important;align-items:flex-start!important}
+ .modal>.dialog{width:100%!important;max-height:97vh!important;max-height:97dvh!important;border-radius:8px!important}
+ .dialoghead{padding:8px 10px!important}
+ .dialogbody{padding:8px!important}
+ .detailgrid{gap:5px!important}
+ .workflow-backdrop,.credit-inst-backdrop{padding:6px!important;align-items:flex-start!important}
+ .workflow-dialog,.credit-inst-dialog{max-height:97vh!important;max-height:97dvh!important;border-radius:8px!important}
+ .workflow-content{padding:9px!important}
+ .credit-inst-form{padding:9px!important}
+}
+@media(max-width:420px){
+ .detailgrid{grid-template-columns:1fr!important}
+ .application-overview-name{font-size:15px!important}
+ .applicant-info-list{grid-template-columns:1fr!important}
+ .applicant-info-row{grid-template-columns:minmax(0,1fr)!important;gap:2px!important}
+}
+
+</style>
+<script id="isprojectsEmbeddedHeaderGuard">
+(function(){
+  try {
+    if (window.self !== window.top &&
+        new URLSearchParams(window.location.search).get('isprojectsEmbedded') === '1') {
+      document.documentElement.classList.add('isprojects-embedded-module');
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; display: grid; place-items: center;
-      padding: 26px 16px; color: var(--ink);
-      font-family: Inter, "Segoe UI", Arial, sans-serif;
-      background:
-        radial-gradient(ellipse at 10% 10%, rgba(104,23,43,.09), transparent 34%),
-        radial-gradient(ellipse at 90% 90%, rgba(104,23,43,.07), transparent 32%),
-        var(--canvas);
-    }
-    .shell { width: min(100%, 470px); }
-    .brandline {
-      display: flex; align-items: center; justify-content: center; gap: 10px;
-      margin: 0 0 18px; color: var(--maroon); font-size: 11px;
-      font-weight: 800; letter-spacing: .2em; text-transform: uppercase;
-    }
-    .brandmark {
-      width: 34px; height: 34px; display: grid; place-items: center;
-      color: #fff; border-radius: 10px;
-      background: linear-gradient(145deg, #84253d, #4b1021);
-      box-shadow: 0 5px 13px rgba(104,23,43,.2);
-    }
-    main {
-      overflow: hidden; width: 100%; padding: 0; text-align: left;
-      background: #fff; border: 1px solid rgba(30,35,45,.08);
-      border-radius: 21px;
-      box-shadow: 0 22px 65px rgba(35,25,30,.10), 0 3px 10px rgba(35,25,30,.04);
-    }
-    .hero {
-      padding: 30px 28px 26px; text-align: center; color: white;
-      background: linear-gradient(125deg, var(--maroon-deep), var(--maroon) 65%, #81263d);
-    }
-    .symbol {
-      width: 60px; height: 60px; margin: 0 auto 16px;
-      display: grid; place-items: center; color: white;
-      border-radius: 18px; background: rgba(255,255,255,.12);
-      border: 1px solid rgba(255,255,255,.2);
-    }
-    .eyebrow {
-      margin: 0 0 8px; color: rgba(255,255,255,.72);
-      font-size: 10px; font-weight: 800; letter-spacing: .2em;
-      text-transform: uppercase;
-    }
-    h1 { margin: 0; font-size: clamp(24px, 6vw, 30px); letter-spacing: -.04em; }
-    .intro {
-      max-width: 340px; margin: 10px auto 0; color: rgba(255,255,255,.82);
-      font-size: 13px; line-height: 1.6;
-    }
-    .content { padding: 25px 27px 27px; }
-    .statusbox {
-      display: flex; align-items: flex-start; gap: 13px; padding: 15px;
-      background: #fbfbfc; border: 1px solid var(--line); border-radius: 14px;
-    }
-    .statusicon {
-      flex: 0 0 38px; width: 38px; height: 38px;
-      display: grid; place-items: center; color: var(--maroon);
-      background: #f6eaf0; border-radius: 11px;
-    }
-    .statuscopy { min-width: 0; flex: 1; }
-    .statuslabel {
-      margin: 1px 0 4px; color: var(--muted); font-size: 10px;
-      font-weight: 800; letter-spacing: .13em; text-transform: uppercase;
-    }
-    #status {
-      margin: 0; color: var(--ink); font-size: 13px; line-height: 1.55;
-      overflow-wrap: anywhere;
-    }
-    .spinner {
-      width: 17px; height: 17px; border: 2px solid rgba(104,23,43,.18);
-      border-top-color: var(--maroon); border-radius: 50%;
-      animation: spin .8s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .steps { display: grid; gap: 13px; margin: 22px 2px 0; }
-    .step { display: flex; align-items: center; gap: 11px; color: #555d69; font-size: 12px; }
-    .stepnum {
-      width: 23px; height: 23px; flex: 0 0 23px;
-      display: grid; place-items: center; border-radius: 50%;
-      color: var(--maroon); background: #f6eaf0; font-size: 10px; font-weight: 800;
-    }
-    #retry {
-      display: none; width: 100%; min-height: 45px; margin-top: 19px;
-      padding: 11px 16px; border: 0; border-radius: 11px;
-      color: #fff; background: var(--maroon); cursor: pointer;
-      font: inherit; font-size: 13px; font-weight: 750;
-      box-shadow: 0 5px 12px rgba(104,23,43,.17);
-      transition: transform .15s ease, background .15s ease;
-    }
-    #retry:hover { background: #501021; transform: translateY(-1px); }
-    #retry:focus-visible { outline: 3px solid rgba(104,23,43,.25); outline-offset: 3px; }
-    .footer {
-      margin: 17px 0 0; text-align: center; color: #8a909a;
-      font-size: 10px; letter-spacing: .04em;
-    }
-    .footer strong { color: #626976; }
-    @media (max-width: 420px) {
-      body { padding: 18px 13px; }
-      main { border-radius: 18px; }
-      .hero { padding: 26px 20px 23px; }
-      .content { padding: 21px 19px 23px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-    }
-  </style>
+  } catch (e) {}
+})();
+</script>
+<style id="isprojectsEmbeddedHeaderGuardStyle">
+html.isprojects-embedded-module #isprojectsGlobalHeader,
+html.isprojects-embedded-module #isprojectsGlobalHeaderStyle {
+  display: none !important;
+}
+</style>
 </head>
 <body>
-  <div class="shell">
-    <div class="brandline">
-      <span class="brandmark" aria-hidden="true">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-          <path d="M5 19V5h14v14H5Z" stroke="currentColor" stroke-width="1.8"/>
-          <path d="M8 9h8M8 12h8M8 15h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-      </span>
-      GA Monitor Gateway
-    </div>
+<div id="isprojectsGlobalHeader" class="noprint"><div id="ighMark" class="igh-mark">IS</div><div class="igh-brand"><span id="ighCompany" class="igh-company">GA MONITOR</span><h1 id="ighTitle" class="igh-title">Loan Application Inbox</h1><span id="ighSubtitle" class="igh-sub">Loan Processing System</span></div><span class="igh-spacer"></span><span id="ighUser" class="igh-user"></span><a href="/isprojects.html" title="Go to Home">Home</a><a href="/isprojects.html" title="Open Chat in GA Monitor">Chat</a><a href="#workflowGuide" id="ighWorkflowGuide" title="Open Loan Processing Workflow & Guide">Workflow &amp; Guide</a><button id="ighSignOut" type="button">Sign Out</button></div>
+<main class="wrap">
+ <div id="error" class="error"></div>
+ 
+ <section class="toolbar">
+  <div class="field"><label for="branch">Branch</label><select id="branch"></select></div>
+  <div class="field grow"><label for="search">Search application / applicant / mobile</label><input id="search" placeholder="Enter reference number or applicant name"></div>
+  <div class="field"><label for="type">Application type</label><select id="type"><option value="">All types</option><option>NEW</option><option>RELOAN</option><option>RENEW</option><option>RECONSTRUCT</option></select></div>
+  <div class="field"><label for="status">Status</label><select id="status"><option value="">All statuses</option><option>Received</option><option>CI Assessment Draft</option><option>For Manager Approval</option><option>CI Assessment Returned</option><option>Client Approved - For Processing</option><option>Client Not Approved</option><option>For CI</option><option>For Approval</option><option>For Processing</option><option>For Release</option><option>Rejected</option><option>Released</option></select></div>
+  <button class="btn" id="searchBtn">Search</button><button class="btn secondary" id="refreshBtn">Refresh</button>
+  <button class="btn" id="openLoanApplication" type="button">＋ Loan Application</button>
+  <button class="btn secondary" id="copyLoanApplicationLink" type="button">Copy Loan Link</button>
+  <button class="btn" id="openReloanApplication" type="button">＋ Reloan Application</button>
+  <button class="btn secondary" id="copyReloanApplicationLink" type="button">Copy Reloan Link</button>
+ </section>
+ <section class="panel">
+  <div class="panelhead"><h2>Applications</h2><span class="small muted" id="resultLabel">Loading applications…</span></div>
+  <div class="tablewrap"><table><thead><tr><th>Application Reference</th><th>Applicant</th><th>Type / Channel</th><th>Loan Product</th><th>Amount Applied</th><th>Date Received</th><th>Assigned To</th><th>Status</th><th>Files</th><th></th></tr></thead><tbody id="rows"><tr><td colspan="10" class="empty">Loading…</td></tr></tbody></table></div>
+  <div class="pager"><div class="small muted" style="display:flex;align-items:center;gap:10px"><span id="pageLabel">Page 1</span><label for="pageSize" style="margin:0">Rows per page</label><select id="pageSize" style="height:34px;min-width:76px"><option>10</option><option selected>15</option><option>25</option><option>50</option></select></div><div class="actions"><button class="btn secondary" id="prevBtn">Previous</button><button class="btn secondary" id="nextBtn">Next</button></div></div>
+ </section>
+</main>
+<div class="modal" id="detailModal"><div class="dialog"><div class="dialoghead"><div><h2 id="detailTitle">Application Details</h2><div class="small muted" id="detailSub"></div></div><button class="close" id="closeModal">×</button></div><div class="dialogbody" id="detailBody"></div></div></div>
 
-    <main>
-      <header class="hero">
-        <div class="symbol" aria-hidden="true">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
-            <path d="M4 20V7.5L12 3l8 4.5V20H4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-            <path d="M8 20v-6h8v6M8 9h.01M12 9h.01M16 9h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <p class="eyebrow">Secure access point</p>
-        <h1>Welcome to GA Monitor</h1>
-        <p class="intro">Connecting you to the current portal address. Please keep this page open while the connection is verified.</p>
-      </header>
-
-      <section class="content">
-        <div class="statusbox">
-          <div class="statusicon" id="statusIcon" aria-hidden="true"><span class="spinner"></span></div>
-          <div class="statuscopy">
-            <p class="statuslabel" id="statusLabel">Establishing connection</p>
-            <p id="status" role="status" aria-live="polite">Connecting to the current GA Monitor portal…</p>
-          </div>
-        </div>
-        <div class="steps" aria-label="Connection process">
-          <div class="step"><span class="stepnum">01</span><span>Retrieve the latest portal address</span></div>
-          <div class="step"><span class="stepnum">02</span><span>Verify the secure connection</span></div>
-          <div class="step"><span class="stepnum">03</span><span>Open your requested GA Monitor page</span></div>
-        </div>
-        <button id="retry" type="button" onclick="openPortal()">Try connecting again</button>
-      </section>
-    </main>
-
-    <p class="footer"><strong>GA Monitor</strong> &nbsp;·&nbsp; Portal connection service</p>
+<div class="workflow-backdrop" id="workflowGuideModal" role="dialog" aria-modal="true" aria-labelledby="workflowGuideTitle">
+ <div class="workflow-dialog"><div class="workflow-head"><h2 id="workflowGuideTitle">Loan Processing Workflow &amp; Guide</h2><button type="button" class="workflow-close" id="closeWorkflowGuide" aria-label="Close">×</button></div>
+  <div class="workflow-content">
+   <div class="workflow-step"><div class="workflow-number">1</div><div class="workflow-card"><h3>Application Submission</h3><p>The client submits a loan application online, or an authorized staff member encodes an assisted application. The applicant selects the applicable loan type: New, Reloan, Renew, or Reconstruct, and provides supporting documents.</p><span class="workflow-role">Applicant / Loan Officer / Account Officer</span></div></div>
+   <div class="workflow-step"><div class="workflow-number">2</div><div class="workflow-card"><h3>Branch Inbox and Assignment</h3><p>The application is received in the branch inbox. The Branch Manager/OIC or authorized assigning staff reviews the incoming application and assigns it to a Loan Officer, Account Officer, or Credit Investigator as appropriate.</p><span class="workflow-role">Branch Inbox · Branch Manager/OIC · Assigned Staff</span></div></div>
+   <div class="workflow-step"><div class="workflow-number">3</div><div class="workflow-card"><h3>Credit Investigation (CI)</h3><p>The Credit Investigator conducts the interview and verifies the applicant's information, income, expenses, existing credit accounts, and references. The CI completes the 6 C's: Character, Capacity, Capital, Conditions, Collateral, and Co-maker, plus Other Findings and Credit Confirmation. The CI records the recommended loan amount, term, interest rate, monthly amortization, credit limit, and any additional note.</p><span class="workflow-role">Credit Investigator</span></div></div>
+   <div class="workflow-step"><div class="workflow-number">4</div><div class="workflow-card"><h3>Client Qualification Decision</h3><p>The Branch Manager/OIC reviews the CI assessment and decides whether the applicant is qualified to proceed. The assessment may be approved, rejected, or returned to CI for clarification or revision. The decision and remarks are recorded in the application history.</p><span class="workflow-role">Branch Manager / OIC</span></div></div>
+   <div class="workflow-step"><div class="workflow-number">5</div><div class="workflow-card"><h3>Loan Processing</h3><p>For a qualified applicant, the Loan Processor checks the required documents, validates the loan details, applies the selected loan product's computation method, and prepares the loan documents and payment schedule.</p><span class="workflow-role">Loan Processor</span></div></div>
+   <div class="workflow-step"><div class="workflow-number">6</div><div class="workflow-card"><h3>Final Loan Approval</h3><p>The completed loan package is submitted to the Branch Manager/OIC or the authorized approving officer according to the applicable line of authority. The approver records the final decision before release.</p><span class="workflow-role">Branch Manager / OIC / Authorized Approver</span></div></div>
+   <div class="workflow-step"><div class="workflow-number">7</div><div class="workflow-card"><h3>Cashier Release</h3><p>Once final approval and release requirements are satisfied, the Cashier processes the loan proceeds and records the release transaction.</p><span class="workflow-role">Cashier</span></div></div>
+   <div class="workflow-step"><div class="workflow-number">8</div><div class="workflow-card"><h3>Branch Records and Head Office Monitoring</h3><p>The branch retains its loan and accounting records. Application and transaction updates are synchronized to the central server for Head Office monitoring and consolidated reporting, subject to the configured synchronization process.</p><span class="workflow-role">Branch System / Head Office</span></div></div>
+   <div class="workflow-note"><strong>Return / correction path:</strong> If the CI assessment is returned, the assigned investigator updates the assessment and resubmits it for review. A rejected application does not proceed to loan processing or release.</div>
   </div>
+ </div>
+</div>
 
-  <script>
-    // Public GitHub Raw URL containing the current portal addresses.
-    const URL_FILE =
-      "https://raw.githubusercontent.com/gammailingad-web/ISProjects-URL-Manager/main/isportal-url.txt";
+<div class="credit-inst-backdrop" id="creditInstitutionModal" role="dialog" aria-modal="true" aria-labelledby="creditInstitutionTitle">
+ <div class="credit-inst-dialog"><div class="credit-inst-head"><h2 id="creditInstitutionTitle">Add Bank / Cooperative / Lending Institution</h2><button type="button" class="credit-inst-close" id="closeCreditInstitution" aria-label="Close">×</button></div>
+  <form class="credit-inst-form" id="creditInstitutionForm">
+   <label>Bank / Cooperative / Lending Institution <input id="newInstitutionName" maxlength="150" required placeholder="Enter institution name"></label>
+   <label>Institution Type <select id="newInstitutionType" required><option value="">Select institution type</option><option>Bank</option><option>Cooperative</option><option>Lending Institution</option><option>Other</option></select></label>
+   <label>Contact Person / Reference <input id="newInstitutionContactPerson" maxlength="200" placeholder="Name of contact person or reference"></label>
+   <label>Contact Details <textarea id="newInstitutionContactDetails" maxlength="500" placeholder="Contact number, email address, or other contact details"></textarea></label>
+   <div class="credit-inst-actions"><button type="button" class="credit-inst-cancel" id="cancelCreditInstitution">Cancel</button><button type="submit" class="credit-inst-save" id="saveCreditInstitution">Save Institution</button></div>
+  </form>
+ </div>
+</div>
+<div class="credit-inst-backdrop" id="creditInstitutionManagerModal" role="dialog" aria-modal="true" aria-labelledby="creditInstitutionManagerTitle">
+ <div class="credit-inst-dialog" style="width:min(980px,100%)">
+  <div class="credit-inst-head"><div><h2 id="creditInstitutionManagerTitle">Manage Branch Institutions</h2><div id="creditInstitutionManagerBranch" style="font-size:12px;opacity:.85;margin-top:3px"></div></div><button type="button" class="credit-inst-close" id="closeCreditInstitutionManager" aria-label="Close">×</button></div>
+  <div style="padding:18px 20px;display:grid;gap:14px">
+   <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap"><button type="button" class="btn secondary" id="downloadCreditorTemplate">Download CSV Template</button><label class="btn secondary" for="creditorImportFile" style="cursor:pointer;margin:0">Choose CSV File</label><input id="creditorImportFile" type="file" accept=".csv,text/csv" style="display:none"><button type="button" class="btn" id="importCreditorFile" disabled>Import and Merge</button><span class="small muted" id="creditorImportFileName">No file selected</span></div>
+   <div class="small muted">Import is branch-specific. Existing institutions are retained; duplicate institution names are skipped. CSV files can be prepared and edited in Microsoft Excel.</div>
+   <div class="tablewrap" style="max-height:52vh;overflow:auto"><table><thead><tr><th>Institution</th><th>Type</th><th>Contact Person / Reference</th><th>Contact Details</th><th style="width:130px">Actions</th></tr></thead><tbody id="creditorManagerRows"><tr><td colspan="5" class="empty">Loading branch institutions…</td></tr></tbody></table></div>
+   <div class="small muted" id="creditorManagerCount"></div>
+  </div>
+ </div>
+</div>
 
-    async function openPortal() {
-      const status = document.getElementById("status");
-      const retry = document.getElementById("retry");
-      retry.style.display = "none";
-      status.textContent = "Connecting to the current GA Monitor portal…";
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id),TOKEN=(()=>{try{return localStorage.getItem('isrf_tok')||''}catch{return ''}})();
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>'₱'+Number(v||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dateText=v=>v?new Date(v).toLocaleString('en-PH',{dateStyle:'medium',timeStyle:'short'}):'—';
+let INIT=null,BRANCH='',PAGE=1,PAGE_SIZE=15,TOTAL_PAGES=1,STAFF=[],CURRENT_DETAIL=null,CREDIT_INSTITUTIONS=[];
+async function api(action,extra={}){const r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,token:TOKEN,...extra}),cache:'no-store'});const j=await r.json().catch(()=>({}));if(!r.ok||j.ok===false)throw Error(j.error||'Request failed');return j.data??j}
+function loanApplicationUrl(){const u=new URL('https://gammailingad-web.github.io/isprojects/launcher');u.searchParams.set('module','loan-application');if(BRANCH)u.searchParams.set('branch',BRANCH);return u.toString()}
+function reloanApplicationUrl(){const u=new URL('https://gammailingad-web.github.io/isprojects/launcher');u.searchParams.set('module','reloan-application');if(BRANCH)u.searchParams.set('branch',BRANCH);return u.toString()}
+async function copyTextToClipboard(value){if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);return}const t=document.createElement('textarea');t.value=value;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw new Error('Clipboard access is unavailable.')}
+function showError(msg){$('error').textContent=msg;$('error').style.display='block'}function clearError(){$('error').style.display='none';$('error').textContent=''}
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3200)}
+function statusPill(status){const s=String(status||'Received'),k=/release|approved|completed/i.test(s)?'done':/assign|process|review|ci|manager/i.test(s)?'assigned':'received';return `<span class="pill ${k}">${esc(s)}</span>`}
+function branchCode(){return BRANCH}
+async function loadBranchCreditInstitutions(){
+ try{const result=await api('loanCreditConfirmationBranchListGet',{branchCode:BRANCH});CREDIT_INSTITUTIONS=Array.isArray(result.items)?result.items:[];}
+ catch(e){CREDIT_INSTITUTIONS=[];console.warn('Unable to load branch creditor list:',e.message)}
+}
+function creditorOptions(selected){
+ const values=CREDIT_INSTITUTIONS.map(x=>typeof x==='string'?{InstitutionName:x}:x);if(selected&&!values.some(v=>String(v.InstitutionName||'').toLowerCase()===String(selected).toLowerCase()))values.push({InstitutionName:selected});
+ return `<option value="">Select bank / cooperative / lending institution</option>${values.sort((a,b)=>String(a.InstitutionName||'').localeCompare(String(b.InstitutionName||''))).map(v=>{const n=String(v.InstitutionName||'');return `<option value="${esc(n)}" ${String(selected||'').toLowerCase()===n.toLowerCase()?'selected':''}>${esc(n)}</option>`}).join('')}`;
+}
+async function loadInit(){if(!TOKEN){showError('Your GA Monitor session was not found. Please sign in first.');return}
+ INIT=await api('loanBranchInboxInit');const sel=$('branch');sel.innerHTML=INIT.branches.map(b=>`<option value="${esc(b.BranchCode)}">${esc(b.BranchName)}</option>`).join('');
+ BRANCH=INIT.selectedBranch.BranchCode;sel.value=BRANCH;
+ await loadBranchCreditInstitutions();
+ if(INIT.canAssign)STAFF=await api('loanBranchStaff',{branchCode:BRANCH});
+ await loadRows();
+}
+async function loadRows(){clearError();$('rows').innerHTML='<tr><td colspan="10" class="empty">Loading applications…</td></tr>';
+ try{
+  const result=await api('loanBranchInbox',{branchCode:BRANCH,data:{search:$('search').value.trim(),status:$('status').value,applicationType:$('type').value,page:PAGE,pageSize:PAGE_SIZE}});
+  const rows=result.rows||[];
+  TOTAL_PAGES=result.totalPages||1;
+  $('resultLabel').textContent=`${Number(result.total||0).toLocaleString()} application(s)`;
+  $('pageLabel').textContent=`Page ${result.page||1} of ${TOTAL_PAGES}`;
+  $('prevBtn').disabled=PAGE<=1;$('nextBtn').disabled=PAGE>=TOTAL_PAGES;
+  if(!rows.length){$('rows').innerHTML='<tr><td colspan="10" class="empty">No applications found for the selected filters.</td></tr>';return}
+  $('rows').innerHTML=rows.map(r=>`<tr>
+   <td><span class="ref">${esc(r.ApplicationNo)}</span><span class="sub">${esc(r.ApplicationID)}</span></td>
+   <td><strong>${esc(r.ApplicantFullName)}</strong><span class="sub">${esc(r.MobileNumber||'No mobile number')}</span></td>
+   <td>${esc(r.ApplicationType)}<span class="sub">${esc(r.ApplicationChannel||'')}</span></td>
+   <td>${esc(r.LoanType||'—')}<span class="sub">${esc(r.DesiredLoanTerm||'')}</span></td>
+   <td>${money(r.AmountApplied)}</td><td>${esc(dateText(r.ReceivedFromCentralAt))}</td>
+   <td>${esc(r.AssignedToName||'Unassigned')}</td><td>${statusPill(r.Status)}</td>
+   <td>${Number(r.DocumentCount||0)}</td><td><button class="view" data-view="${esc(r.ApplicationID)}">View</button></td>
+  </tr>`).join('');
+  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>openDetail(b.dataset.view)));
+ }catch(e){$('rows').innerHTML='<tr><td colspan="10" class="empty">Unable to load applications.</td></tr>';showError(e.message)}
+}
+function flatten(value,prefix='',out=[]){
+ if(value===null||value===undefined||value==='')return out;
+ if(Array.isArray(value)){value.forEach((v,i)=>flatten(v,prefix?`${prefix} ${i+1}`:`Item ${i+1}`,out));return out}
+ if(typeof value==='object'){Object.entries(value).forEach(([k,v])=>flatten(v,prefix?`${prefix} · ${k}`:k,out));return out}
+ out.push([prefix||'Information',typeof value==='boolean'?(value?'Yes':'No'):String(value)]);return out
+}
 
-      try {
-        // Read the public GitHub text file; no GitHub token is needed.
-        const response = await fetch(URL_FILE + "?launcher_cache=" + Date.now(), {
-          cache: "no-store",
-          redirect: "follow"
-        });
-        if (!response.ok) {
-          throw new Error("GitHub returned HTTP " + response.status);
-        }
+function currentCreditRows(){
+ const nodes=[...document.querySelectorAll('#creditConfirmationRows .credit-entry')];
+ return nodes.map(el=>({
+  institution:el.querySelector('[data-credit="institution"]').value.trim(),
+  institutionType:el.querySelector('[data-credit="institutionType"]').value,
+  accountType:el.querySelector('[data-credit="accountType"]').value.trim(),
+  withAccount:el.querySelector('[data-credit="withAccount"]').value,
+  balance:el.querySelector('[data-credit="balance"]').value,
+  monthlyAmortization:el.querySelector('[data-credit="monthlyAmortization"]').value,
+  accountStatus:el.querySelector('[data-credit="accountStatus"]').value,
+  dateVerified:el.querySelector('[data-credit="dateVerified"]').value,
+  contactPerson:el.querySelector('[data-credit="contactPerson"]').value.trim(),
+  contactDetails:el.querySelector('[data-credit="contactDetails"]').value.trim(),
+  remarks:el.querySelector('[data-credit="remarks"]').value.trim()
+ })).filter(x=>x.institution||x.withAccount||x.balance||x.accountStatus||x.remarks);
+}
+function renderCreditRows(rows){
+ const host=$('creditConfirmationRows');if(!host)return;
+ const data=Array.isArray(rows)&&rows.length?rows:[{}];
+ host.innerHTML=data.map((r,i)=>`<div class="credit-entry">
+  <div class="credit-entry-head"><strong>Creditor / Verification #${i+1}</strong><button type="button" class="remove-credit" data-remove-credit="${i}">Remove</button></div>
+  <div class="credit-entry-grid">
+   <div class="ci-field"><label>Bank / Cooperative / Lending Institution</label><select data-credit="institution">${creditorOptions(r.institution||r.Institution||'')}</select><div class="small muted">Institution list is maintained separately for each branch.</div></div>
+   <div class="ci-field"><label>With Account?</label><select data-credit="withAccount"><option value="">Select</option><option ${String(r.withAccount||'')==='YES'?'selected':''}>YES</option><option ${String(r.withAccount||'')==='NO'?'selected':''}>NO</option><option ${String(r.withAccount||'')==='NOT VERIFIED'?'selected':''}>NOT VERIFIED</option></select></div>
+   <div class="credit-extra-fields" data-credit-extra>
+    <div class="ci-field"><label>Institution Type</label><select data-credit="institutionType"><option value="">Select type</option>${['Bank','Cooperative','Lending Institution','Credit Card Company','Other'].map(v=>`<option ${String(r.institutionType||'')===v?'selected':''}>${v}</option>`).join('')}</select></div>
+    <div class="ci-field"><label>Account / Loan Type</label><input data-credit="accountType" value="${esc(r.accountType||'')}" placeholder="Personal loan, salary loan, credit card, etc."></div>
+    <div class="ci-field"><label>Outstanding Balance (₱)</label><input data-credit="balance" type="number" min="0" step="0.01" value="${esc(r.balance??'')}" placeholder="0.00"></div>
+    <div class="ci-field"><label>Monthly Amortization (₱)</label><input data-credit="monthlyAmortization" type="number" min="0" step="0.01" value="${esc(r.monthlyAmortization??'')}" placeholder="0.00"></div>
+    <div class="ci-field"><label>Account / Payment Status</label><select data-credit="accountStatus"><option value="">Select status</option>${['CURRENT','DELINQUENT','PAST DUE','IN DEFAULT','FULLY PAID','CLOSED','NO RECORD','UNVERIFIED'].map(v=>`<option ${String(r.accountStatus||'').toUpperCase()===v?'selected':''}>${v}</option>`).join('')}</select></div>
+    <div class="ci-field"><label>Date Verified</label><input data-credit="dateVerified" type="date" value="${esc(r.dateVerified||'')}"></div>
+    <div class="ci-field"><label>Contact Person / Reference</label><input data-credit="contactPerson" value="${esc(r.contactPerson||'')}" placeholder="Name of person who confirmed"></div>
+    <div class="ci-field"><label>Contact Details</label><input data-credit="contactDetails" value="${esc(r.contactDetails||'')}" placeholder="Phone / email / branch"></div>
+    <div class="ci-field full"><label>Verification Remarks / Findings</label><textarea data-credit="remarks" placeholder="Payment history, outstanding obligations, verification result">${esc(r.remarks||'')}</textarea></div>
+   </div>
+  </div></div>`).join('');
+ host.querySelectorAll('.credit-entry').forEach(applyCreditVisibility);
+}
+function applyCreditVisibility(row){
+ if(!row)return;
+ const choice=String(row.querySelector('[data-credit="withAccount"]')?.value||'').trim().toUpperCase();
+ row.classList.toggle('credit-no-account',choice==='NO');
+ const extra=row.querySelector('[data-credit-extra]');if(extra)extra.hidden=choice==='NO';
+}
+function applicantDisplayLabel(raw){
+ const original=String(raw??'').trim();
+ const key=original.replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/[._-]+/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+ const labels={
+  applicant:'Applicant Name',applicantfullname:'Applicant Name',clientname:'Applicant Name',fullname:'Applicant Name',name:'Applicant Name',mobile:'Contact Number',mobilenumber:'Contact Number',phone:'Contact Number',phonenumber:'Contact Number',contactnumber:'Contact Number',email:'Email Address',emailaddress:'Email Address',
+  loantype:'Loan Type',amountapplied:'Loan Amount Applied',loanamountapplied:'Loan Amount Applied',desiredterm:'Desired Loan Term',desiredloanterm:'Desired Loan Term',purpose:'Loan Purpose',loanpurpose:'Loan Purpose',applicationtype:'Application Type',applicationchannel:'Application Channel',channel:'Application Channel',received:'Date Received',receivedfromcentralat:'Date Received',datereceived:'Date Received',assignedto:'Assigned Officer',assignedtoname:'Assigned Officer',assignedofficer:'Assigned Officer',status:'Application Status',applicationstatus:'Application Status',
+  ntph:'Net Take-Home Pay (NTPH)',grosspay:'Gross Monthly Salary',loansavailed:'Number of Loans Availed',noofloansavailed:'Number of Loans Availed',maxterm:'Maximum Loan Term',designation:'Position / Designation',companyoffice:'Company / Employer',officeaddress:'Office Address',othersourceofincome:'Other Sources of Income'
+ };
+ const compact=key.replace(/\s+/g,'');
+ if(labels[compact])return labels[compact];
+ return original.replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/[._-]+/g,' ').replace(/\s+/g,' ').trim().replace(/\bmobile\b/ig,'Mobile').replace(/\bemail\b/ig,'Email').replace(/\bntph\b/ig,'NTPH').replace(/\bid\b/ig,'ID').replace(/\bci\b/ig,'CI').replace(/\bapi\b/ig,'API').replace(/\b[a-z]/g,c=>c.toUpperCase());
+}
+function localDateISO(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function applyCreditorDefaults(row){
+ const institution=row.querySelector('[data-credit="institution"]');if(!institution?.value.trim())return;
+ const account=row.querySelector('[data-credit="withAccount"]');if(account&&!account.value)account.value='YES';
+ const verified=row.querySelector('[data-credit="dateVerified"]');if(verified&&!verified.value)verified.value=localDateISO();
+ const status=row.querySelector('[data-credit="accountStatus"]');if(status&&!status.value)status.value='CURRENT';
+ const loanType=row.querySelector('[data-credit="accountType"]');if(loanType&&!loanType.value.trim())loanType.value='Salary Loan';
+}
+function openCreditInstitutionModal(targetRow=0){
+ const modal=$('creditInstitutionModal'),form=$('creditInstitutionForm');
+ modal.dataset.targetRow=String(Math.max(0,Number(targetRow)||0));
+ form.reset();modal.classList.add('open');$('newInstitutionName').focus();
+}
+function bindCreditRows(){
+ const host=$('creditConfirmationRows');if(!host)return;
+ host.addEventListener('input',e=>{if(e.target.matches('[data-credit="institution"]'))applyCreditorDefaults(e.target.closest('.credit-entry'))});
+ host.addEventListener('change',e=>{if(e.target.matches('[data-credit="institution"]'))applyCreditorDefaults(e.target.closest('.credit-entry'));if(e.target.matches('[data-credit="withAccount"]'))applyCreditVisibility(e.target.closest('.credit-entry'))});
+ host.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-remove-credit]');if(!b)return;const rows=currentCreditRows();rows.splice(Number(b.dataset.removeCredit),1);renderCreditRows(rows)
+ });
+ $('addAnotherCreditor')?.addEventListener('click',()=>{const rows=currentCreditRows();rows.push({});renderCreditRows(rows);const next=host.querySelectorAll('.credit-entry')[rows.length-1];next?.querySelector('[data-credit="institution"]')?.focus()});
+ host.querySelectorAll('.credit-entry').forEach(applyCreditorDefaults);
+}
 
-        const fileText = await response.text();
+function closeCreditInstitutionModal(){ const m=$('creditInstitutionModal');m?.classList.remove('open');if(m){m.dataset.editId='';$('creditInstitutionTitle').textContent='Add Bank / Cooperative / Lending Institution';$('saveCreditInstitution').textContent='Save Institution';} }
+function bindCreditInstitutionModal(){
+ const modal=$('creditInstitutionModal'),form=$('creditInstitutionForm');
+ $('closeCreditInstitution')?.addEventListener('click',closeCreditInstitutionModal);
+ $('cancelCreditInstitution')?.addEventListener('click',closeCreditInstitutionModal);
+ modal?.addEventListener('click',e=>{if(e.target===modal)closeCreditInstitutionModal()});
+ form?.addEventListener('submit',async e=>{
+  e.preventDefault();const save=$('saveCreditInstitution'),institution=$('newInstitutionName').value.trim();
+  if(!institution){$('newInstitutionName').focus();return}
+  save.disabled=true;save.textContent='Saving…';
+  try{
+   const payload={institutionName:institution,institutionType:$('newInstitutionType').value,contactPerson:$('newInstitutionContactPerson').value.trim(),contactDetails:$('newInstitutionContactDetails').value.trim()};
+   const editingId=Number(modal.dataset.editId||0);
+   const result=await api(editingId?'loanCreditConfirmationBranchListUpdate':'loanCreditConfirmationBranchListAdd',{branchCode:BRANCH,data:editingId?{...payload,id:editingId}:payload});
+   CREDIT_INSTITUTIONS=Array.isArray(result.items)?result.items:CREDIT_INSTITUTIONS;
+   if(!editingId){const rows=$('creditConfirmationRows').querySelectorAll('.credit-entry');const row=rows[Number(modal.dataset.targetRow)]||rows[rows.length-1];const select=row?.querySelector('[data-credit="institution"]');if(select){const chosen=result.institutionName||institution;select.innerHTML=creditorOptions(chosen);select.value=chosen;applyCreditorDefaults(row)}}
+   closeCreditInstitutionModal();toast(editingId?'Institution details updated for this branch.':'Institution and contact information saved to this branch list.');
+   if($('creditInstitutionManagerModal')?.classList.contains('open'))renderCreditorManager();
+  }catch(err){toast(err.message)}finally{save.disabled=false;save.textContent='Save Institution'}
+ });
+}
+function openAddCreditorModal(targetRow=-1){
+ const modal=$('creditInstitutionModal'),form=$('creditInstitutionForm');modal.dataset.targetRow=String(targetRow);modal.dataset.editId='';form.reset();$('creditInstitutionTitle').textContent='Add Bank / Cooperative / Lending Institution';$('saveCreditInstitution').textContent='Save Institution';modal.classList.add('open');$('newInstitutionName').focus();
+}
+function closeCreditorManager(){ $('creditInstitutionManagerModal')?.classList.remove('open'); }
+function renderCreditorManager(){
+ const body=$('creditorManagerRows');if(!body)return;
+ const list=CREDIT_INSTITUTIONS.map(x=>typeof x==='string'?{CreditorInstitutionID:0,InstitutionName:x}:x);
+ $('creditorManagerCount').textContent=`${list.length} active institution(s) for branch ${BRANCH}.`;
+ body.innerHTML=list.length?list.map(x=>`<tr><td><strong>${esc(x.InstitutionName||'')}</strong></td><td>${esc(x.InstitutionType||'—')}</td><td>${esc(x.ContactPerson||'—')}</td><td>${esc(x.ContactDetails||'—')}</td><td><div style="display:flex;gap:6px"><button type="button" class="btn secondary" data-edit-creditor="${Number(x.CreditorInstitutionID)||0}" ${!x.CreditorInstitutionID?'disabled':''}>Edit</button><button type="button" class="btn secondary" data-delete-creditor="${Number(x.CreditorInstitutionID)||0}" style="color:#a11" ${!x.CreditorInstitutionID?'disabled':''}>Delete</button></div></td></tr>`).join(''):'<tr><td colspan="5" class="empty">No institutions are recorded for this branch.</td></tr>';
+}
+async function openCreditorManager(){
+ $('creditInstitutionManagerBranch').textContent=`Selected branch: ${BRANCH}`;
+ $('creditInstitutionManagerModal').classList.add('open');
+ await loadBranchCreditInstitutions();renderCreditorManager();
+}
+function syncCreditorDropdowns(){
+ document.querySelectorAll('#creditConfirmationRows [data-credit="institution"]').forEach(sel=>{const v=sel.value;sel.innerHTML=creditorOptions(v);sel.value=v;});
+}
+function parseCreditorCsv(text){
+ const rows=[];let row=[],cell='',quoted=false;
+ for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'&&text[i+1]==='"'){cell+='"';i++;}else if(c==='"')quoted=false;else cell+=c;}else if(c==='"')quoted=true;else if(c===','){row.push(cell);cell='';}else if(c==='\n'){row.push(cell.replace(/\r$/,''));rows.push(row);row=[];cell='';}else cell+=c;}
+ if(cell.length||row.length){row.push(cell.replace(/\r$/,''));rows.push(row);}
+ if(!rows.length)return [];
+ const norm=v=>String(v||'').replace(/^\uFEFF/,'').trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+ const headers=rows.shift().map(norm),find=(...names)=>headers.findIndex(h=>names.includes(h));
+ const ix={institutionName:find('bankcooperativelendinginstitution','institutionname','institution'),institutionType:find('institutiontype','type'),contactPerson:find('contactpersonreference','contactperson','reference'),contactDetails:find('contactdetails','contact')};
+ if(ix.institutionName<0||ix.institutionType<0)throw Error('CSV must include Institution Name and Institution Type columns. Download the template for the correct headings.');
+ return rows.filter(r=>r.some(v=>String(v||'').trim())).map(r=>({institutionName:r[ix.institutionName]||'',institutionType:r[ix.institutionType]||'',contactPerson:ix.contactPerson>=0?r[ix.contactPerson]||'':'',contactDetails:ix.contactDetails>=0?r[ix.contactDetails]||'':''}));
+}
+function downloadCreditorTemplate(){
+ const csv='Bank / Cooperative / Lending Institution,Institution Type,Contact Person / Reference,Contact Details\r\nSample Bank,Bank,John Doe,09171234567 / email@example.com\r\n';
+ const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='creditor-institutions-template.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+function bindCreditorManager(){
+ document.addEventListener('click',e=>{if(e.target.closest('#addInstitutionTop'))openAddCreditorModal(-1);if(e.target.closest('#manageCreditorInstitutions'))openCreditorManager()});
+ $('closeCreditInstitutionManager')?.addEventListener('click',closeCreditorManager);
+ $('creditInstitutionManagerModal')?.addEventListener('click',e=>{if(e.target===$('creditInstitutionManagerModal'))closeCreditorManager()});
+ $('downloadCreditorTemplate')?.addEventListener('click',downloadCreditorTemplate);
+ $('creditorImportFile')?.addEventListener('change',e=>{$('creditorImportFileName').textContent=e.target.files?.[0]?.name||'No file selected';$('importCreditorFile').disabled=!e.target.files?.length});
+ $('importCreditorFile')?.addEventListener('click',async()=>{
+  const file=$('creditorImportFile').files?.[0];if(!file)return;
+  const btn=$('importCreditorFile');btn.disabled=true;btn.textContent='Importing…';
+  try{const raw=await file.text(),items=parseCreditorCsv(raw);if(!items.length)throw Error('The selected CSV contains no institution rows.');if(items.length>500)throw Error('A maximum of 500 institution rows can be imported at one time.');const result=await api('loanCreditConfirmationBranchListImport',{branchCode:BRANCH,data:{items}});CREDIT_INSTITUTIONS=result.items||CREDIT_INSTITUTIONS;syncCreditorDropdowns();renderCreditorManager();toast(`Import complete: ${result.imported} added, ${result.skipped} duplicate(s) skipped.`);$('creditorImportFile').value='';$('creditorImportFileName').textContent='No file selected';}
+  catch(err){toast(err.message)}finally{btn.textContent='Import and Merge';btn.disabled=!$('creditorImportFile').files?.length;}
+ });
+ $('creditorManagerRows')?.addEventListener('click',async e=>{
+  const edit=e.target.closest('[data-edit-creditor]');if(edit){const id=Number(edit.dataset.editCreditor),item=CREDIT_INSTITUTIONS.find(x=>Number(x.CreditorInstitutionID)===id);if(!item)return;const modal=$('creditInstitutionModal'),form=$('creditInstitutionForm');form.reset();modal.dataset.editId=String(id);modal.dataset.targetRow='-1';$('newInstitutionName').value=item.InstitutionName||'';$('newInstitutionType').value=item.InstitutionType||'';$('newInstitutionContactPerson').value=item.ContactPerson||'';$('newInstitutionContactDetails').value=item.ContactDetails||'';$('creditInstitutionTitle').textContent='Edit Bank / Cooperative / Lending Institution';$('saveCreditInstitution').textContent='Save Changes';modal.classList.add('open');$('newInstitutionName').focus();return;}
+  const del=e.target.closest('[data-delete-creditor]');if(del){const id=Number(del.dataset.deleteCreditor),item=CREDIT_INSTITUTIONS.find(x=>Number(x.CreditorInstitutionID)===id);if(!item||!confirm(`Delete ${item.InstitutionName} from branch ${BRANCH}? This will not delete it from other branches.`))return;del.disabled=true;try{const result=await api('loanCreditConfirmationBranchListDelete',{branchCode:BRANCH,data:{id}});CREDIT_INSTITUTIONS=result.items||[];syncCreditorDropdowns();renderCreditorManager();toast('Institution deleted from this branch list.');}catch(err){toast(err.message);del.disabled=false;}}
+ });
+}
+function ciLocalDraftKey(id){return 'isprojects_ci_unsaved_draft_'+String(id||'')}
+function captureLocalCIDraft(id){
+ const root=$('detailBody');if(!root||!id)return;
+ const fields={};
+ root.querySelectorAll('input[id],select[id],textarea[id]').forEach(el=>{
+  if(el.type==='file')return;
+  fields[el.id]=el.value;
+ });
+ const creditRows=[...root.querySelectorAll('#creditConfirmationRows .credit-entry')].map(row=>{
+  const v={};row.querySelectorAll('[data-credit]').forEach(el=>v[el.dataset.credit]=el.value);return v;
+ });
+ const accountRows=[...root.querySelectorAll('#recommendationAccountRows tr')].map(row=>{
+  const v={};row.querySelectorAll('[data-rec-account]').forEach(el=>v[el.dataset.recAccount]=el.value);return v;
+ });
+ try{localStorage.setItem(ciLocalDraftKey(id),JSON.stringify({savedAt:Date.now(),fields,creditRows,accountRows}));}catch(e){}
+}
+function restoreLocalCIDraft(id){
+ const root=$('detailBody');if(!root||!id)return false;
+ let draft=null;try{draft=JSON.parse(localStorage.getItem(ciLocalDraftKey(id))||'null')}catch(e){}
+ if(!draft||!draft.fields)return false;
+ Object.entries(draft.fields).forEach(([fieldId,value])=>{const el=document.getElementById(fieldId);if(el&&root.contains(el)&&el.type!=='file')el.value=value??''});
+ if(Array.isArray(draft.creditRows)&&draft.creditRows.length){
+  renderCreditRows(draft.creditRows);
+ }
+ if(Array.isArray(draft.accountRows)&&draft.accountRows.length){
+  renderRecommendationAccounts(draft.accountRows);
+ }
+ return true;
+}
+function bindLocalCIDraftAutosave(id){
+ const root=$('detailBody');if(!root||!id)return;
+ if(root.dataset.localDraftBound==='1')return;
+ root.dataset.localDraftBound='1';
+ const save=()=>captureLocalCIDraft(id);
+ root.addEventListener('input',save);
+ root.addEventListener('change',save);
+}
+function clearLocalCIDraft(id){
+ try{localStorage.removeItem(ciLocalDraftKey(id));}catch(e){}
+}
 
-        // Use ONLY line 1 (GA Monitor URL). Ignore line 2 (COC Portal URL).
-        const firstLine = (fileText.split(/\r?\n/)[0] || "").trim();
-        const parsed = new URL(firstLine);
+async function openDetail(id){
+ clearError();$('detailBody').innerHTML='<div class="empty">Loading application details…</div>';$('detailModal').classList.add('show');
+ try{
+  const d=await api('loanBranchApplicationDetail',{branchCode:BRANCH,data:{applicationID:id}});CURRENT_DETAIL=d;
+  const a=d.application||{},fields=flatten(d.applicantData||{});
+  const applicationTypeForCI=String(a.ApplicationType??a.applicationType??a.Type??a.type??'').trim().toUpperCase();
+  const isReloan=applicationTypeForCI==='RELOAN' || applicationTypeForCI.startsWith('RELOAN ');
+  // Resolve the latest CI record before using saved itemized expense values below.
+  const latestCI=(d.ciAssessments||[])[0]||null,ciFindings=latestCI?.findings||{};
+  const normalizeApplicantKey=value=>String(value??'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const applicantField=(...names)=>{const wanted=new Set(names.map(normalizeApplicantKey));const hit=fields.find(([k])=>wanted.has(normalizeApplicantKey(k))||wanted.has(normalizeApplicantKey(String(k).split(' · ').pop())));return hit?hit[1]:''};
+  const applicationType=String(a.ApplicationType||'').trim().toUpperCase();
+  const isNewOrRenew=applicationType.includes('NEW')||applicationType.includes('RENEW');
+  const defaultCILoanType=['NEW','RELOAN','RENEW','RECONSTRUCT'].find(t=>applicationType.includes(t))||'';
+  const grossPayFromApplication=applicantField('grossPay','grossMonthlySalary','grossMonthlyIncome','monthlyIncome','monthlySalary')||(fields.find(([k])=>normalizeApplicantKey(k).includes('grosspay'))||[])[1]||'';
+  const nthpFromApplication=applicantField('nthp','netTakeHomePay','netTakeHomePayMonthly','netPay')||(fields.find(([k])=>normalizeApplicantKey(k).includes('ntph')||normalizeApplicantKey(k).includes('nettakehomepay'))||[])[1]||'';
+  const expenseDefinitions=[
+   ['Electricity','expenseElectricity','electricityExpense'],
+   ['Rent','expenseRent','rentExpense'],
+   ['Communication / Subscriptions','expenseCommunication','communicationExpense'],
+   ['Food','expenseFood','foodExpense'],
+   ['Tuition / Education','expenseTuition','tuitionExpense'],
+   ['Transportation','expenseTransportation','transportationExpense'],
+   ['Water','expenseWater','waterExpense'],
+   ['Clothing','expenseClothing','clothingExpense'],
+   ['Others','expenseOthers','otherExpenses','othersExpense']
+  ];
+  const savedExpenseItems=ciFindings.monthlyExpensesItems&&typeof ciFindings.monthlyExpensesItems==='object'?ciFindings.monthlyExpensesItems:{};
+  const applicationExpenseItems=expenseDefinitions.map(([label,...keys])=>{const key=keys[0];const raw=Object.prototype.hasOwnProperty.call(savedExpenseItems,key)?savedExpenseItems[key]:applicantField(...keys);const n=Number(String(raw??'').replace(/[,₱\\s]/g,''));return {label,key,value:Number.isFinite(n)&&n>=0&&String(raw??'').trim()!==''?n:0};});
+  const applicationExpenseTotal=applicationExpenseItems.reduce((sum,item)=>sum+item.value,0);
+  const applicationExpenseBreakdown=applicationExpenseItems.filter(item=>item.value>0).map(item=>`${item.label}: ₱${item.value.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})}`).join(' · ');
+  const applicationExpenseSummaryHtml=`<div class="application-expense-summary-title">Editable itemized monthly expenses</div><div class="application-expense-summary-list">${applicationExpenseItems.map(item=>`<label class="application-expense-summary-item"><span>${esc(item.label)}</span><input class="ci-expense-item" id="ciExpense_${esc(item.key)}" data-expense-key="${esc(item.key)}" type="number" min="0" step="0.01" value="${item.value}" aria-label="${esc(item.label)} amount" style="width:125px;height:32px;padding:5px 7px;text-align:right"></label>`).join('')}</div><div class="application-expense-summary-total"><span>Total Monthly Expenses</span><strong id="ciExpenseItemsTotal">₱${applicationExpenseTotal.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})}</strong></div>`;
+  const findApplicantBankAccounts=(node,depth=0)=>{
+   if(!node||typeof node!=='object'||depth>7)return [];
+   if(!Array.isArray(node)){
+    for(const [key,value] of Object.entries(node))if(normalizeApplicantKey(key)==='bankaccounts'&&Array.isArray(value))return value;
+    for(const value of Object.values(node)){const found=findApplicantBankAccounts(value,depth+1);if(found.length)return found;}
+   }
+   return [];
+  };
+  const applicantBankAccounts=findApplicantBankAccounts(d.applicantData||{});
+  const maskBankNumber=value=>{const raw=String(value??'').trim();if(!raw)return '';const compact=raw.replace(/\s+/g,'');return compact.length<=4?'••••':`•••• ${compact.slice(-4)}`;};
+  const applicationBankAccountsText=applicantBankAccounts.length
+   ? applicantBankAccounts.map((bank,index)=>{const name=bank.bankName||bank.BankName||bank.name||`Bank Account ${index+1}`;const account=maskBankNumber(bank.accountNumber||bank.AccountNumber||bank.accountNo||bank.AccountNo);const card=maskBankNumber(bank.cardNumber||bank.CardNumber);const branch=bank.bankBranch||bank.BankBranch||bank.branch||'';return [name,account?`Account ${account}`:'Account number not supplied',card?`Card ${card}`:'',branch].filter(Boolean).join(' · ')}).join('\\n')
+   : 'No bank accounts were entered in the loan application.';
+  const applicationOtherIncome=applicantField('otherIncome','otherMonthlyIncome');
+  const creditHistoryItems=fields.filter(([k,v])=>normalizeApplicantKey(k).includes('credithistory')&&String(v??'').trim()!=='');
+  const creditHistorySummary=creditHistoryItems.map(([k,v])=>{const label=String(k).split(' · ').pop().replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/[._-]+/g,' ').trim();return normalizeApplicantKey(label)==='credithistory'?String(v):`${label}: ${v}`}).join(' · ')||applicantField('creditHistory','financialInformationCreditHistory');
+  const residencyFromApplication=applicantField('residency','residence','residentialAddress','presentAddress','currentAddress');
+  const occupationFromApplication=applicantField('occupation','occupationBusiness','employmentBusiness','businessOccupation','employment');
+  $('detailTitle').textContent=a.ApplicationNo||'Application Details';$('detailSub').textContent=`${a.ApplicantFullName||''} · ${a.ApplicationType||''} · ${a.Status||''}`;
+  let html='';
+  const applicantSummary=[['Applicant',a.ApplicantFullName],['Mobile',a.MobileNumber],['Email',a.EmailAddress],['Loan Type',a.LoanType],['Amount Applied',money(a.AmountApplied)],['Desired Term',a.DesiredLoanTerm],['Purpose',a.LoanPurpose],['Application Type',a.ApplicationType],['Channel',a.ApplicationChannel],['Received',dateText(a.ReceivedFromCentralAt)],['Assigned To',a.AssignedToName||'Unassigned'],['Status',a.Status]];
+  // Assignment controls are intentionally hidden in the application detail view.
+  // Show each applicant detail once. The database summary is authoritative;
+  // ApplicantDataJson may repeat the same values under alternate field names.
+  const applicantFieldIdentity=(raw)=>{
+   let key=String(raw??'').split(' · ').pop().replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/[._-]+/g,' ').replace(/\s+/g,' ').trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+   const aliases={
+    applicant:'applicantname',applicantname:'applicantname',applicantfullname:'applicantname',clientname:'applicantname',fullname:'applicantname',name:'applicantname',
+    mobile:'contactnumber',mobilenumber:'contactnumber',phone:'contactnumber',phonenumber:'contactnumber',contactnumber:'contactnumber',
+    email:'emailaddress',emailaddress:'emailaddress',
+    loantype:'loantype',typeofloan:'loantype',
+    amountapplied:'loanamountapplied',loanamountapplied:'loanamountapplied',
+    desiredterm:'desiredloanterm',desiredloanterm:'desiredloanterm',
+    purpose:'loanpurpose',loanpurpose:'loanpurpose',
+    applicationtype:'applicationtype',applicationchannel:'applicationchannel',channel:'applicationchannel',
+    received:'datereceived',receivedfromcentralat:'datereceived',datereceived:'datereceived',
+    assignedto:'assignedofficer',assignedtoname:'assignedofficer',assignedofficer:'assignedofficer',
+    status:'applicationstatus',applicationstatus:'applicationstatus',
+    grosspay:'grossmonthlysalary',grossmonthlysalary:'grossmonthlysalary',
+    loansavailed:'numberofloansavailed',noofloansavailed:'numberofloansavailed',numberofloansavailed:'numberofloansavailed',
+    othersourceofincome:'othersourcesofincome',othersourcesofincome:'othersourcesofincome'
+   };
+   return aliases[key]||key;
+  };
+  const applicantInfoSeen=new Set();
+  const applicantInfoUnique=[];
+  for(const [rawKey,value] of [...applicantSummary,...fields]){
+   if(value===null||value===undefined||String(value).trim()==='')continue;
+   const identity=applicantFieldIdentity(rawKey);
+   if(!identity||applicantInfoSeen.has(identity))continue;
+   applicantInfoSeen.add(identity);
+   applicantInfoUnique.push([rawKey,value]);
+  }
+  const applicationName=a.ApplicantFullName||applicantField('applicant name','applicantfullname','client name','clientname','full name')||'Applicant information unavailable';
+  const overviewLoanType=a.LoanType||applicantField('loan type','type of loan')||a.ApplicationType||'—';
+  const rawAppliedDate=a.DateApplied||a.ApplicationDate||a.SubmittedAt||a.CreatedAt||a.ReceivedFromCentralAt||applicantField('date applied','dateapplied','application date','applicationdate','submitted date');
+  const appliedDateText=rawAppliedDate?(()=>{const m=String(rawAppliedDate).match(/^(\d{4})-(\d{2})-(\d{2})/);const d=m?new Date(Number(m[1]),Number(m[2])-1,Number(m[3])):new Date(rawAppliedDate);return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('en-PH',{year:'numeric',month:'short',day:'numeric'})})():'—';
+  const overviewPurpose=a.LoanPurpose||applicantField('purpose','loan purpose')||'—';
+  const overviewOnly=new Set(['applicantname','loantype','loanpurpose','dateapplied','applicationdate','submitteddate']);
+  const applicantInfoRemaining=applicantInfoUnique.filter(([k])=>!overviewOnly.has(applicantFieldIdentity(k)));
+  const applicantInfoRows=applicantInfoRemaining.map(([k,v])=>`<div class="applicant-info-row"><span class="applicant-info-label">${esc(applicantDisplayLabel(k))}:</span><span class="applicant-info-value">${esc(v)}</span></div>`).join('');
+  html+=`<div class="section"><h3>Application Overview</h3><div class="application-overview"><div class="application-overview-main"><div class="application-overview-kicker">Applicant Name</div><div class="application-overview-name">${esc(applicationName)}</div><div class="application-overview-no">Application No.: ${esc(a.ApplicationNo||'—')}</div></div><div class="application-overview-grid"><div class="application-overview-item"><span class="application-overview-label">Loan Type</span><span class="application-overview-value">${esc(overviewLoanType)}</span></div><div class="application-overview-item"><span class="application-overview-label">Date Applied</span><span class="application-overview-value">${esc(appliedDateText)}</span></div><div class="application-overview-item"><span class="application-overview-label">Purpose</span><span class="application-overview-value">${esc(overviewPurpose)}</span></div></div></div><details class="applicant-info-collapse"><summary>Other Applicant Information <span class="small muted">${applicantInfoRemaining.length} details</span></summary><div class="applicant-info-list">${applicantInfoRows||'<div class="muted">No additional applicant information was supplied.</div>'}</div></details></div>`;
+  const reloanSaved=ciFindings.reloanApplication||{};
+   let savedCreditRows=ciFindings.creditConfirmations||ciFindings.creditConfirmationList||ciFindings.creditChecks||[];
+   if(typeof savedCreditRows==='string'){try{savedCreditRows=JSON.parse(savedCreditRows)}catch{savedCreditRows=[]}}
+   if(!Array.isArray(savedCreditRows))savedCreditRows=[];
+  const latestApproval=(d.approvals||[]).find(x=>x.ApprovalStage==='CLIENT_QUALIFICATION')||null;
+  const managerDecision=String(latestApproval?.Decision||'').toUpperCase();
+  const pendingManagerEdit=latestCI?.AssessmentStatus==='SUBMITTED' && managerDecision==='PENDING';
+  const canEditAssessment=!!d.canEditCI;
+  if(canEditAssessment){
+   html+=`<div class="section"><h3>Credit Investigation (CI) Assessment</h3><div class="ci-note">${pendingManagerEdit?'This assessment is submitted and awaiting the Branch Manager/OIC decision. You may continue to edit and save it until the manager approves or rejects it.':'Complete the interview and table CI findings. Save as draft while working, or submit the completed assessment to the Branch Manager/OIC.'}</div>
+    <div class="ci-grid">
+     ${isReloan?`<div class="reloan-paper-card ci-field full">
+       <div class="reloan-paper-title">RELOAN — Client Application Details</div>
+       <div class="reloan-paper-grid">
+        <div class="ci-field"><label for="rlDesignation">Designation</label><input id="rlDesignation" data-reloan value="${esc(reloanSaved.designation??applicantField('designation'))}"></div>
+        <div class="ci-field"><label for="rlCompanyOffice">Company / Employer</label><input id="rlCompanyOffice" data-reloan value="${esc(reloanSaved.companyOffice??applicantField('company office','companyoffice','employer'))}"></div>
+        <div class="ci-field"><label for="rlPresentAddress">Present Address</label><textarea id="rlPresentAddress" data-reloan>${esc(reloanSaved.presentAddress??applicantField('present address','presentaddress','address'))}</textarea></div>
+        <div class="ci-field"><label for="rlProvincialAddress">Provincial Address</label><textarea id="rlProvincialAddress" data-reloan>${esc(reloanSaved.provincialAddress??applicantField('provincial address','provincialaddress'))}</textarea></div>
+        <div class="ci-field"><label for="rlOfficeAddress">Office Address</label><textarea id="rlOfficeAddress" data-reloan>${esc(reloanSaved.officeAddress??applicantField('office address','officeaddress'))}</textarea></div>
+        <div class="ci-field"><label for="rlOtherIncomeSource">Other Source of Income</label><input id="rlOtherIncomeSource" data-reloan value="${esc(reloanSaved.otherIncomeSource??applicantField('other source of income','othersourceofincome'))}"></div>
+       </div>
+      </div>
+      <div class="reloan-paper-card ci-field full">
+       <div class="reloan-paper-title">Loan Application Figures</div>
+       <div class="reloan-paper-grid">
+        <div class="ci-field"><label for="rlPurpose">Purpose</label><textarea id="rlPurpose" data-reloan>${esc(reloanSaved.purpose??a.LoanPurpose??applicantField('purpose'))}</textarea></div>
+        <div class="ci-field"><label for="rlLoanType">Loan Type</label><input id="rlLoanType" data-reloan value="${esc(reloanSaved.loanType??a.LoanType??'RELOAN')}"></div>
+        <div class="ci-field"><label for="rlGrossPay">Gross Pay (₱)</label><input id="rlGrossPay" data-reloan type="number" min="0" step="0.01" value="${esc(reloanSaved.grossPay??applicantField('grosspay','gross pay'))}"></div>
+        <div class="ci-field"><label for="rlNTPH">Net Take-Home Pay (NTPH) (₱)</label><input id="rlNTPH" data-reloan type="number" min="0" step="0.01" value="${esc(reloanSaved.ntph??applicantField('ntph','net take home pay'))}"></div>
 
-        if (
-          parsed.protocol !== "https:" ||
-          !(parsed.hostname === "trycloudflare.com" ||
-            parsed.hostname.endsWith(".trycloudflare.com")) ||
-          parsed.username || parsed.password
-        ) {
-          throw new Error("Line 1 must be a valid HTTPS trycloudflare.com URL.");
-        }
+       </div>
+      </div>
+      <div class="reloan-paper-card ci-field full">
+       <div class="reloan-paper-title">RELOAN — CI Assessment</div>
+       <div class="reloan-paper-grid">
+        <div class="ci-field"><label for="rlEmploymentStatus">Employment Status</label><select id="rlEmploymentStatus" data-reloan>${['Regular/Permanent','Job Order/Contractual','Duly Elected','Duly Appointed','Business Owner','On Contract (Allottee)','Others'].map(v=>`<option ${String(reloanSaved.employmentStatus||'Regular/Permanent')===v?'selected':''}>${v}</option>`).join('')}</select></div>
+        <div class="ci-field"><label for="rlResidenceStatus">Residence Status</label><select id="rlResidenceStatus" data-reloan>${['Owned','New','Mortgage','Rented','Living with Parents','Relatives','In-Laws','Others'].map(v=>`<option ${String(reloanSaved.residenceStatus||'Owned')===v?'selected':''}>${v}</option>`).join('')}</select></div>
+        <div class="ci-field"><label for="rlAccountStatus">Account Status</label><select id="rlAccountStatus" data-reloan>${['Good','Delinquent','Deficit','Past Due','Compromised (PD/DQ)'].map(v=>`<option ${String(reloanSaved.accountStatus||'Good')===v?'selected':''}>${v}</option>`).join('')}</select></div>
+        <div class="ci-field"><label for="rlModeOfPayment">Mode of Payment</label><select id="rlModeOfPayment" data-reloan>${['ATM Card/Passbook','Walk-in','Post Dated Checks','Passbook','Through Disbursing Officer','Others'].map(v=>`<option ${String(reloanSaved.modeOfPayment||'ATM Card/Passbook')===v?'selected':''}>${v}</option>`).join('')}</select></div>
+        <div class="ci-field full"><label for="rlOtherCreditDealings">Other Credit Dealings</label><textarea id="rlOtherCreditDealings" data-reloan>${esc(reloanSaved.otherCreditDealings??'NA')}</textarea></div>
+        <div class="ci-field full"><label for="rlRecommendations">Recommendations</label><textarea id="rlRecommendations" data-reloan>${esc(reloanSaved.recommendations??'')}</textarea></div>
+        <div class="ci-field full"><label for="rlFindings">Findings</label><textarea id="rlFindings" data-reloan>${esc(reloanSaved.findings??'')}</textarea></div>
+        <div class="ci-field full"><label for="rlCIReminders">CI Reminders</label><textarea id="rlCIReminders" data-reloan>${esc(reloanSaved.ciReminders??'')}</textarea></div>
+        <div class="ci-field full"><label for="rlResidenceConfirmation">CI Confirmations (Residence)</label><textarea id="rlResidenceConfirmation" data-reloan>${esc(reloanSaved.residenceConfirmation??'')}</textarea></div>
+       </div>
+      </div>`:''}
+     <div class="reloan-paper-card ci-field full" id="recommendationAccountsCard">
+      <div class="reloan-paper-title">Loan Accounts</div>
+      <div class="reloan-paper-grid" style="display:block">
+       <div class="small muted" style="margin-bottom:9px">Enter the terms for the first account. Add another account only when applicable.</div>
+       <div class="table-wrap" style="overflow-x:auto"><table class="reloan-figures-table recommendation-accounts-table"><thead><tr><th>Account Type</th><th>Interest Rate (%)</th><th>Loan Amount (₱)</th><th>Term (months)</th><th>Monthly Amortization (₱)</th><th></th></tr></thead><tbody id="recommendationAccountRows"></tbody></table></div>
+       <div class="ci-actions" style="margin-top:10px"><button type="button" class="btn secondary" id="addRecommendationAccount">+ Add Account</button></div>
+       <div id="ciRecReloanTotalSummary" class="detail" style="margin-top:10px">
+        <label>${isReloan?'Total Recommended Loan Amount (₱)':'Total Recommended Credit Limit (₱)'}</label>
+        ${isReloan
+          ? '<strong id="ciRecReloanTotal">₱0.00</strong>'
+          : `<input id="ciRecCreditLimit" type="number" min="0" step="0.01" value="${esc(ciFindings.loanRecommendation?.creditLimit??'')}" placeholder="Enter recommended credit limit" aria-label="Total Recommended Credit Limit">`}
+       </div>
+      </div>
+     </div>
+     <div class="ci-field full reloan-paper-card">
+      <div class="reloan-paper-title">CI Recommendation</div>
+      <div class="reloan-paper-grid">
+       <div class="ci-field"><label for="ciRecommendation">CI Recommendation</label><select id="ciRecommendation" required><option value="">Select recommendation</option><option value="RECOMMEND" ${latestCI?.Recommendation==='RECOMMEND'?'selected':''}>Recommend</option><option value="NOT_RECOMMEND" ${latestCI?.Recommendation==='NOT_RECOMMEND'?'selected':''}>Not Recommend</option><option value="FOR_REVIEW" ${latestCI?.Recommendation==='FOR_REVIEW'?'selected':''}>For Further Review</option></select></div>
+       <div class="ci-field"><label for="ciRemarks">CI Remarks</label><textarea id="ciRemarks">${esc(latestCI?.Remarks||'')}</textarea></div>
+      </div>
+     </div>
+     <div class="ci-grid" id="standardCIInterviewAndRecommendation">
+     <div class="ci-interview-row ${isReloan?'reloan-hide-standard-ci':''}" style="${isReloan?'display:none':''}">
+     <div class="ci-field"><label for="ciInterviewDate">Interview Date</label><input type="date" id="ciInterviewDate" value="${esc(latestCI?.InterviewDate?String(latestCI.InterviewDate).slice(0,10):new Date().toISOString().slice(0,10))}"></div>
+     <div class="ci-field"><label for="ciResidence">Residence / Length of Stay</label><input id="ciResidence" value="${esc(ciFindings.residence||residencyFromApplication)}" placeholder="Current address and length of stay"></div>
+     <div class="ci-field"><label for="ciEmployment">Employment / Business</label><input id="ciEmployment" value="${esc(ciFindings.employment||occupationFromApplication)}" placeholder="Employer, position, or business"></div>
+     </div>
+     <input type="hidden" id="ciOtherIncome" value="${esc(ciFindings.otherIncome??applicationOtherIncome??'')}">
 
-        // Permanent vehicle QR links use:
-        // launcher.html?vehicle=VEHICLE_ID
-        // The vehicle ID is forwarded to the current Cloudflare portal.
-        const params = new URLSearchParams(window.location.search);
-        const vehicleId = (params.get("vehicle") || "").trim();
-        const assignedQr = (params.get("qr") || "").trim();
-        const assignedBranch = (params.get("branch") || "").trim();
-        const requestedModule = (params.get("module") || "").trim().toLowerCase();
+     <div class="ci-field full ci-section-uniform ${isReloan?'reloan-hide-standard-ci':''}" style="${isReloan?'display:none':''}"><div class="ci-section-heading">1. CHARACTER</div><div class="ci-section-body"><div class="ci-grid">
+      <div class="ci-field"><label for="ciCharacter">Personal</label><textarea id="ciCharacter" placeholder="Personal character, honesty, integrity, behavior, and personal references.">${esc(ciFindings.characterPersonal||ciFindings.character||ciFindings.characterReferences||ciFindings.creditBackground||'')}</textarea></div>
+      <div class="ci-field"><label for="ciCharacterPublic">Public</label><textarea id="ciCharacterPublic" placeholder="Public reputation, community standing, and public references.">${esc(ciFindings.characterPublic||'')}</textarea></div>
+     </div></div></div>
+     <div class="ci-field full ci-section-uniform ${isReloan?'reloan-hide-standard-ci':''}" style="${isReloan?'display:none':''}">
+      <div class="ci-section-heading">2. CAPACITY</div><div class="ci-section-body">
+      <div class="ci-note"><label for="ciCapacity" style="display:block;margin-bottom:5px">Remarks</label><textarea id="ciCapacity" placeholder="CI assessment of the applicant’s ability and capacity to repay.">${esc(ciFindings.capacity||'')}</textarea></div>
+      <input type="hidden" id="ciMonthlyExpensesBreakdown" value="${esc(applicationExpenseBreakdown)}"><input type="hidden" id="ciApplicationType" value="${esc(defaultCILoanType||applicationType)}">
+      <div class="capacity-subtitle">INCOME</div>
+      <div class="ci-grid">
+       <div class="ci-field"><label for="ciMonthlyIncome">Gross Pay (₱)</label><input id="ciMonthlyIncome" type="number" min="0" step="0.01" value="${esc(grossPayFromApplication||ciFindings.monthlyIncome||'')}" placeholder="Linked from application"></div>
+       <div class="ci-field"><label for="ciNTPH">Net Take-Home Pay (NTPH) (₱)</label><input id="ciNTPH" type="number" min="0" step="0.01" value="${esc(nthpFromApplication||ciFindings.netTakeHomePay||'')}" placeholder="Linked from application"></div>
+       <div class="ci-field full capacity-expenses-field"><label for="ciMonthlyExpenses">Total Monthly Expenses (₱) <span class="capacity-expense-note">Linked from the applicant’s Monthly Expenses section.</span></label><textarea id="ciMonthlyExpenses" placeholder="Enter total monthly expenses and/or explanatory comments (e.g. ₱12,500 – includes food, utilities, and transportation).">${esc(ciFindings.monthlyExpenses??(applicationExpenseTotal>0?applicationExpenseTotal:''))}</textarea><div class="application-expense-summary" id="ciApplicationExpenseSummary">${applicationExpenseSummaryHtml}</div></div>
+       <div class="ci-field full"><label for="ciExistingLoans">Existing Loans / Obligations (Summary) — Financial Information · Credit History</label><textarea id="ciExistingLoans" placeholder="Review and edit the applicant’s existing loans and obligations.">${esc(ciFindings.existingLoans??(creditHistorySummary||'No credit history details supplied in the application.'))}</textarea></div>
+      </div>
+      </div>
+     </div>
+     <div class="ci-field full ci-section-uniform ${isReloan?'reloan-hide-standard-ci':''}" style="${isReloan?'display:none':''}"><div class="ci-section-heading">3. CAPITAL</div><div class="ci-section-body"><textarea id="ciCapital" placeholder="Describe savings, investments, properties, business assets, and other financial resources of the applicant.">${esc(ciFindings.capital||ciFindings.capitalFindings||'')}</textarea></div></div>
+     <div class="ci-field full ci-section-uniform ${isReloan?'reloan-hide-standard-ci':''}" style="${isReloan?'display:none':''}">
+      <div class="ci-section-heading">4. CONDITIONS</div><div class="ci-section-body">
+      <div class="ci-grid">
+       <div class="ci-field"><label for="ciConditionResidency">Residency (linked from application)</label><input id="ciConditionResidency" value="${esc(residencyFromApplication||ciFindings.conditionResidency||'')}" readonly></div>
+       <div class="ci-field"><label for="ciConditionResidencyRemarks">Residency Comments</label><textarea id="ciConditionResidencyRemarks" placeholder="Add verification comments about the applicant’s residency.">${esc(ciFindings.conditionResidencyRemarks||'')}</textarea></div>
+       <div class="ci-field"><label for="ciConditionOccupation">Occupation (linked from application)</label><input id="ciConditionOccupation" value="${esc(occupationFromApplication||ciFindings.conditionOccupation||'')}" readonly></div>
+       <div class="ci-field"><label for="ciConditionOccupationRemarks">Occupation Comments</label><textarea id="ciConditionOccupationRemarks" placeholder="Add comments about the applicant’s occupation, work stability, or business.">${esc(ciFindings.conditionOccupationRemarks||'')}</textarea></div>
+       <div class="ci-field full"><label for="ciConditionHealth">Health Comments</label><textarea id="ciConditionHealth" placeholder="Record relevant health-related observations or verification, as appropriate.">${esc(ciFindings.conditionHealth||'')}</textarea></div>
+       <div class="ci-field full"><label for="ciConditions">Other Conditions Remarks</label><textarea id="ciConditions" placeholder="Describe other loan, economic, business, or repayment conditions.">${esc(ciFindings.conditions||ciFindings.condition||'')}</textarea></div>
+      </div></div>
+     </div>
+     <div class="ci-field full ci-section-uniform ${isReloan?'reloan-hide-standard-ci':''}" style="${isReloan?'display:none':''}"><div class="ci-section-heading">5. COLLATERAL</div><div class="ci-section-body"><label for="ciBankAccountsSummary">Bank Accounts from Loan Application (editable)</label><textarea id="ciBankAccountsSummary" placeholder="Bank accounts linked from the loan application; you may edit these details.">${esc(ciFindings.bankAccountsSummary??applicationBankAccountsText)}</textarea><textarea id="ciCollateral" placeholder="Describe the collateral/security offered, ownership, estimated value, condition, and verification (if applicable).">${esc(ciFindings.collateral||'')}</textarea></div>
+     </div>
+     <div class="ci-field full reloan-paper-card ci-section-uniform"><details class="comaker-collapse"><summary class="reloan-paper-title">6. CO-MAKER</summary><div class="ci-grid ${isReloan?'reloan-paper-grid':''}">
+      <div class="ci-field full"><label for="ciComakerName">Select Co-Maker from Client Records (web_Client)</label><input id="ciComakerName" list="ciComakerOptions" value="${esc(ciFindings.comakerName||ciFindings.coMakerName||'')}" placeholder="Type client name or client code to search" autocomplete="off"><datalist id="ciComakerOptions"></datalist><input type="hidden" id="ciComakerClientId" value="${esc(ciFindings.comakerClientId||'')}"><div class="small muted">Select a matching client record. Profile details below will be filled automatically.</div></div>
+      <div class="ci-field"><label for="ciComakerAddress">Address</label><input id="ciComakerAddress" value="${esc(ciFindings.comakerAddress||ciFindings.coMakerAddress||'')}" readonly></div>
+      <div class="ci-field"><label for="ciComakerOccupation">Occupation</label><input id="ciComakerOccupation" value="${esc(ciFindings.comakerOccupation||'')}" readonly></div>
+      <div class="ci-field"><label for="ciComakerDesignation">Designation</label><input id="ciComakerDesignation" value="${esc(ciFindings.comakerDesignation||'')}" readonly></div>
+      <div class="ci-field"><label for="ciComakerEmploymentStatus">Employment Status</label><input id="ciComakerEmploymentStatus" value="${esc(ciFindings.comakerEmploymentStatus||'')}" readonly></div>
+      <div class="ci-field full"><label for="ciComaker">Other Remarks (manual entry)</label><textarea id="ciComaker" placeholder="Enter Co-Maker verification remarks, willingness to guarantee, capacity to pay, and other observations.">${esc(ciFindings.comaker||ciFindings.coMaker||ciFindings.comakerFindings||'')}</textarea></div>
+     </div></details></div>
+     <div class="ci-field full reloan-paper-card ci-section-uniform">
+      <div class="ci-section-heading">Credit Confirmation — Multiple Creditors</div><div class="ci-section-body">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+       <div style="display:flex;align-items:center;gap:8px;font-weight:700;min-width:240px">Bank / Cooperative / Lending Institution <button type="button" class="add-credit-inline" id="addInstitutionTop" title="Add institution to this branch list" aria-label="Add institution to this branch list">+</button> <button type="button" class="btn secondary" id="manageCreditorInstitutions" style="padding:6px 10px;font-size:12px">Manage / Import</button></div>
+       <div class="ci-note" style="margin:0;flex:1;min-width:240px">Record each bank, cooperative, or lending institution separately. Add one entry for every creditor contacted or checked.</div>
+      </div>
+      <div id="creditConfirmationRows"></div>
+      <div style="display:flex;justify-content:flex-start;margin-top:12px"><button type="button" class="btn secondary" id="addAnotherCreditor" style="white-space:nowrap">＋ Add Another Creditor</button></div>
+    </div>
+     </div>
+     <div class="ci-grid ${isReloan?'reloan-hide-standard-ci':''}" id="standardCIOtherFindings" style="${isReloan?'display:none':''}">
+     <div class="ci-field full ci-section-uniform"><div class="ci-section-heading">OTHER FINDINGS</div><div class="ci-section-body"><textarea id="ciOtherFindings" placeholder="Record other relevant observations, discrepancies, risks, or supporting findings.">${esc(ciFindings.otherFindings||ciFindings.other||'')}</textarea></div></div>
+     <div class="ci-field full ci-section-uniform"><div class="ci-section-heading">CI REMINDERS</div><div class="ci-section-body"><textarea id="ciReminders" placeholder="Record follow-up reminders, pending verifications, and items to be checked before processing.">${esc(ciFindings.ciReminders||'')}</textarea></div></div>
+     <div class="ci-field full ci-section-uniform"><div class="ci-section-heading">OVERALL CI ASSESSMENT / SUMMARY</div><div class="ci-section-body"><div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button type="button" class="btn secondary" id="regenerateCISummary">Regenerate Summary</button></div><textarea id="ciFindings" style="min-height:110px">${esc(ciFindings.assessment||'')}</textarea><div class="small muted">Automatically prepared from the recommended account types, rates, amounts, terms, monthly amortizations, and credit limit. You may edit the text or regenerate it.</div></div></div>
 
-        let destination;
-        if (assignedQr) {
-          // Assigned Monitoring QR: preserve the type token and branch.
-          const target = new URL("/assigned-monitoring.html", parsed.origin);
-          target.searchParams.set("qr", assignedQr);
-          if (assignedBranch) target.searchParams.set("branch", assignedBranch);
-          destination = target.toString();
-        } else if (vehicleId) {
-          // Vehicle QR: preserve the selected vehicle ID.
-          const target = new URL("/car-monitoring.html", parsed.origin);
-          target.searchParams.set("vehicle", vehicleId);
-          destination = target.toString();
-        } else if (requestedModule === "reloan-application" || requestedModule === "reloan") {
-          // Permanent Reloan Application links are routed through this launcher.
-          const target = new URL("/reloan-application", parsed.origin);
-          if (assignedBranch) target.searchParams.set("branch", assignedBranch);
-          destination = target.toString();
-        } else {
-          // Keep the original default behavior for ordinary portal access.
-          destination = new URL("/ga-monitor", parsed.origin).toString();
-        }
-
-        window.location.replace(destination);
-      } catch (error) {
-        status.textContent =
-          "Unable to read the first line of the GitHub URL file. Check that the repository is public " +
-          "and line 1 of isportal-url.txt contains a valid GA Monitor HTTPS trycloudflare.com URL.";
-        retry.style.display = "inline-block";
-        console.error("Could not read the GitHub URL file:", error);
-      }
-    }
-
-    openPortal();
-  </script>
-  <script>
-    // Keep the existing launcher behavior and IDs, while improving status presentation.
-    const statusObserver = new MutationObserver(() => {
-      const text = document.getElementById("status").textContent || "";
-      const isError = document.getElementById("retry").style.display !== "none";
-      document.getElementById("statusLabel").textContent =
-        isError ? "Connection needs attention" :
-        (text.toLowerCase().includes("opening") ? "Connection verified" : "Establishing connection");
-      document.getElementById("statusIcon").innerHTML = isError
-        ? '<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 8v5m0 4h.01M10.3 3.9 2.8 17.2A2 2 0 0 0 4.5 20h15a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-        : '<span class="spinner"></span>';
-    });
-    statusObserver.observe(document.getElementById("status"), { childList: true, characterData: true, subtree: true });
-  </script>
+     </div>
+    </div><div class="ci-actions"><button class="btn secondary" id="saveCIDraft">Save Draft</button><button class="btn" id="submitCIAssessment">${pendingManagerEdit?'Save Assessment Changes':'Submit CI Assessment'}</button></div><div class="ci-note"><strong>CI Supporting Documents</strong><div class="ci-actions"><input type="file" id="ciAttachment" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xlsx"><button class="btn secondary" id="uploadCIAttachment">Upload CI Document</button></div><div class="small muted">PDF, JPG, PNG, DOC, DOCX or XLSX · maximum 10 MB per file</div></div></div>`;
+  } else if((d.ciAssessments||[]).length){
+   html+=`<div class="section"><h3>Credit Investigation (CI) Assessment</h3>${(d.ciAssessments||[]).map(ci=>`<div class="ci-history"><h4>${esc(ci.AssessmentStatus)} · ${esc(ci.Recommendation||'No recommendation')}</h4><div class="small muted">Interview: ${esc(dateText(ci.InterviewDate))} · Prepared by: ${esc(ci.InterviewedByName||ci.CreatedByName||'—')}</div><div>${esc(ci.Remarks||'')}</div>${Object.entries(ci.findings||{}).map(([k,v])=>{if(v&&typeof v==='object'&&!Array.isArray(v))return Object.entries(v).map(([sk,sv])=>`<div class="small"><strong>${esc(k)} · ${esc(sk)}:</strong> ${esc(sv??'')}</div>`).join('');if(Array.isArray(v))return `<div class="small"><strong>${esc(k)}:</strong> ${esc(JSON.stringify(v))}</div>`;return `<div class="small"><strong>${esc(k)}:</strong> ${esc(v??'')}</div>`}).join('')}</div>`).join('')}</div>`;
+  }
+  if(d.canApprove && latestCI && latestCI.AssessmentStatus==='SUBMITTED'){
+   html+=`<div class="section"><h3>Branch Manager / OIC — Client Qualification Decision</h3><div class="ci-note">Review the submitted CI assessment before deciding whether the applicant is qualified to proceed to loan processing.</div><div class="decisionbar"><div class="ci-field"><label for="managerRemarks">Decision Remarks</label><textarea id="managerRemarks" placeholder="Required when rejecting; recommended for all decisions"></textarea></div><div class="ci-actions"><button class="btn green" id="approveClient">Approve Applicant</button><button class="btn red" id="rejectClient">Reject Applicant</button><button class="btn gray" id="returnCI">Return to CI</button></div></div></div>`;
+  }
+  if((d.approvals||[]).length){html+=`<div class="section"><h3>Approval History</h3>${(d.approvals||[]).map(ap=>`<div class="historyrow"><div><strong>${esc(ap.ApprovalStage)} · ${esc(ap.Decision)}</strong><div class="small muted">${esc(ap.ApproverName||'Pending approver')} ${ap.DecisionRemarks?' — '+esc(ap.DecisionRemarks):''}</div></div><div class="small muted">${esc(dateText(ap.DecidedAt||ap.CreatedAt))}</div></div>`).join('')}</div>`}
+  html+=`<div class="section"><h3>Supporting Documents (${(d.attachments||[]).length})</h3>${(d.attachments||[]).map(f=>`<div class="docrow"><div><div class="fname">📎 ${esc(f.OriginalFileName)}</div><div class="small muted">${esc(f.ContentType||'File')} · ${(Number(f.SizeBytes||0)/1024).toFixed(1)} KB · ${esc(dateText(f.ReceivedAt))}</div></div><button class="view" data-download="${esc(f.AttachmentID)}">Download</button></div>`).join('')||'<div class="muted">No supporting documents were received.</div>'}</div>`;
+  html+=`<div class="section"><h3>Application History</h3>${(d.history||[]).map(h=>`<div class="historyrow"><div><strong>${esc(h.EventType)}</strong><div class="small muted">${esc(h.Remarks||'')}</div><div class="small muted">${esc(h.ChangedByName||'System')}</div></div><div class="small muted">${esc(dateText(h.ChangedAt))}</div></div>`).join('')||'<div class="muted">No history records yet.</div>'}</div>`;
+  $('detailBody').innerHTML=html;
+  if(d.canEditCI){renderCreditRows(savedCreditRows);bindCreditRows();bindCreditInstitutionModal();}
+  const savedRec=ciFindings.loanRecommendation||{};
+  const recFields={ciRecMode:'mode',ciRecLoanType:'loanType',ciRecCreditLimit:'creditLimit',ciRecRemarks:'remarks'};
+  Object.entries(recFields).forEach(([id,key])=>{const el=$(id);if(el&&savedRec[key]!==undefined&&savedRec[key]!==null&&String(savedRec[key]).trim()!=='')el.value=savedRec[key]});if($('ciRecLoanType'))$('ciRecLoanType').value=defaultCILoanType||String(savedRec.loanType||'').toUpperCase();
+  let savedAccounts=Array.isArray(savedRec.accounts)?savedRec.accounts:[];
+  if(!savedAccounts.length && Array.isArray(d.applicantData?.loanAccounts)) savedAccounts=d.applicantData.loanAccounts;
+  if(!savedAccounts.length){
+   const legacy=[['account1Rate','account1Amount','account1Term','account1Amortization'],['account2Rate','account2Amount','account2Term','account2Amortization']];
+   savedAccounts=legacy.map(keys=>({rate:savedRec[keys[0]]||'',amount:savedRec[keys[1]]||'',term:savedRec[keys[2]]||'',amortization:savedRec[keys[3]]||''}));
+   while(savedAccounts.length>1&&!Object.values(savedAccounts[savedAccounts.length-1]).some(v=>String(v??'').trim()))savedAccounts.pop();
+  }
+  renderRecommendationAccounts(savedAccounts);
+  $('addRecommendationAccount')?.addEventListener('click',()=>{const rows=currentRecommendationAccounts();rows.push({});renderRecommendationAccounts(rows);updateLoanRecommendationAnalysis();updateOverallCISummary()});
+  $('recommendationAccountRows')?.addEventListener('click',e=>{const b=e.target.closest('[data-remove-recommendation-account]');if(!b)return;const rows=currentRecommendationAccounts();rows.splice(Number(b.dataset.removeRecommendationAccount),1);renderRecommendationAccounts(rows);updateLoanRecommendationAnalysis()});
+  bindLoanRecommendationAnalysis();
+  if($('ciFindings')){
+   if(ciFindings.assessmentAutoGenerated===true)$('ciFindings').dataset.generated='1';
+   else if(String(ciFindings.assessment||'').trim())$('ciFindings').dataset.userEdited='1';
+   bindOverallCISummary();
+  }
+  const assign=$('saveAssignment');if(assign)assign.addEventListener('click',saveAssignment);
+  const draft=$('saveCIDraft');if(draft)draft.addEventListener('click',()=>saveCIAssessment(false));
+  const submitCI=$('submitCIAssessment');if(submitCI)submitCI.addEventListener('click',()=>saveCIAssessment(true));
+  const uploadCI=$('uploadCIAttachment');if(uploadCI)uploadCI.addEventListener('click',uploadCIAttachment);
+  const approve=$('approveClient');if(approve)approve.addEventListener('click',()=>decideClient('APPROVED'));
+  const reject=$('rejectClient');if(reject)reject.addEventListener('click',()=>decideClient('REJECTED'));
+  const returnCI=$('returnCI');if(returnCI)returnCI.addEventListener('click',()=>decideClient('RETURNED'));
+  document.querySelectorAll('[data-download]').forEach(b=>b.addEventListener('click',()=>downloadDocument(id,b.dataset.download,b)));
+  const recoveredLocalDraft=restoreLocalCIDraft(id);bindLocalCIDraftAutosave(id);if(recoveredLocalDraft)toast('Recovered your unsaved CI entries from this browser.');
+ }catch(e){$('detailBody').innerHTML=`<div class="error" style="display:block">${esc(e.message)}</div>`}
+}
+ const coMakerLookupCache=new Map();
+ let coMakerLookupTimer=null;
+ function bindCoMakerLookup(){
+  const input=$('ciComakerName'),list=$('ciComakerOptions');if(!input||!list)return;
+  const selectedId=Number($('ciComakerClientId')?.value||0);
+  input.addEventListener('input',()=>{
+   $('ciComakerClientId').value='';
+   clearTimeout(coMakerLookupTimer);
+   const term=input.value.trim();
+   if(term.length<2){list.innerHTML='';return}
+   coMakerLookupTimer=setTimeout(()=>searchCoMakers(term),250);
+  });
+  input.addEventListener('change',applyCoMakerSelection);
+  input.addEventListener('blur',()=>setTimeout(applyCoMakerSelection,120));
+  if(selectedId)searchCoMakers('',selectedId);
+ }
+ async function searchCoMakers(search,clientId=0){
+  const list=$('ciComakerOptions');if(!list)return;
+  try{
+   const data=await api('loanCoMakerSearch',{branchCode:BRANCH,data:{search,clientId}});
+   const items=Array.isArray(data.items)?data.items:[];
+   list.innerHTML=items.map(c=>{
+    const label=`${c.ClientName}${c.ClientCode?' — '+c.ClientCode:''} [${c.ClientId}]`;
+    coMakerLookupCache.set(label,c);return `<option value="${esc(label)}"></option>`;
+   }).join('');
+   if(clientId&&items.length){
+    const c=items[0],label=`${c.ClientName}${c.ClientCode?' — '+c.ClientCode:''} [${c.ClientId}]`;
+    coMakerLookupCache.set(label,c);$('ciComakerName').value=label;fillCoMakerProfile(c);
+   }
+  }catch(e){console.warn('Co-Maker client lookup failed:',e.message);toast(e.message)}
+ }
+ function applyCoMakerSelection(){
+  const input=$('ciComakerName');if(!input)return;
+  const c=coMakerLookupCache.get(input.value);
+  if(c){fillCoMakerProfile(c);return}
+  const match=input.value.match(/\\[(\\d+)\\]$/);
+  if(match){searchCoMakers('',Number(match[1]));return}
+  if($('ciComakerClientId'))$('ciComakerClientId').value='';
+ }
+ function fillCoMakerProfile(c){
+  $('ciComakerClientId').value=String(c.ClientId||'');
+  $('ciComakerName').value=`${c.ClientName||''}${c.ClientCode?' — '+c.ClientCode:''} [${c.ClientId}]`;
+  $('ciComakerAddress').value=c.SchoolAddress||'';
+  $('ciComakerOccupation').value=c.Occupation||'';
+  $('ciComakerDesignation').value=c.Designation||'';
+  $('ciComakerEmploymentStatus').value=c.EmploymentStatus||'';
+ }
+async function saveAssignment(){
+ const select=$('assignee'),btn=$('saveAssignment');btn.disabled=true;
+ try{await api('loanBranchAssign',{branchCode:BRANCH,data:{applicationID:CURRENT_DETAIL.application.ApplicationID,userID:select.value?Number(select.value):null}});
+ toast('Application assignment saved.');await openDetail(CURRENT_DETAIL.application.ApplicationID);await loadRows();
+ }catch(e){toast(e.message)}finally{btn.disabled=false}
+}
+function moneyCI(v){return '₱'+(Number(v||0)||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function currentRecommendationAccounts(){
+ return [...document.querySelectorAll('#recommendationAccountRows tr')].map(row=>({
+  accountType:row.querySelector('[data-rec-account="accountType"]')?.value||'',
+  rate:row.querySelector('[data-rec-account="rate"]')?.value||'',
+  amount:row.querySelector('[data-rec-account="amount"]')?.value||'',
+  term:row.querySelector('[data-rec-account="term"]')?.value||'',
+  amortization:row.querySelector('[data-rec-account="amortization"]')?.value||''
+ }));
+}
+function renderRecommendationAccounts(accounts){
+ const body=$('recommendationAccountRows');if(!body)return;
+ const rows=Array.isArray(accounts)&&accounts.length?accounts:[{}];
+ body.innerHTML=rows.map((a,i)=>`<tr>
+  <td data-label="Account Type"><select aria-label="Account ${i+1} Type" data-rec-account="accountType"><option value="">Select account type</option><option value="Fixed Account" ${String(a.accountType||'')==='Fixed Account'?'selected':''}>Fixed Account</option><option value="Diminishing Account" ${String(a.accountType||'')==='Diminishing Account'?'selected':''}>Diminishing Account</option><option value="Add-on Interest" ${String(a.accountType||'')==='Add-on Interest'?'selected':''}>Add-on Interest</option><option value="Flat Rate" ${String(a.accountType||'')==='Flat Rate'?'selected':''}>Flat Rate</option><option value="Monthly Interest" ${String(a.accountType||'')==='Monthly Interest'?'selected':''}>Monthly Interest</option><option value="Daily Interest" ${String(a.accountType||'')==='Daily Interest'?'selected':''}>Daily Interest</option><option value="Annual Interest" ${String(a.accountType||'')==='Annual Interest'?'selected':''}>Annual Interest</option></select></td>
+  <td data-label="Interest Rate (%)"><input aria-label="Account ${i+1} Interest Rate (%)" data-rec-account="rate" type="number" min="0" step="0.01" value="${esc(a.rate??'')}" placeholder="0.00"></td>
+  <td data-label="Loan Amount (₱)"><input aria-label="Account ${i+1} Loan Amount" data-rec-account="amount" type="number" min="0" step="0.01" value="${esc(a.amount??'')}" placeholder="0.00"></td>
+  <td data-label="Term (months)"><input aria-label="Account ${i+1} Term" data-rec-account="term" type="number" min="0" step="1" value="${esc(a.term??'')}" placeholder="0"></td>
+  <td data-label="Monthly Amortization (₱)"><input aria-label="Account ${i+1} Monthly Amortization" data-rec-account="amortization" type="number" min="0" step="0.01" value="${esc(a.amortization??'')}" placeholder="0.00"></td>
+  <td><button type="button" class="remove-credit" data-remove-recommendation-account="${i}" ${rows.length===1?'disabled title="At least one account is required"':''}>Remove</button></td>
+ </tr>`).join('');
+ body.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',()=>{updateLoanRecommendationAnalysis();updateOverallCISummary()});el.addEventListener('change',()=>{updateLoanRecommendationAnalysis();updateOverallCISummary()})});
+}
+function formatCIRate(value){
+ const n=Number(value);if(!Number.isFinite(n))return String(value||'').trim();
+ return n.toLocaleString('en-PH',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2})+'%';
+}
+function buildOverallCISummary(){
+ const rows=currentRecommendationAccounts().map((a,i)=>({
+  accountType:String(a.accountType||'').trim(),rate:String(a.rate||'').trim(),amount:Number(a.amount||0)||0,term:String(a.term||'').trim(),amortization:Number(a.amortization||0)||0,index:i+1
+ })).filter(a=>a.amount>0||a.rate||a.term||a.amortization>0);
+ if(!rows.length)return '';
+ const parts=rows.map(a=>{
+  const label=a.accountType||`Account ${a.index}`;
+  const rate=a.rate?` (${formatCIRate(a.rate)})`:'';
+  const term=a.term?` to be granted in a term maximum of ${a.term} months`:'';
+  return `Php ${a.amount.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})} on ${label}${rate}${term}`;
+ });
+ const monthlyObligations=rows.reduce((sum,a)=>sum+a.amortization,0);
+ const totalAmount=rows.reduce((sum,a)=>sum+a.amount,0);
+ const loanType=String($('ciRecLoanType')?.value||$('ciApplicationType')?.value||'').trim().toUpperCase();
+ const limit=Number($('ciRecCreditLimit')?.value||0);
+ const decision=String($('ciRecommendation')?.value||'').toUpperCase();
+ const recommendationText=decision==='NOT_RECOMMEND'
+  ? `Based on the above findings, I do not recommend approval of the proposed loan as presented. The proposed accounts are ${parts.join(' and ')}`
+  : `Based on the above findings, I recommend approval for an amount of ${parts.join(' and ')}`;
+ const amountNote=loanType==='NEW'&&limit>0?` Credit limit: Php ${limit.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})}.`:loanType==='RELOAN'?` Total recommended loan amount: Php ${totalAmount.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})}.`:'';
+ return `${recommendationText}, with monthly obligations of Php ${monthlyObligations.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})}.${amountNote}`;
+}
+function updateOverallCISummary(force=false){
+ const field=$('ciFindings');if(!field)return;
+ if(field.dataset.userEdited==='1'&&!force)return;
+ const summary=buildOverallCISummary();if(!summary)return;
+ field.value=summary;field.dataset.generated='1';field.dataset.userEdited='0';
+}
+function bindOverallCISummary(){
+ const field=$('ciFindings');if(!field)return;
+ if(field.value.trim()&&field.dataset.generated!=='1'&&field.dataset.userEdited!=='0')field.dataset.userEdited='1';
+ field.addEventListener('input',()=>{if(field.dataset.generated==='1')field.dataset.userEdited='1'});
+ ['ciRecommendation','ciRecCreditLimit'].forEach(id=>$(id)?.addEventListener('input',()=>updateOverallCISummary()));
+ ['ciRecommendation','ciRecCreditLimit'].forEach(id=>$(id)?.addEventListener('change',()=>updateOverallCISummary()));
+ $('regenerateCISummary')?.addEventListener('click',()=>{field.dataset.userEdited='0';updateOverallCISummary(true)});
+ updateOverallCISummary();
+}
+function bindLoanRecommendationAnalysis(){
+ const ids=['ciMonthlyIncome','ciOtherIncome','ciExistingLoans'];
+ ids.forEach(id=>$(id)?.addEventListener('input',updateLoanRecommendationAnalysis));
+ ids.forEach(id=>$(id)?.addEventListener('change',updateLoanRecommendationAnalysis));
+ $('creditConfirmationRows')?.addEventListener('input',updateLoanRecommendationAnalysis);
+ updateLoanRecommendationAnalysis();
+}
+function updateLoanRecommendationAnalysis(){
+ const total=$('ciRecReloanTotal');
+ if(total)total.textContent=moneyCI(currentRecommendationAccounts().reduce((sum,a)=>sum+(Number(a.amount)||0),0));
+}
+async function saveCIAssessment(submit){
+ const btn=submit?$('submitCIAssessment'):$('saveCIDraft');
+ if(submit&&!$('ciRecommendation')?.value){toast('Please select a CI Recommendation before submitting the assessment.');$('ciRecommendation')?.focus();return;}
+ if(btn)btn.disabled=true;
+ try{
+  const findings={residence:$('ciResidence').value.trim(),employment:$('ciEmployment').value.trim(),monthlyIncome:$('ciMonthlyIncome').value,otherIncome:$('ciOtherIncome').value,monthlyExpenses:$('ciMonthlyExpenses').value,existingLoans:$('ciExistingLoans').value.trim(),creditConfirmations:currentCreditRows(),...(String(CURRENT_DETAIL.application.ApplicationType||'').toUpperCase()==='RELOAN'?{reloanApplication:{designation:$('rlDesignation')?.value.trim()||'',presentAddress:$('rlPresentAddress')?.value.trim()||'',provincialAddress:$('rlProvincialAddress')?.value.trim()||'',companyOffice:$('rlCompanyOffice')?.value.trim()||'',officeAddress:$('rlOfficeAddress')?.value.trim()||'',otherIncomeSource:$('rlOtherIncomeSource')?.value.trim()||'',purpose:$('rlPurpose')?.value.trim()||'',grossPay:$('rlGrossPay')?.value||'',ntph:$('rlNTPH')?.value||'',loanType:$('rlLoanType')?.value.trim()||'',employmentStatus:$('rlEmploymentStatus')?.value||'Regular/Permanent',residenceStatus:$('rlResidenceStatus')?.value||'Owned',accountStatus:$('rlAccountStatus')?.value||'Good',modeOfPayment:$('rlModeOfPayment')?.value||'ATM Card/Passbook',otherCreditDealings:$('rlOtherCreditDealings')?.value.trim()||'NA',recommendations:$('rlRecommendations')?.value.trim()||'',findings:$('rlFindings')?.value.trim()||'',ciReminders:$('rlCIReminders')?.value.trim()||'',residenceConfirmation:$('rlResidenceConfirmation')?.value.trim()||''}}:{}),loanRecommendation:{mode:$('ciRecMode')?.value||'AUTOMATED',loanType:$('ciRecLoanType')?.value||$('ciApplicationType')?.value||'',creditLimit:$('ciRecCreditLimit')?.value||'',totalRecommendedAmount:currentRecommendationAccounts().reduce((sum,a)=>sum+(Number(a.amount)||0),0),remarks:$('ciRecRemarks')?.value||'',accounts:currentRecommendationAccounts(),account1Rate:currentRecommendationAccounts()[0]?.rate||'',account1Amount:currentRecommendationAccounts()[0]?.amount||'',account1Term:currentRecommendationAccounts()[0]?.term||'',account1Amortization:currentRecommendationAccounts()[0]?.amortization||'',account2Rate:currentRecommendationAccounts()[1]?.rate||'',account2Amount:currentRecommendationAccounts()[1]?.amount||'',account2Term:currentRecommendationAccounts()[1]?.term||'',account2Amortization:currentRecommendationAccounts()[1]?.amortization||'',existingMonthlyObligations:currentCreditRows().reduce((t,r)=>t+(Number(r.monthlyAmortization)||0),0),totalProposedAmortization:currentRecommendationAccounts().reduce((t,r)=>t+(Number(r.amortization)||0),0)},creditConfirmationDate:$('ciInterviewDate').value,character:$('ciCharacter').value.trim(),capacity:$('ciCapacity').value.trim(),grossPay:$('ciMonthlyIncome')?.value||'',monthlyIncome:$('ciMonthlyIncome')?.value||'',netTakeHomePay:$('ciNTPH')?.value||'',nthp:$('ciNTPH')?.value||'',monthlyExpenses:$('ciMonthlyExpenses')?.value||'',monthlyExpensesBreakdown:$('ciMonthlyExpensesBreakdown')?.value||'',monthlyExpensesItems:Object.fromEntries([...document.querySelectorAll('.ci-expense-item')].map(el=>[el.dataset.expenseKey,el.value||'0'])),existingLoans:$('ciExistingLoans')?.value||'',typeOfLoan:$('ciRecLoanType')?.value||$('ciApplicationType')?.value||'',characterPersonal:$('ciCharacter')?.value.trim()||'',characterPublic:$('ciCharacterPublic')?.value.trim()||'',character:$('ciCharacter')?.value.trim()||'',capital:$('ciCapital').value.trim(),conditions:$('ciConditions').value.trim(),conditionResidency:$('ciConditionResidency')?.value||'',conditionResidencyRemarks:$('ciConditionResidencyRemarks')?.value.trim()||'',conditionOccupation:$('ciConditionOccupation')?.value||'',conditionOccupationRemarks:$('ciConditionOccupationRemarks')?.value.trim()||'',conditionHealth:$('ciConditionHealth')?.value.trim()||'',collateral:$('ciCollateral').value.trim(),bankAccountsSummary:$('ciBankAccountsSummary')?.value.trim()||'',ciReminders:$('ciReminders')?.value.trim()||'',comakerClientId:$('ciComakerClientId')?.value||'',comakerName:$('ciComakerName')?.value.trim()||'',comakerAddress:$('ciComakerAddress')?.value.trim()||'',comakerOccupation:$('ciComakerOccupation')?.value.trim()||'',comakerDesignation:$('ciComakerDesignation')?.value.trim()||'',comakerEmploymentStatus:$('ciComakerEmploymentStatus')?.value.trim()||'',comaker:$('ciComaker').value.trim(),otherFindings:$('ciOtherFindings').value.trim(),assessment:$('ciFindings').value.trim(),assessmentAutoGenerated:$('ciFindings')?.dataset.generated==='1'&&$('ciFindings')?.dataset.userEdited!=='1'};
+  await api('loanBranchSaveCIAssessment',{branchCode:BRANCH,data:{applicationID:CURRENT_DETAIL.application.ApplicationID,interviewDate:$('ciInterviewDate').value,findings,recommendation:$('ciRecommendation').value,remarks:$('ciRemarks').value,submit}});
+  clearLocalCIDraft(CURRENT_DETAIL.application.ApplicationID);
+  toast(submit?'CI assessment submitted to the Branch Manager/OIC.':'CI assessment draft saved.');await openDetail(CURRENT_DETAIL.application.ApplicationID);await loadRows();
+ }catch(e){toast(e.message)}finally{if(btn)btn.disabled=false}
+}
+async function uploadCIAttachment(){
+ const input=$('ciAttachment'),btn=$('uploadCIAttachment'),file=input?.files?.[0];if(!file){toast('Choose a CI document to upload.');return}if(file.size>10*1024*1024){toast('Each CI attachment must be 10 MB or smaller.');return}
+ btn.disabled=true;try{const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result||''));reader.onerror=()=>reject(new Error('Unable to read the selected file.'));reader.readAsDataURL(file)});const contentBase64=dataUrl.split(',')[1]||'';await api('loanBranchCIAttachment',{branchCode:BRANCH,data:{applicationID:CURRENT_DETAIL.application.ApplicationID,fileName:file.name,contentType:file.type||'application/octet-stream',contentBase64}});toast('CI supporting document uploaded.');await openDetail(CURRENT_DETAIL.application.ApplicationID);await loadRows();}catch(e){toast(e.message)}finally{btn.disabled=false}
+}
+async function decideClient(decision){
+ const buttons=['approveClient','rejectClient','returnCI'].map($).filter(Boolean);buttons.forEach(b=>b.disabled=true);
+ try{await api('loanBranchClientDecision',{branchCode:BRANCH,data:{applicationID:CURRENT_DETAIL.application.ApplicationID,decision,remarks:$('managerRemarks')?.value||''}});toast(decision==='APPROVED'?'Applicant approved for loan processing.':decision==='REJECTED'?'Applicant rejected.':'CI assessment returned for revision.');await openDetail(CURRENT_DETAIL.application.ApplicationID);await loadRows();}
+ catch(e){toast(e.message)}finally{buttons.forEach(b=>b.disabled=false)}
+}
+async function downloadDocument(appId,attachmentId,btn){
+ btn.disabled=true;try{
+  const d=await api('loanBranchDocument',{branchCode:BRANCH,data:{applicationID:appId,attachmentID:attachmentId}});
+  const raw=atob(d.contentBase64),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+  const blob=new Blob([bytes],{type:d.contentType||'application/octet-stream'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=d.fileName||'attachment';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ }catch(e){toast(e.message)}finally{btn.disabled=false}
+}
+document.addEventListener('input',e=>{const input=e.target.closest('.ci-expense-item');if(!input)return;const items=[...document.querySelectorAll('.ci-expense-item')];let total=0;const lines=[];items.forEach(el=>{const n=Math.max(0,Number(el.value)||0);total+=n;const label=el.closest('label')?.querySelector('span')?.textContent||el.dataset.expenseKey;if(n>0)lines.push(`${label}: ₱${n.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})}`)});const totalEl=$('ciExpenseItemsTotal');if(totalEl)totalEl.textContent='₱'+total.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});const expenseField=$('ciMonthlyExpenses');if(expenseField)expenseField.value=total.toFixed(2);const breakdown=$('ciMonthlyExpensesBreakdown');if(breakdown)breakdown.value=lines.join(' · ');if(typeof updateLoanRecommendationAnalysis==='function')updateLoanRecommendationAnalysis();});
+$('searchBtn').addEventListener('click',()=>{PAGE=1;loadRows()});$('refreshBtn').addEventListener('click',()=>loadRows());
+$('openLoanApplication').addEventListener('click',()=>window.open(loanApplicationUrl(),'_blank','noopener'));
+$('copyLoanApplicationLink').addEventListener('click',async()=>{const b=$('copyLoanApplicationLink');try{await copyTextToClipboard(loanApplicationUrl());const old=b.textContent;b.textContent='Copied!';setTimeout(()=>b.textContent=old,1800)}catch(e){showError('Unable to copy the loan application link: '+e.message)}});
+$('openReloanApplication').addEventListener('click',()=>window.open(reloanApplicationUrl(),'_blank','noopener'));
+$('copyReloanApplicationLink').addEventListener('click',async()=>{const b=$('copyReloanApplicationLink');try{await copyTextToClipboard(reloanApplicationUrl());const old=b.textContent;b.textContent='Copied!';setTimeout(()=>b.textContent=old,1800)}catch(e){showError('Unable to copy the reloan link: '+e.message)}});
+$('search').addEventListener('keydown',e=>{if(e.key==='Enter'){PAGE=1;loadRows()}});
+$('branch').addEventListener('change',async e=>{BRANCH=e.target.value;PAGE=1;try{await loadBranchCreditInstitutions();if(INIT.canAssign)STAFF=await api('loanBranchStaff',{branchCode:BRANCH});await loadRows()}catch(err){showError(err.message)}});
+bindCreditorManager();
+$('type').addEventListener('change',()=>{PAGE=1;loadRows()});$('status').addEventListener('change',()=>{PAGE=1;loadRows()});
+$('prevBtn').addEventListener('click',()=>{if(PAGE>1){PAGE--;loadRows()}});$('nextBtn').addEventListener('click',()=>{if(PAGE<TOTAL_PAGES){PAGE++;loadRows()}});$('pageSize').addEventListener('change',e=>{PAGE_SIZE=Number(e.target.value)||15;PAGE=1;loadRows()});
+$('closeModal').addEventListener('click',()=>$('detailModal').classList.remove('show'));$('detailModal').addEventListener('click',e=>{if(e.target===$('detailModal')){e.preventDefault();e.stopPropagation();toast('Your entries are kept. Use the Close button when you want to leave this application.')}});
+const workflowModal=$('workflowGuideModal');$('ighWorkflowGuide').addEventListener('click',e=>{e.preventDefault();workflowModal.classList.add('open');document.body.style.overflow='hidden'});function closeWorkflowGuide(){workflowModal.classList.remove('open');if(!$('detailModal').classList.contains('show'))document.body.style.overflow=''}$('closeWorkflowGuide').addEventListener('click',closeWorkflowGuide);workflowModal.addEventListener('click',e=>{if(e.target===workflowModal)closeWorkflowGuide()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&workflowModal.classList.contains('open'))closeWorkflowGuide()});
+loadInit().catch(e=>showError(e.message));
+</script>
+<script id="isprojectsGlobalHeaderScript">(()=>{const $=id=>document.getElementById(id);const decode=x=>{const d=document.createElement('textarea');d.innerHTML=x;return d.value};fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'brand'})}).then(r=>r.json()).then(o=>{const b=o.data||o;if(b.Company)$('ighCompany').textContent=b.Company;if(b.Logo){const img=document.createElement('img');img.className='igh-logo';img.alt='Company logo';img.src=b.Logo;$('ighMark').replaceWith(img);img.id='ighMark'}const ui=b.UI||{};const head=ui.hero||ui.sbbg;if(head){document.documentElement.style.setProperty('--portal-head-bg',head);const hex=String(head).replace('#','');if(/^[0-9a-f]{6}$/i.test(hex)){const n=parseInt(hex,16),lum=((n>>16&255)*.299+(n>>8&255)*.587+(n&255)*.114);document.documentElement.style.setProperty('--portal-head-fg',lum>155?'#10243a':'#ffffff')}}}).catch(()=>{});let t='';try{t=localStorage.getItem('isrf_tok')||localStorage.getItem('token')||''}catch(e){}if(t)fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'me',token:t})}).then(r=>r.json()).then(o=>{const d=o.data||o,u=d.user||d;$('ighUser').textContent=u.name||u.FullName||u.username||u.Username||''}).catch(()=>{});$('ighSignOut').addEventListener('click',()=>{try{localStorage.removeItem('isrf_tok');for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i)||'';if(/token|auth/i.test(k))localStorage.removeItem(k)}}catch(e){}location.href='/isprojects.html?signout=1'});})();</script>
 </body>
 </html>
