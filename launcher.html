@@ -211,6 +211,7 @@
         const vehicleId = (params.get("vehicle") || "").trim();
         const assignedQr = (params.get("qr") || "").trim();
         const assignedBranch = (params.get("branch") || "").trim();
+        const requestedModule = (params.get("module") || "").trim().toLowerCase();
 
         let destination;
         if (assignedQr) {
@@ -223,6 +224,11 @@
           // Vehicle QR: preserve the selected vehicle ID.
           const target = new URL("/car-monitoring.html", parsed.origin);
           target.searchParams.set("vehicle", vehicleId);
+          destination = target.toString();
+        } else if (requestedModule === "reloan-application" || requestedModule === "reloan") {
+          // Permanent Reloan Application links are routed through this launcher.
+          const target = new URL("/reloan-application", parsed.origin);
+          if (assignedBranch) target.searchParams.set("branch", assignedBranch);
           destination = target.toString();
         } else {
           // Keep the original default behavior for ordinary portal access.
