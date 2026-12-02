@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#701b2b"><title>Reloan Application</title>
+<style>
+:root{--maroon:#701b2b;--maroon2:#8d293c;--ink:#25232a;--muted:#68707a;--line:#dfe3e8;--soft:#f6f7f9;--white:#fff}*{box-sizing:border-box}body{margin:0;background:#f1f2f4;color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}.top{background:var(--maroon);color:#fff;padding:22px 18px}.topin{max-width:960px;margin:auto}.brand{font-size:12px;letter-spacing:1.4px;font-weight:700;opacity:.9}.top h1{font-size:26px;margin:5px 0 2px}.top p{margin:0;color:#f1dfe3;font-size:13px}.wrap{max-width:960px;margin:20px auto;padding:0 14px 42px}.notice{background:#fff8e8;border:1px solid #ecd9a8;border-radius:9px;padding:12px 14px;margin-bottom:15px;color:#654f20;font-size:13px}.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 15px;box-shadow:0 2px 8px #18202b08}.panel h2{font-size:17px;color:var(--maroon);margin:0 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{min-width:0}.field.full{grid-column:1/-1}label{display:block;font-weight:700;font-size:12.5px;margin-bottom:5px}input,select,textarea{width:100%;min-width:0;border:1px solid #cbd1d8;border-radius:7px;padding:10px 11px;font:inherit;background:#fff;color:#20242a}textarea{min-height:85px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #e8c8cf;border-color:var(--maroon)}.hint{font-size:12px;color:var(--muted);margin-top:4px}.inline{display:flex;gap:18px;flex-wrap:wrap;align-items:center;min-height:42px}.inline label{font-weight:500;display:flex;align-items:center;gap:7px;margin:0}.inline input{width:auto}.actions{display:flex;justify-content:flex-end;gap:10px;align-items:center;padding-top:6px}.btn{border:0;border-radius:8px;background:var(--maroon);color:#fff;padding:12px 22px;font-weight:700;font-size:14px;cursor:pointer}.btn.secondary{background:#fff;color:var(--maroon);border:1px solid var(--maroon)}.btn:disabled{opacity:.55;cursor:wait}.status{display:none;margin:13px 0;padding:12px 14px;border-radius:8px;font-size:13px}.status.error{display:block;background:#fff0f0;color:#8b1d27;border:1px solid #f0c5c8}.status.success{display:block;background:#eef8f0;color:#185c2b;border:1px solid #b9dfc2}.account-table-wrap{overflow-x:auto}.account-table{width:100%;border-collapse:collapse;min-width:760px}.account-table th,.account-table td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:middle}.account-table th{background:#f7f1f2;color:var(--maroon);font-size:12px}.account-table td input{min-width:105px;padding:8px}.account-row-remove{border:1px solid #b42332;background:#fff;color:#9d1c2d;border-radius:6px;padding:7px 9px;cursor:pointer}.account-help{font-size:12px;color:var(--muted);margin:-5px 0 10px}.success-ref{font-weight:700}.required{color:#a11f32}@media(max-width:600px){.top{padding:18px 15px}.top h1{font-size:22px}.wrap{margin:14px auto}.panel{padding:15px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.actions{position:sticky;bottom:0;background:#f1f2f4;padding:12px 0}.btn{flex:1}}
+</style></head><body>
+<header class="top"><div class="topin"><div class="brand">LOAN PROCESSING</div><h1>Reloan Application</h1><p>Complete this form to record a client's reloan request.</p></div></header>
+<main class="wrap">
+ <div class="notice">This form may be completed by the client or by an authorized person on the client's behalf. Your submission is saved directly to the selected branch through its registered Branch Agent.</div>
+ <form id="reloanForm" novalidate>
+  <section class="panel"><h2>Application Information</h2><div class="grid">
+   <div class="field"><label for="branchCode">Branch <span class="required">*</span></label><select id="branchCode" required><option value="">Loading branches...</option></select><div class="hint" id="branchHint">Select the branch handling this reloan.</div></div>
+   <div class="field"><label for="dateApplied">Date Applied <span class="required">*</span></label><input type="date" id="dateApplied" required></div>
+   <div class="field full"><label for="clientName">Client Name <span class="required">*</span></label><input id="clientName" maxlength="200" autocomplete="name" placeholder="Enter client's complete name" required></div>
+   <div class="field"><label for="loansAvailed">No. of Loans Availed <span class="required">*</span></label><input type="number" id="loansAvailed" min="0" max="10000" step="1" value="0" required></div>
+   <div class="field full">
+    <label>Loan Accounts <span class="required">*</span></label>
+    <div class="account-help">Enter the terms for the first account. Add another account only when applicable. Loan Amount Applied and Term will be taken from these account entries.</div>
+    <div class="account-table-wrap"><table class="account-table"><thead><tr><th>Account</th><th>Interest Rate (%)</th><th>Loan Amount (₱)</th><th>Term (months)</th><th>Monthly Amortization (₱)</th><th></th></tr></thead><tbody id="reloanAccountRows"></tbody></table></div>
+    <div class="actions" style="justify-content:flex-start"><button class="btn secondary" type="button" id="addReloanAccount">+ Add Account</button></div>
+    <div class="hint" id="reloanAccountSummary">Total Loan Amount Applied: ₱0.00</div>
+   </div>
+   <div class="field"><label>Cash Advanced <span class="required">*</span></label><div class="inline"><label><input type="radio" name="cashAdvanced" value="NO" checked> No</label><label><input type="radio" name="cashAdvanced" value="YES"> Yes</label></div></div>
+   <div class="field"><label for="netProceeds">Net Proceeds (₱)</label><input type="number" id="netProceeds" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+   <div class="field full"><label for="purpose">Purpose <span class="required">*</span></label><textarea id="purpose" maxlength="1000" placeholder="State the purpose of the reloan" required></textarea></div>
+   <div class="field"><label for="coMaker">Co-maker</label><input id="coMaker" maxlength="200" placeholder="Enter co-maker's name"></div>
+   <div class="field"><label for="addedBy">Added By</label><input id="addedBy" maxlength="200" value="Client / Applicant" placeholder="Name of client or staff who encoded this form"><div class="hint">If completing this form on behalf of the client, enter your name.</div></div>
+   <div class="field full"><label for="remarks">Remarks</label><textarea id="remarks" maxlength="2000" placeholder="Additional notes (optional)"></textarea></div>
+  </div></section>
+  <div id="formStatus" class="status" role="status" aria-live="polite"></div>
+  <div class="actions"><button class="btn secondary" type="reset">Clear Form</button><button class="btn" id="submitBtn" type="submit">Submit Reloan Application</button></div>
+ </form>
+</main>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),requestedBranch=(params.get('branch')||'').trim().toUpperCase();
+ const status=(message,type)=>{const el=$('formStatus');el.className='status '+type;el.textContent=message;el.scrollIntoView({behavior:'smooth',block:'center'});};
+ const manilaToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const uuid=()=>crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});
+ $('dateApplied').value=manilaToday();
+ async function loadBranches(){
+  const sel=$('branchCode');
+  try{
+   const r=await fetch('/api/loan-public/branches',{cache:'no-store'}),j=await r.json();if(!r.ok||!j.ok)throw new Error(j.error||'Unable to load branches.');
+   const rows=Array.isArray(j.data)?j.data:[];sel.innerHTML='<option value="">Select branch</option>'+rows.map(b=>`<option value="${String(b.BranchCode).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}">${String(b.BranchName||b.BranchCode).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</option>`).join('');
+   if(requestedBranch){const match=rows.find(b=>String(b.BranchCode).toUpperCase()===requestedBranch);if(!match)throw new Error('The branch code in this link is not active. Please contact the branch.');sel.value=match.BranchCode;sel.disabled=true;$('branchHint').textContent='Branch selected from the application link.';}
+   else if(rows.length===1)sel.value=rows[0].BranchCode;
+   if(!rows.length)throw new Error('No active branches are available.');
+  }catch(e){sel.innerHTML='<option value="">Branch list unavailable</option>';status(e.message,'error');}
+ }
+ function readReloanAccounts(){
+  return [...$('reloanAccountRows').querySelectorAll('tr')].map(row=>({
+   rate:row.querySelector('[data-account="rate"]').value.trim(),
+   amount:row.querySelector('[data-account="amount"]').value.trim(),
+   term:row.querySelector('[data-account="term"]').value.trim(),
+   amortization:row.querySelector('[data-account="amortization"]').value.trim()
+  }));
+ }
+ function renderReloanAccounts(accounts){
+  const rows=Array.isArray(accounts)&&accounts.length?accounts:[{}];
+  $('reloanAccountRows').innerHTML=rows.map((a,i)=>`<tr>
+   <td><strong>Account ${i+1}</strong></td>
+   <td><input data-account="rate" type="number" min="0" step="0.01" aria-label="Account ${i+1} Interest Rate" value="${a.rate??''}" placeholder="0.00"></td>
+   <td><input data-account="amount" type="number" min="0" step="0.01" aria-label="Account ${i+1} Loan Amount" value="${a.amount??''}" placeholder="0.00" required></td>
+   <td><input data-account="term" type="number" min="1" step="1" aria-label="Account ${i+1} Term" value="${a.term??''}" placeholder="Months" required></td>
+   <td><input data-account="amortization" type="number" min="0" step="0.01" aria-label="Account ${i+1} Monthly Amortization" value="${a.amortization??''}" placeholder="0.00"></td>
+   <td><button class="account-row-remove" type="button" data-remove-account="${i}" ${rows.length===1?'disabled':''}>Remove</button></td>
+  </tr>`).join('');
+  $('reloanAccountRows').querySelectorAll('input').forEach(el=>el.addEventListener('input',updateReloanAccountSummary));
+  updateReloanAccountSummary();
+ }
+ function updateReloanAccountSummary(){
+  const rows=readReloanAccounts(),total=rows.reduce((sum,a)=>sum+(Number(a.amount)||0),0);
+  $('reloanAccountSummary').textContent='Total Loan Amount Applied: ₱'+total.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+ }
+ $('addReloanAccount').addEventListener('click',()=>renderReloanAccounts([...readReloanAccounts(),{}]));
+ $('reloanAccountRows').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-remove-account]');if(!btn)return;
+  const rows=readReloanAccounts();rows.splice(Number(btn.dataset.removeAccount),1);renderReloanAccounts(rows);
+ });
+ renderReloanAccounts([{}]);
+ $('reloanForm').addEventListener('reset',()=>setTimeout(()=>{$('dateApplied').value=manilaToday();$('addedBy').value='Client / Applicant';$('formStatus').className='status';renderReloanAccounts([{}]);},0));
+ $('reloanForm').addEventListener('submit',async e=>{
+  e.preventDefault();$('formStatus').className='status';
+  const branchCode=$('branchCode').value,dateApplied=$('dateApplied').value,clientName=$('clientName').value.trim(),loansAvailed=Number($('loansAvailed').value),loanAccounts=readReloanAccounts(),loanAmountApplied=loanAccounts.reduce((sum,a)=>sum+(Number(a.amount)||0),0),term=loanAccounts[0]?.term||'',cashAdvanced=document.querySelector('input[name="cashAdvanced"]:checked')?.value||'NO',purpose=$('purpose').value.trim(),netProceeds=$('netProceeds').value.trim(),coMaker=$('coMaker').value.trim(),remarks=$('remarks').value.trim(),addedBy=$('addedBy').value.trim()||'Client / Applicant';
+  const validAccounts=loanAccounts.length>0&&loanAccounts.every(a=>a.amount!==''&&Number.isFinite(Number(a.amount))&&Number(a.amount)>0&&a.term!==''&&Number.isInteger(Number(a.term))&&Number(a.term)>0);
+  if(!branchCode||!dateApplied||!clientName||!Number.isInteger(loansAvailed)||loansAvailed<0||!validAccounts||!Number.isFinite(loanAmountApplied)||loanAmountApplied<=0||!purpose){status('Please complete all required fields, including at least one valid Loan Account.','error');return;}
+  const payload={branchCode,dateApplied,clientName,loansAvailed,loanAmountApplied,term,loanAccounts,cashAdvanced,purpose,coMaker,remarks,netProceeds,addedBy,submissionKey:uuid()};
+  const btn=$('submitBtn');btn.disabled=true;btn.textContent='Submitting...';
+  try{const r=await fetch('/api/loan-public/reloan-register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)}),j=await r.json();if(!r.ok||!j.ok)throw new Error(j.error||'Unable to submit the reloan application.');status(`Reloan application successfully submitted to ${j.data.branchName||'the selected branch'}. Loan Application No.: ${j.data.applicationNo||'Saved'}.`,'success');$('reloanForm').reset();if(requestedBranch){$('branchCode').value=branchCode;$('branchCode').disabled=true;}}
+  catch(err){status(err.message,'error');}
+  finally{btn.disabled=false;btn.textContent='Submit Reloan Application';}
+ });
+ loadBranches();
+})();
+</script></body></html>
