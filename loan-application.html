@@ -1,0 +1,1062 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loan Application | Alano Lending Corporation</title>
+<style>
+:root{--maroon:#701b2b;--maroon2:#8d293c;--ink:#25232a;--muted:#68707a;--line:#dfe3e8;--soft:#f6f7f9;--white:#fff}*{box-sizing:border-box}body{margin:0;background:#f1f2f4;color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}.top{background:var(--maroon);color:white;padding:24px 18px}.topin{max-width:1050px;margin:auto}.brand{font-size:13px;letter-spacing:1.5px;font-weight:700;opacity:.9}.top h1{font-size:27px;margin:6px 0 2px}.top p{margin:0;color:#f1dfe3}.wrap{max-width:1050px;margin:24px auto;padding:0 14px 48px}.notice{background:#fff8e8;border:1px solid #ecd9a8;border-radius:9px;padding:12px 15px;margin-bottom:16px;color:#654f20}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 16px;box-shadow:0 2px 8px #18202b08}.panel h2{font-size:18px;color:var(--maroon);margin:0 0 15px;padding-bottom:9px;border-bottom:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.field{min-width:0}.field.w2{grid-column:span 2}.field.w3{grid-column:1/-1}label{display:block;font-weight:600;font-size:13px;margin-bottom:5px}input,select,textarea{width:100%;border:1px solid #cbd1d8;border-radius:7px;padding:10px 11px;font:inherit;background:#fff;color:#20242a}textarea{min-height:76px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #e8c8cf;border-color:var(--maroon)}.hint{font-size:12px;color:var(--muted);margin-top:4px}.inline{display:flex;gap:16px;flex-wrap:wrap;padding:7px 0}.inline label{font-weight:500;display:flex;align-items:center;gap:7px;margin:0}.inline input{width:auto}.statement{background:#fafafa;border:1px solid var(--line);padding:14px;border-radius:8px;font-size:13px;white-space:pre-line}.actions{display:flex;justify-content:flex-end;gap:10px;align-items:center}.btn{border:0;border-radius:8px;background:var(--maroon);color:white;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.hint#previousLoadStatus{display:block;margin-top:10px}.prefill-note{background:#eef8f0;border:1px solid #b9dfc2;color:#185c2b;border-radius:7px;padding:9px 12px;font-size:13px}.status{margin:12px 0;padding:13px;border-radius:8px;display:none}.status.error{display:block;background:#fff0f0;color:#8b1d27;border:1px solid #f0c5c8}.status.success{display:block;background:#eef8f0;color:#185c2b;border:1px solid #b9dfc2}.ref{font-size:22px;font-weight:700;letter-spacing:.5px}.small{font-size:12px;color:var(--muted)}@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.field.w3{grid-column:1/-1}}@media(max-width:520px){.grid{grid-template-columns:1fr}.field.w2{grid-column:1/-1}.panel{padding:15px}.top h1{font-size:23px}}
+
+/* Simplified navigation and readability improvements */
+:root{--maroon:#701b2b;--maroon2:#8d293c}
+html{scroll-behavior:smooth;scroll-padding-top:118px}
+.top{padding:19px 18px}
+.top h1{font-size:25px}
+.wrap{max-width:1120px;margin:18px auto}
+.section-nav{position:sticky;top:0;z-index:20;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:0 0 16px;box-shadow:0 4px 14px #18202b0d}
+.section-nav-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}
+.section-nav-title{font-size:13px;font-weight:700;color:var(--ink)}
+.section-progress{font-size:12px;color:var(--muted)}
+.section-nav-list{display:flex;gap:7px;overflow-x:auto;padding:1px 1px 4px;scrollbar-width:thin}
+.section-nav button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#454b54;border-radius:20px;padding:7px 11px;font:600 12px Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.section-nav button:hover{border-color:var(--maroon);color:var(--maroon)}
+.section-nav button.active{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.section-nav button.complete:not(.active)::after{content:" ✓";color:#24834a;font-weight:700}
+.panel{scroll-margin-top:120px;padding:18px 20px;margin-bottom:13px}
+.panel h2{display:flex;align-items:center;gap:9px;font-size:17px;margin-bottom:13px}
+.panel h2 .section-number{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;flex:0 0 25px;border-radius:50%;background:#f5e9ec;color:var(--maroon);font-size:12px}
+label{font-size:12.5px}
+input,select,textarea{padding:9px 10px;border-radius:6px;font-size:14px}
+textarea{min-height:68px}
+.notice{font-size:13px}
+.actions{position:sticky;bottom:0;background:#f1f2f4;padding:12px 0;z-index:10}
+.btn{box-shadow:0 3px 8px #701b2b24}
+@media(max-width:760px){
+ .section-nav{top:0;padding:9px;border-radius:0 0 10px 10px;margin-left:-14px;margin-right:-14px}
+ .section-nav-head{align-items:flex-start;flex-direction:column;gap:3px}
+ .panel{padding:15px}
+ .top{padding:17px 15px}
+ .top h1{font-size:22px}
+}
+
+/* Loan application usability improvements */
+.group-box{border:1px solid var(--line);border-radius:9px;padding:12px;background:#fcfcfd;margin:10px 0}
+.group-title{font-size:13px;font-weight:700;color:#454b54;margin:0 0 9px}
+.compact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.compact-grid .field label{font-size:11.5px;margin-bottom:3px}
+.compact-grid input{padding:7px 8px;font-size:13px}
+.repeat-row{display:grid;grid-template-columns:1.2fr 1.2fr 1fr auto;gap:9px;align-items:end;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;margin:8px 0}
+.repeat-row .field{min-width:0}
+.repeat-row .remove-row{border:1px solid #e2c5ca;background:#fff5f6;color:#8b2436;border-radius:7px;padding:8px 10px;cursor:pointer}
+.secondary-btn{border:1px solid var(--maroon);background:#fff;color:var(--maroon);border-radius:7px;padding:8px 12px;font-weight:700;cursor:pointer}
+details.group-box>summary{cursor:pointer;font-weight:700;color:#454b54}
+details.group-box[open]>summary{margin-bottom:10px}
+.signature-wrap{border:1px solid var(--line);border-radius:9px;padding:12px;background:#fff}
+#signatureCanvas{display:block;width:100%;height:180px;border:1px dashed #9ca3af;border-radius:7px;background:#fff;touch-action:none;cursor:crosshair}
+.signature-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+@media(max-width:760px){.compact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.repeat-row{grid-template-columns:1fr 1fr}.repeat-row .remove-row{grid-column:1/-1}}
+@media(max-width:520px){.compact-grid{grid-template-columns:1fr}.repeat-row{grid-template-columns:1fr}}
+
+/* Compact responsive tables for repeated application details */
+.form-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+table.form-table{width:100%;border-collapse:collapse;min-width:640px}
+.form-table th{background:#f6f3f4;color:#4b3036;text-align:left;font-size:12px;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.form-table td{padding:7px 8px;border-bottom:1px solid #edf0f2;vertical-align:middle}
+.form-table tr:last-child td{border-bottom:0}
+.form-table input,.form-table select{min-width:110px;width:100%;padding:8px;font-size:13px}
+.form-table .remove-row{border:1px solid #e2c5ca;background:#fff5f6;color:#8b2436;border-radius:6px;padding:7px 9px;cursor:pointer;white-space:nowrap}
+.name-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;grid-column:1/-1}
+.age-value{display:flex;align-items:center;min-height:38px;padding:8px 11px;border:1px solid #e4e7eb;border-radius:6px;background:#f6f7f9;font-weight:700;color:var(--maroon);font-size:16px}
+.school-hint{font-size:12px;color:var(--muted);margin-top:4px}
+.branch-search-wrap{position:relative}.branch-search-wrap.is-locked #branchPicker{background:#f2f4f6;color:#49515b;cursor:not-allowed;padding-right:34px}.branch-search-wrap.is-locked:after{content:"🔒";position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:13px;pointer-events:none}.branch-results{position:absolute;top:calc(100% + 3px);left:0;right:0;z-index:50;max-height:260px;overflow-y:auto;background:#fff;border:1px solid #cbd1d8;border-radius:8px;box-shadow:0 8px 22px #18202b20;display:none}.branch-results.open{display:block}.branch-result{display:block;width:100%;border:0;border-radius:0;background:#fff;color:var(--ink);text-align:left;padding:10px 12px;cursor:pointer;font:14px Arial,sans-serif}.branch-result:hover,.branch-result.active{background:#f7edf0;color:var(--maroon)}.branch-result small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.branch-empty{padding:11px 12px;color:var(--muted);font-size:13px}
+@media(max-width:760px){.name-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.name-grid{grid-template-columns:1fr}}
+
+
+/* Phone-friendly layouts for identification, dependents, expenses, banks and references */
+@media(max-width:600px){
+  /* These tables become stacked cards; no horizontal scrolling is needed. */
+  #validIdsTableGrid,
+  #personalReferencesTable,
+  #bankAccountsGrid{
+    min-width:0;
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0 9px;
+  }
+  #validIdsTableGrid thead,
+  #personalReferencesTable thead,
+  #bankAccountsGrid thead{display:none}
+  #validIdsTableGrid tbody,
+  #personalReferencesTable tbody,
+  #bankAccountsGrid tbody{display:block;width:100%}
+  #validIdsTableGrid tr,
+  #personalReferencesTable tr,
+  #bankAccountsGrid tr{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    width:100%;
+    border:1px solid var(--line);
+    border-radius:9px;
+    padding:8px;
+    margin-bottom:9px;
+    background:#fff;
+  }
+  #validIdsTableGrid td,
+  #personalReferencesTable td,
+  #bankAccountsGrid td{
+    display:block;
+    width:100%!important;
+    padding:5px 3px;
+    border:0;
+    min-width:0;
+  }
+  #validIdsTableGrid td:nth-child(1)::before{content:"Valid ID Type"}
+  #validIdsTableGrid td:nth-child(2)::before{content:"ID Number"}
+  #personalReferencesTable td:nth-child(1)::before{content:"Reference Type"}
+  #personalReferencesTable td:nth-child(2)::before{content:"Complete Name"}
+  #personalReferencesTable td:nth-child(3)::before{content:"Phone Number"}
+  #personalReferencesTable td:nth-child(4)::before{content:"Address"}
+  #bankAccountsGrid td:nth-child(1)::before{content:"Bank Name"}
+  #bankAccountsGrid td:nth-child(2)::before{content:"Account Number"}
+  #bankAccountsGrid td:nth-child(3)::before{content:"Card Number (Optional)"}
+  #bankAccountsGrid td:nth-child(4)::before{content:"Bank Branch"}
+  #validIdsTableGrid td::before,
+  #personalReferencesTable td::before,
+  #bankAccountsGrid td::before{
+    display:block;
+    font-size:11px;
+    line-height:1.3;
+    font-weight:700;
+    color:var(--muted);
+    margin:0 0 4px;
+  }
+  #validIdsTableGrid td:last-child::before,
+  #personalReferencesTable td:first-child::before,
+  #bankAccountsGrid td:last-child::before{display:none}
+  #validIdsTableGrid input,
+  #personalReferencesTable input,
+  #bankAccountsGrid input{width:100%;min-width:0}
+  #validIdsTableGrid td:last-child,
+  #bankAccountsGrid td:last-child{padding-top:7px}
+
+  /* Dependents: four equal, readable input cards in a 2-column phone layout. */
+  #dependentsTable{min-width:0;width:100%;border:0}
+  #dependentsTable thead{display:none}
+  #dependentsTable tbody,
+  #dependentsTable tr{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #dependentsTable td{
+    display:block;min-width:0;padding:8px;border:1px solid var(--line);
+    border-radius:8px;background:#fff;
+  }
+  #dependentsTable td::before{
+    display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:5px;
+  }
+  #dependentsTable td:nth-child(1)::before{content:"Elementary"}
+  #dependentsTable td:nth-child(2)::before{content:"High School / Secondary"}
+  #dependentsTable td:nth-child(3)::before{content:"College"}
+  #dependentsTable td:nth-child(4)::before{content:"Others"}
+  #dependentsTable input{min-width:0;width:100%}
+
+  /* Expenses: keep each category paired with its amount without a wide table. */
+  #monthlyExpensesTable{min-width:0;width:100%;border:0}
+  #monthlyExpensesTable thead{display:none}
+  #monthlyExpensesTable tbody{display:block;width:100%}
+  #monthlyExpensesTable tr{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:7px;width:100%;padding:8px 0;border-bottom:1px solid var(--line);
+  }
+  #monthlyExpensesTable td{display:flex;align-items:center;min-width:0;padding:3px;border:0;font-size:12px}
+  #monthlyExpensesTable td:nth-child(odd){font-weight:600;color:#454b54}
+  #monthlyExpensesTable td:nth-child(even){width:100%}
+  #monthlyExpensesTable td[colspan="3"]{grid-column:1/-1}
+  #monthlyExpensesTable input{min-width:0;width:100%;padding:9px 7px;font-size:13px}
+  .group-box{padding:10px}
+  .form-table-wrap{overflow-x:visible}
+  #additionalIds .form-table-wrap,
+  #additionalBanks .form-table-wrap{overflow:visible}
+  #additionalIds table,
+  #additionalBanks table{min-width:0;width:100%}
+  #additionalIds tr,
+  #additionalBanks tr{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+  #additionalIds td,
+  #additionalBanks td{display:block;width:100%;padding:4px;border:0}
+  #additionalIds input,
+  #additionalBanks input{min-width:0;width:100%}
+}
+
+.spouse-employment-details[hidden]{display:none!important}
+
+/* Amortization schedule popup */
+.amort-btn{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:9px 14px;border:0;border-radius:7px;background:#701b2b;color:#fff;font-weight:700;cursor:pointer}
+.amort-modal{position:fixed;inset:0;z-index:10050;background:rgba(15,18,24,.62);display:none;align-items:center;justify-content:center;padding:18px}
+.amort-modal.open{display:flex}
+.amort-dialog{width:min(1100px,100%);max-height:92vh;background:#fff;border-radius:13px;box-shadow:0 18px 60px #0005;display:flex;flex-direction:column;overflow:hidden}
+.amort-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:17px 20px;border-bottom:1px solid #e3e5e8}
+.amort-head h2{margin:0;color:#701b2b;font-size:19px}.amort-close{padding:7px 11px;border:0;border-radius:7px;background:#eef0f2;color:#333;cursor:pointer;font-weight:700}.amort-meta{font-size:12px;color:#68707a;margin-top:4px}
+.amort-tools{display:flex;gap:8px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid #e3e5e8}
+.amort-tools button{border:0;border-radius:7px;padding:9px 13px;font-weight:700;cursor:pointer;background:#701b2b;color:white}.amort-tools .light{background:#eef0f2;color:#333}
+.amort-body{overflow:auto;padding:0 20px 18px}.amort-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:13px 0}.amort-summary>div{background:#f7f7f8;border:1px solid #e7e8eb;border-radius:8px;padding:10px}.amort-summary small{display:block;color:#68707a;font-size:11px}.amort-summary strong{font-size:14px}
+.amort-table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}.amort-table th,.amort-table td{padding:9px 8px;border-bottom:1px solid #e7e8eb;text-align:right}.amort-table th{position:sticky;top:0;background:#f2f3f5;color:#333}.amort-table th:first-child,.amort-table td:first-child{text-align:center}.amort-note{font-size:11px;color:#68707a;margin-top:10px}
+@media(max-width:650px){.amort-modal{padding:7px}.amort-dialog{max-height:96vh}.amort-head,.amort-tools{padding:12px}.amort-body{padding:0 12px 14px}.amort-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.amort-table{font-size:11px}.amort-table th,.amort-table td{padding:7px 6px}}
+@media print{body.amort-print *{visibility:hidden!important}body.amort-print #amortModal,body.amort-print #amortModal *{visibility:visible!important}body.amort-print #amortModal{display:block!important;position:absolute;inset:0;background:#fff;padding:0}body.amort-print .amort-dialog{width:100%;max-height:none;box-shadow:none;border-radius:0}body.amort-print .amort-tools{display:none!important}body.amort-print .amort-body{overflow:visible}body.amort-print .amort-table th{position:static}}
+
+/* Loan application details: structured table on desktop, stacked rows on phones */
+.loan-details-table-field{margin-top:2px}
+.loan-details-table-wrap{overflow:hidden}
+.loan-details-table{min-width:0;width:100%;table-layout:fixed}
+.loan-details-table th:first-child{width:34%}
+.loan-details-table td:first-child{background:#faf8f9;vertical-align:middle}
+.loan-details-table td:first-child label{margin:0;font-size:13px;color:#454b54}
+.loan-details-table td:last-child{vertical-align:middle}
+.loan-details-table td:last-child input,
+.loan-details-table td:last-child select{width:100%;min-width:0}
+.loan-details-table .hint{margin-top:5px}
+@media(max-width:600px){
+  .loan-details-table-wrap{overflow:visible;border:0;background:transparent}
+  .loan-details-table{display:block;width:100%;border:0;border-collapse:separate;border-spacing:0 9px}
+  .loan-details-table thead{display:none}
+  .loan-details-table tbody{display:block;width:100%}
+  .loan-details-table tbody tr{display:block;width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fff;margin:0 0 9px}
+  .loan-details-table tbody td{display:block;width:100%!important;padding:3px 2px;border:0;background:transparent!important}
+  .loan-details-table td:first-child label{display:block;font-size:12px;font-weight:700;color:#555d67;margin:0 0 5px}
+  .loan-details-table td:last-child{padding-top:2px}
+  .loan-details-table input,.loan-details-table select{min-height:42px;font-size:16px}
+}
+\n
+/* Marketing advertisements managed from Loan Processing Admin Setup */
+.loan-advertisement{display:none;max-width:1120px;margin:16px auto 0;padding:0 14px}
+.loan-advertisement.has-items{display:block}
+.loan-ad-shell{position:relative;overflow:hidden;border-radius:13px;background:#3a1720;min-height:190px;box-shadow:0 5px 18px #18202b18}
+.loan-ad-slide{display:none;position:relative;min-height:190px;color:#fff}
+.loan-ad-slide.active{display:block}
+.loan-ad-slide img{display:block;width:100%;height:250px;object-fit:cover}
+.loan-ad-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:24px 7%;background:linear-gradient(90deg,rgba(32,8,14,.84),rgba(32,8,14,.52) 52%,rgba(32,8,14,.04))}
+.loan-ad-overlay h2{font-size:clamp(20px,3vw,32px);line-height:1.2;margin:0 0 8px;max-width:680px;color:#fff}
+.loan-ad-overlay p{font-size:clamp(13px,1.5vw,16px);margin:0 0 13px;max-width:620px;color:#fff}
+.loan-ad-cta{display:inline-block;border:0;border-radius:7px;background:#fff;color:#701b2b;padding:9px 15px;text-decoration:none;font-weight:700;font-size:13px}
+.loan-ad-dots{position:absolute;bottom:10px;right:14px;display:flex;gap:6px;z-index:2}
+.loan-ad-dot{width:8px;height:8px;border:0;border-radius:50%;padding:0;background:#ffffff80;cursor:pointer}
+.loan-ad-dot.active{background:#fff;transform:scale(1.25)}
+@media(max-width:600px){.loan-advertisement{margin-top:10px;padding:0 10px}.loan-ad-shell,.loan-ad-slide{min-height:160px}.loan-ad-slide img{height:180px}.loan-ad-overlay{padding:16px 18px;background:linear-gradient(90deg,rgba(32,8,14,.82),rgba(32,8,14,.36))}.loan-ad-overlay h2{font-size:19px}.loan-ad-overlay p{font-size:12px;margin-bottom:9px}.loan-ad-cta{padding:7px 11px;font-size:12px}}
+@media print{.loan-advertisement{display:none!important}}
+
+
+/* Keep loan detail dropdowns inside their table/card on desktop and mobile. */
+.loan-details-table-wrap{width:100%;max-width:100%;min-width:0;overflow:hidden}
+.loan-details-table{width:100%;max-width:100%;min-width:0;table-layout:fixed}
+.loan-details-table th,.loan-details-table td{min-width:0;overflow-wrap:anywhere}
+.loan-details-table td:last-child{width:66%;min-width:0}
+.loan-details-table td:last-child select,
+.loan-details-table td:last-child input{
+ display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+}
+.loan-details-table td:last-child select{
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+@media(max-width:600px){
+ .loan-details-table-wrap{width:100%;max-width:100%;overflow:visible}
+ .loan-details-table tbody tr{width:100%;max-width:100%;min-width:0}
+ .loan-details-table tbody td{width:100%!important;max-width:100%;min-width:0;box-sizing:border-box}
+ .loan-details-table td:last-child select,
+ .loan-details-table td:last-child input{width:100%;max-width:100%;min-width:0}
+}
+
+</style></head><body>
+<header class="top"><div class="topin"><div class="brand">ALANO LENDING CORPORATION</div><h1 id="formHeading">General Loan Application Form</h1><p id="formSubheading">Online application • Choose your servicing branch • Attach supporting documents</p></div></header>
+
+<div id="loanAdvertisement" class="loan-advertisement" aria-label="Promotions and announcements">
+ <div class="loan-ad-shell" id="loanAdShell"><div id="loanAdSlides"></div><div class="loan-ad-dots" id="loanAdDots" aria-label="Advertisement slides"></div></div>
+</div>
+
+<main class="wrap"><div class="notice"><strong>Important:</strong> Submitting this form is an application only. The amount and term requested are subject to credit review and approval by Alano Lending Corporation.</div><nav class="section-nav" aria-label="Application sections">
+<div class="section-nav-head"><span class="section-nav-title">Application sections</span><span class="section-progress" id="sectionProgress">Complete the required information as you go.</span></div>
+<div class="section-nav-list" id="sectionNavList"></div>
+</nav>
+<div class="panel" id="draftPanel" style="padding:12px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+  <div>
+    <strong>Application Draft</strong>
+    <div id="draftStatus" class="small" aria-live="polite">Your entries will be saved automatically on this device.</div>
+    <div class="small">Drafts are stored in this browser only. Supporting documents must be selected again after a refresh.</div>
+  </div>
+  <button type="button" class="btn" id="clearDraftBtn" style="padding:8px 14px;font-size:13px;background:#5b6068">Clear Draft / Start New</button>
+</div>
+
+<form id="loanForm" enctype="multipart/form-data">
+<section class="panel"><h2><span class="section-number">1</span>Application Details</h2><div class="grid">
+<div class="field"><label for="branchPicker">Branch * <span class="small" style="font-weight:400">(Search by branch name or code — type to find and select your branch)</span></label><div class="branch-search-wrap"><input id="branchPicker" type="text" placeholder="Type branch name or code..." autocomplete="off" required aria-autocomplete="list" aria-expanded="false" aria-controls="branchResults"><div id="branchResults" class="branch-results" role="listbox" aria-label="Matching branches"></div></div><select id="branchCode" aria-hidden="true" tabindex="-1" style="display:none"><option value="">Loading branches...</option></select></div>
+<div class="field"><label for="applicationType">Application Type *</label><select id="applicationType" required><option value="NEW">New Loan</option><option value="RENEW">Renew</option></select></div>
+ <div class="field w2" id="previousLoanField" hidden><label for="previousLoanReference">Previous Loan Application Reference *</label><input id="previousLoanReference" placeholder="Enter previous application number"><div class="hint">Enter the previous application reference. The system will automatically retrieve the saved applicant details.</div></div>
+ <div class="field w3" id="previousLoadStatus" hidden></div>
+<div class="field"><label for="applicationDate">Date of Application *</label><input id="applicationDate" type="date" required></div>
+<div class="field"><label for="referredBy">Referred By</label><input id="referredBy"></div><div class="field"><label for="referrerContact">Contact No. of Referrer</label><input id="referrerContact"></div>
+<div class="field w3 loan-details-table-field">
+<div class="form-table-wrap loan-details-table-wrap">
+<table class="form-table loan-details-table" id="loanDetailsTable">
+<thead><tr><th style="width:34%">Loan Application Detail</th><th>Selection / Amount</th></tr></thead>
+<tbody>
+<tr><td><label for="loanBorrowerGroup">Borrower Group / Sector *</label></td><td><select id="loanBorrowerGroup" required disabled><option value="">Loading groups...</option></select></td></tr>
+<tr><td><label for="loanCategory">Loan Category *</label></td><td><select id="loanCategory" required disabled><option value="">Select borrower group first</option></select></td></tr>
+<tr><td><label for="loanProductId">Loan Product *</label></td><td><select id="loanProductId" required disabled><option value="">Select group and category first</option></select><input type="hidden" id="loanType" value=""><input type="hidden" id="loanProductCode" value=""><div class="hint" id="loanProductHint">Select an available loan product.</div></td></tr>
+<tr><td><label for="amountApplied">Amount Applied (PHP) *</label></td><td><input id="amountApplied" type="number" min="0" step="0.01" required disabled></td></tr>
+<tr><td><label for="desiredLoanTerm">Desired Loan Term (Months) *</label></td><td><input id="desiredLoanTerm" type="number" min="1" max="600" step="1" inputmode="numeric" placeholder="Enter term in months" required disabled><div class="hint">Enter the loan term manually in months. For semi-monthly payments, the schedule will generate two installments per month at 15-day intervals.</div></td></tr>
+</tbody></table></div></div>
+<div class="field w3" id="loanEstimate" style="display:none;border:1px solid #e2e5e9;border-radius:10px;padding:14px;background:#fafafa"><strong>Estimated Loan Computation</strong><div id="loanEstimateDetails" class="hint" style="margin-top:6px"></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:10px"><div><div class="small">Estimated installment</div><strong id="loanEstimateInstallment">₱0.00</strong></div><div><div class="small">Total interest</div><strong id="loanEstimateInterest">₱0.00</strong></div><div><div class="small">Total repayment</div><strong id="loanEstimateTotal">₱0.00</strong></div></div><div class="hint">Illustrative estimate only. Final computation is subject to credit review, approved terms, deductions, and the official loan processing schedule.</div><button type="button" class="amort-btn" id="openAmortization">View Amortization Schedule</button></div>
+<div class="field w3"><label for="loanPurpose">Purpose of Loan *</label><textarea id="loanPurpose" required></textarea></div>
+</div></section>
+<section class="panel"><h2><span class="section-number">2</span>Personal Information</h2><div class="grid">
+<div class="name-grid"><div class="field"><label for="lastName">Last Name *</label><input id="lastName" required></div><div class="field"><label for="firstName">First Name *</label><input id="firstName" required></div><div class="field"><label for="middleName">Middle Name</label><input id="middleName"></div><div class="field"><label for="nameExtension">Name Ext'n</label><input id="nameExtension" placeholder="Jr., Sr., III"></div></div>
+<div class="field w3"><label for="presentAddress">Present Address *</label><textarea id="presentAddress" required></textarea></div><div class="field w3"><label for="homeAddress">Home / Provincial Address</label><textarea id="homeAddress"></textarea></div>
+<div class="field w3"><div class="group-box"><div class="group-title">Valid Identification</div><div class="form-table-wrap"><table class="form-table" id="validIdsTableGrid"><thead><tr><th style="width:42%">Valid ID Type</th><th>ID Number</th><th style="width:90px">Action</th></tr></thead><tbody id="validIdsTable"><tr><td><input id="validId1" aria-label="1st Valid ID" placeholder="e.g. UMID"></td><td><input id="validId1No" aria-label="1st ID Number"></td><td><span class="small">Required row</span></td></tr><tr><td><input id="validId2" aria-label="2nd Valid ID" placeholder="Optional"></td><td><input id="validId2No" aria-label="2nd ID Number"></td><td><span class="small">Optional row</span></td></tr></tbody></table></div><div id="additionalIds"></div><button type="button" class="secondary-btn" id="addIdBtn">+ Add another ID</button><div class="hint">You may provide additional valid IDs when available.</div></div></div><div class="field"><label for="mobileNumber">Mobile Number *</label><input id="mobileNumber" type="tel" required></div>
+<div class="field"><label for="birthday">Birthday</label><input id="birthday" type="date"></div><div class="field"><label>Age (Automatic)</label><div id="age" class="age-value" aria-live="polite">—</div><div class="hint">Automatically calculated from birthday.</div></div><div class="field"><label for="civilStatus">Civil Status</label><select id="civilStatus"><option value="">Select</option><option>Single</option><option>Married</option><option>Widowed</option><option>Separated</option></select></div><div class="field"><label for="emailAddress">Email Address</label><input id="emailAddress" type="email"></div><div class="field"><label for="residenceStatus">Residence Status</label><select id="residenceStatus"><option value="">Select</option><option>Owned</option><option>Living with Parents</option><option>Rented</option><option>Others</option></select></div><div class="field"><label for="residenceStatusOther">If Others, specify</label><input id="residenceStatusOther"></div><div class="field"><label for="facebookAccount">Facebook Account</label><input id="facebookAccount"></div>
+<div class="field w2"><label for="landlord">Name of Landlord and Contact No. (if renting)</label><input id="landlord"></div>
+<div class="field w3"><div class="group-box"><div class="group-title">Number of Dependents by Education Level</div><div class="form-table-wrap"><table class="form-table" id="dependentsTable"><thead><tr><th>Elementary</th><th>High School / Secondary</th><th>College</th><th>Others</th></tr></thead><tbody><tr><td><input id="dependentsElementary" type="number" min="0" placeholder="0" aria-label="Elementary dependents"></td><td><input id="dependentsHighschool" type="number" min="0" placeholder="0" aria-label="High School / Secondary dependents"></td><td><input id="dependentsCollege" type="number" min="0" placeholder="0" aria-label="College dependents"></td><td><input id="dependentsOthers" type="number" min="0" placeholder="0" aria-label="Other dependents"></td></tr></tbody></table></div></div></div>
+<div class="field w2"><label for="fatherName">Father's Name</label><input id="fatherName"></div><div class="field"><label for="fatherOccupation">Father's Occupation</label><input id="fatherOccupation"></div><div class="field w2"><label for="motherMaidenName">Mother's Maiden Name</label><input id="motherMaidenName"></div><div class="field"><label for="motherOccupation">Mother's Occupation</label><input id="motherOccupation"></div></div></section>
+<section class="panel"><h2><span class="section-number">3</span>Financial Information – Credit History</h2>
+<details class="group-box"><summary>Existing Loans / Credit Obligations (optional)</summary>
+<div class="compact-grid">
+<div class="field"><label for="creditCompany1">Company Name 1</label><input id="creditCompany1"></div><div class="field"><label for="creditMonthlyDue1">Monthly Due 1 (PHP)</label><input id="creditMonthlyDue1" type="number" min="0" step="0.01"></div><div class="field"><label for="creditBalance1">Loan Balance 1 (PHP)</label><input id="creditBalance1" type="number" min="0" step="0.01"></div>
+<div class="field"><label for="creditCompany2">Company Name 2</label><input id="creditCompany2"></div><div class="field"><label for="creditMonthlyDue2">Monthly Due 2 (PHP)</label><input id="creditMonthlyDue2" type="number" min="0" step="0.01"></div><div class="field"><label for="creditBalance2">Loan Balance 2 (PHP)</label><input id="creditBalance2" type="number" min="0" step="0.01"></div>
+<div class="field"><label for="creditCompany3">Company Name 3</label><input id="creditCompany3"></div><div class="field"><label for="creditMonthlyDue3">Monthly Due 3 (PHP)</label><input id="creditMonthlyDue3" type="number" min="0" step="0.01"></div><div class="field"><label for="creditBalance3">Loan Balance 3 (PHP)</label><input id="creditBalance3" type="number" min="0" step="0.01"></div>
+</div></details>
+<div class="group-box"><h3 class="group-title">Monthly Expenses (PHP)</h3><div class="form-table-wrap"><table class="form-table" id="monthlyExpensesTable"><thead><tr><th>Expense Category</th><th>Monthly Amount (PHP)</th><th>Expense Category</th><th>Monthly Amount (PHP)</th></tr></thead><tbody>
+<tr><td>Electricity</td><td><input id="expenseElectricity" type="number" min="0" step="0.01" aria-label="Electricity monthly expense"></td><td>Rent</td><td><input id="expenseRent" type="number" min="0" step="0.01" aria-label="Rent monthly expense"></td></tr>
+<tr><td>Communication / Subscriptions</td><td><input id="expenseCommunication" type="number" min="0" step="0.01" aria-label="Communication monthly expense"></td><td>Food</td><td><input id="expenseFood" type="number" min="0" step="0.01" aria-label="Food monthly expense"></td></tr>
+<tr><td>Tuition / Education</td><td><input id="expenseTuition" type="number" min="0" step="0.01" aria-label="Tuition monthly expense"></td><td>Transportation</td><td><input id="expenseTransportation" type="number" min="0" step="0.01" aria-label="Transportation monthly expense"></td></tr>
+<tr><td>Water</td><td><input id="expenseWater" type="number" min="0" step="0.01" aria-label="Water monthly expense"></td><td>Clothing</td><td><input id="expenseClothing" type="number" min="0" step="0.01" aria-label="Clothing monthly expense"></td></tr>
+<tr><td>Others</td><td colspan="3"><input id="expenseOthers" type="number" min="0" step="0.01" aria-label="Other monthly expenses"></td></tr>
+</tbody></table></div></div></section>
+<section class="panel"><h2><span class="section-number">4</span>Employment Information</h2><div class="grid">
+<div class="field w2"><label for="employer">Employer / School Assigned</label><input id="employer" list="philippineSchoolOptions" autocomplete="off" placeholder="Search school name or enter employer name"><datalist id="philippineSchoolOptions"></datalist><div class="school-hint" id="schoolDirectoryStatus">School directory is loaded from philippine-schools.json when available.</div></div><div class="field"><label for="employerAddress">Employer's Address / School Address</label><input id="employerAddress"></div>
+<div class="field"><label for="employmentStatus">Employment Status</label><select id="employmentStatus"><option value="">Select</option><option>Regular / Permanent</option><option>Contractual</option><option>Commission Based</option></select></div><div class="field"><label for="occupation">Occupation</label><input id="occupation"></div><div class="field"><label for="employeeType">Employee Type</label><select id="employeeType"><option value="">Select</option><option>Government Employee</option><option>Private Employee</option></select></div>
+<div class="field"><label for="designation">Designation</label><input id="designation"></div><div class="field"><label for="lengthOfService">Length of Service</label><input id="lengthOfService"></div><div class="field"><label for="grossMonthlyPay">Gross Monthly Pay</label><input id="grossMonthlyPay" type="number" min="0" step="0.01"></div><div class="field"><label for="netTakeHomePay">Net Take Home Pay</label><input id="netTakeHomePay" type="number" min="0" step="0.01"></div>
+<div class="field w3"><div class="group-box"><div class="group-title">Bank Accounts</div><div class="form-table-wrap"><table class="form-table" id="bankAccountsGrid"><thead><tr><th>Bank Name</th><th>Account Number</th><th>Card Number (Optional)</th><th>Bank Branch</th><th>Action</th></tr></thead><tbody id="bankAccountsTable"><tr><td><input id="bankName" aria-label="Bank Name"></td><td><input id="bankAccountNumber" aria-label="Bank Account Number"></td><td><input id="cardNumber" aria-label="Card Number"></td><td><input id="bankBranch" aria-label="Bank Branch"></td><td><span class="small">Primary</span></td></tr></tbody></table></div><div id="additionalBanks"></div><button type="button" class="secondary-btn" id="addBankBtn">+ Add another bank account</button><div class="hint">Add all bank accounts relevant to salary crediting or loan proceeds.</div></div></div><div class="field w2"><label for="immediateHead">Name of Immediate Head / Contact Number</label><input id="immediateHead"></div><div class="field"><label for="otherIncome">Other Sources of Income</label><input id="otherIncome"></div></div></section>
+<section class="panel"><h2><span class="section-number">5</span>Spouse Details</h2><div class="grid"><div class="field"><label for="spouseName">Complete Name</label><input id="spouseName"></div><div class="field"><label for="spouseBirthday">Birthday</label><input id="spouseBirthday" type="date"></div><div class="field"><label>Age (Automatic)</label><div id="spouseAge" class="age-value" aria-live="polite">—</div><div class="hint">Automatically calculated from birthday.</div></div><div class="field"><label for="spouseBirthplace">Birthplace</label><input id="spouseBirthplace"></div><div class="field"><label for="spouseCitizenship">Citizenship</label><input id="spouseCitizenship"></div><div class="field"><label for="spouseEmploymentStatus">Employment Status (Optional)</label><select id="spouseEmploymentStatus"><option value="">Select employment status</option><option>Employed</option><option>Self-Employed</option><option>Unemployed</option><option>Retired</option><option>Others</option></select></div><div class="field w3 spouse-employment-details" id="spouseEmploymentDetails"><div class="group-box"><div class="group-title">Spouse Employment Information <span class="small" style="font-weight:400">(Optional — leave blank if not applicable)</span></div><div class="compact-grid"><div class="field"><label for="spouseOccupation">Occupation (Optional)</label><input id="spouseOccupation"></div><div class="field"><label for="spouseDesignation">Designation (Optional)</label><input id="spouseDesignation"></div><div class="field"><label for="spouseLengthOfService">Length of Service (Optional)</label><input id="spouseLengthOfService"></div><div class="field"><label for="spouseGrossMonthlyPay">Gross Monthly Pay (PHP) (Optional)</label><input id="spouseGrossMonthlyPay" type="number" min="0" step="0.01"></div><div class="field"><label for="spouseNetTakeHomePay">Net Take Home Pay (PHP) (Optional)</label><input id="spouseNetTakeHomePay" type="number" min="0" step="0.01"></div><div class="field"><label for="spouseEmployer">Name of Employer (Optional)</label><input id="spouseEmployer"></div><div class="field w3"><label for="spouseEmployerAddress">Employer Address (Optional)</label><input id="spouseEmployerAddress"></div></div></div></div></div></section>
+<section class="panel"><h2><span class="section-number">6</span>Personal References</h2><div class="form-table-wrap"><table class="form-table" id="personalReferencesTable"><thead><tr><th>Reference Type</th><th>Complete Name</th><th>Phone Number</th><th>Address</th></tr></thead><tbody>
+<tr><td><strong>Relative</strong></td><td><input id="relativeName" aria-label="Relative Complete Name"></td><td><input id="relativePhone" aria-label="Relative Phone Number" type="tel"></td><td><input id="relativeAddress" aria-label="Relative Address"></td></tr>
+<tr><td><strong>Friend</strong></td><td><input id="friendName" aria-label="Friend Complete Name"></td><td><input id="friendPhone" aria-label="Friend Phone Number" type="tel"></td><td><input id="friendAddress" aria-label="Friend Address"></td></tr>
+<tr><td><strong>Co-Employee</strong></td><td><input id="coEmployeeName" aria-label="Co-Employee Complete Name"></td><td><input id="coEmployeePhone" aria-label="Co-Employee Phone Number" type="tel"></td><td><input id="coEmployeeAddress" aria-label="Co-Employee Address"></td></tr>
+</tbody></table></div></section>
+<section class="panel"><h2><span class="section-number">7</span>Loan Proceeds and Residence Information</h2><div class="grid">
+<div class="field w3"><label>Loan Proceeds Release Method</label><div class="inline"><label><input type="radio" name="releaseMethod" value="CASH" checked> Cash</label><label><input type="radio" name="releaseMethod" value="BANK"> Bank Account</label></div></div>
+<div class="field"><label for="releaseBankName">Bank Name (if bank release)</label><input id="releaseBankName"></div><div class="field"><label for="releaseBankAccount">Bank Account Number (if bank release)</label><input id="releaseBankAccount"></div>
+<div class="field w3"><div class="group-box"><label for="mapCoordinates">Residence Location / Google Maps Link (optional)</label><input id="mapCoordinates" placeholder="Paste a Google Maps link, coordinates, or Plus Code"><div class="hint">This helps the Credit Investigator locate your home for the residence visit. You can open Google Maps, find your home, and copy its share link here. Leave blank if unavailable.</div><button type="button" class="secondary-btn" id="getLocationBtn" style="margin-top:8px">Use this device's current location</button><div class="hint">Only use this if the device is currently at the applicant's residence. Your browser will ask permission.</div></div></div>
+<div class="field w3"><label>Applicant Signature *</label><div class="signature-wrap"><div class="hint" style="margin:0 0 8px">Sign inside the box using your finger, stylus, or mouse.</div><canvas id="signatureCanvas" aria-label="Applicant signature drawing area"></canvas><input id="applicantSignature" type="hidden" required><div class="signature-actions"><button type="button" class="secondary-btn" id="clearSignatureBtn">Clear Signature</button><span class="hint" id="signatureStatus">Signature is required.</span></div></div><div class="hint">Your drawn signature will be included with this application submission.</div></div><div class="field"><label for="dateSigned">Date Signed *</label><input id="dateSigned" type="date" required></div></div>
+<p class="small">For proceeds released through a bank account, I hereby authorize Alano Lending Corporation to credit my loan proceeds to the bank account I have indicated. Residence sketch is not needed if the applicant can provide map coordinates or Google Map Plus Codes. You may attach a residence sketch or other supporting documents below.</p>
+<div class="field"><label for="documents">Supporting Documents (up to 10 files, 10 MB each)</label><input id="documents" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xlsx"><div class="hint">Accepted: PDF, JPG, PNG, DOC, DOCX and XLSX.</div></div>
+<p><strong>Co-Maker Form:</strong> If a co-maker is required, the assigned Loan Processor will complete the separate Co-Maker Form during processing. Do not enter co-maker details in this public application.</p></section>
+<section class="panel"><h2><span class="section-number">8</span>Applicant's Statement and Authorization</h2><div class="statement">I hereby authorize and have authorized Alano Lending Corporation (ALC) through its authorized representative and/or credit investigator(s) to gather relevant information/s from persons, financing institutions, and banks which is indispensable for the approval and/or evaluation of my loan application.
+
+By these presents, I waive my right to get hold of a copy of this Application Form including the results of such credit investigation, which is considered confidential and exclusive possession of Alano Lending Corporation. I further waive my rights, under RA 10173 also known as the Philippine Data Privacy Act of 2012.
+
+I likewise understand that any action in connection with the loan application shall remain at the sole discretion of ALC.
+
+(PLEASE USE SEPARATE SHEET IF NECESSARY)</div><div class="inline"><label><input id="consentAccepted" type="checkbox" required> I have read and accept the applicant's statement and authorization above. *</label></div></section>
+<div id="status" class="status" role="status"></div><div class="actions"><span class="small">Fields marked * are required.</span><button class="btn" id="submitBtn" type="submit">Submit Loan Application</button></div>
+</form></main>
+<div class="amort-modal" id="amortModal" role="dialog" aria-modal="true" aria-labelledby="amortTitle">
+ <div class="amort-dialog">
+  <div class="amort-head"><div><h2 id="amortTitle">Loan Amortization Schedule</h2><div class="amort-meta" id="amortMeta"></div></div><button type="button" id="closeAmortization" class="amort-close">✕ Close</button></div>
+  <div class="amort-tools"><button type="button" id="exportAmortCsv">Export to Excel (CSV)</button><button type="button" id="printAmortization">Print / Save as PDF</button><button type="button" class="light" id="closeAmortizationBottom">Close</button></div>
+  <div class="amort-body"><div class="amort-summary"><div><small>Principal</small><strong id="amortPrincipal">₱0.00</strong></div><div><small>Total Interest</small><strong id="amortInterest">₱0.00</strong></div><div><small>Total Repayment</small><strong id="amortTotal">₱0.00</strong></div><div><small>Installment Amount</small><strong id="amortInstallment">₱0.00</strong></div></div>
+   <div style="overflow:auto"><table class="amort-table"><thead><tr><th>#</th><th>Payment Date</th><th>Beginning Balance</th><th>Installment</th><th>Principal</th><th>Interest</th><th>Ending Balance</th></tr></thead><tbody id="amortRows"></tbody><tfoot id="amortFoot"></tfoot></table></div>
+   <div class="amort-note">Illustrative estimate only. For semi-monthly products, the first due date is 15 calendar days after the loan date and each following due date is 15 days later. Actual amounts may change after approval, deductions, payment-date rules, rounding, and official loan processing.</div>
+  </div>
+ </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);let submissionKey=crypto.randomUUID();
+
+const URL_PARAMS=new URLSearchParams(location.search);
+// Keep advertisement state on window and initialize it lazily. This avoids
+// lexical let/const temporal-dead-zone errors if an early branch event invokes
+// the loader while the page is still initializing.
+function getLoanAdvertisementState(){
+ if(!window.__loanAdvertisementState){
+  window.__loanAdvertisementState={items:[],index:0,timer:null,requestId:0};
+ }
+ return window.__loanAdvertisementState;
+}
+function renderLoanAdvertisements(){
+ const host=$('loanAdvertisement'),slides=$('loanAdSlides'),dots=$('loanAdDots'),state=getLoanAdvertisementState();
+ if(!host||!slides||!dots)return;
+ if(!state.items.length){host.classList.remove('has-items');slides.innerHTML='';dots.innerHTML='';return;}
+ state.index=Math.max(0,Math.min(state.index,state.items.length-1));
+ host.classList.add('has-items');
+ slides.innerHTML=state.items.map((a,i)=>`<article class="loan-ad-slide${i===state.index?' active':''}" aria-hidden="${i===state.index?'false':'true'}">
+  <img src="${escapeHtml(a.ImageUrl)}" alt="${escapeHtml(a.Title||'Advertisement')}" loading="${i===0?'eager':'lazy'}">
+  <div class="loan-ad-overlay"><h2>${escapeHtml(a.Title||'')}</h2>${a.Description?`<p>${escapeHtml(a.Description)}</p>`:''}${a.TargetUrl?`<a class="loan-ad-cta" href="${escapeHtml(a.TargetUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(a.ButtonText||'Learn More')}</a>`:''}</div>
+ </article>`).join('');
+ dots.innerHTML=state.items.map((a,i)=>`<button type="button" class="loan-ad-dot${i===state.index?' active':''}" aria-label="Show advertisement ${i+1}" data-ad-index="${i}"></button>`).join('');
+ dots.querySelectorAll('[data-ad-index]').forEach(b=>b.addEventListener('click',()=>{
+  state.index=Number(b.dataset.adIndex);renderLoanAdvertisements();restartLoanAdvertisementTimer();
+ }));
+}
+async function loadLoanAdvertisements(branchCode=''){
+ const state=getLoanAdvertisementState(),requestId=++state.requestId;
+ try{
+  const r=await fetch('/api',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'loanAdvertisementPublicGet',data:{branchCode:String(branchCode||'').trim().toUpperCase()}})});
+  const j=await r.json();
+  if(!r.ok||!j.ok)throw new Error(j.error||'Unable to load advertisements.');
+  if(requestId!==state.requestId)return;
+  state.items=Array.isArray(j.data?.items)?j.data.items:[];
+  state.index=0;renderLoanAdvertisements();restartLoanAdvertisementTimer();
+ }catch(e){
+  if(requestId!==state.requestId)return;
+  console.warn('[Loan Advertisement] Unable to load advertisements:',e);
+  state.items=[];state.index=0;renderLoanAdvertisements();restartLoanAdvertisementTimer();
+ }
+}
+function restartLoanAdvertisementTimer(){
+ const state=getLoanAdvertisementState();
+ if(state.timer)clearInterval(state.timer);
+ state.timer=null;
+ if(state.items.length>1)state.timer=setInterval(()=>{
+  state.index=(state.index+1)%state.items.length;renderLoanAdvertisements();
+ },6000);
+}
+
+const STAFF_MODE=URL_PARAMS.get('mode')==='staff';
+const LINK_BRANCH_CODE=(URL_PARAMS.get('branch')||URL_PARAMS.get('branchCode')||'').trim();
+let branchLinkLocked=false;
+const SESSION_TOKEN=(()=>{try{return localStorage.getItem('isrf_tok')||''}catch{return ''}})();
+if(STAFF_MODE){$('formHeading').textContent='Staff-Assisted Loan Application';$('formSubheading').textContent='Internal branch encoding • Authorized staff only • Application will enter the Loan Application Inbox';}
+function value(id){return $(id)?.value?.trim()||''}
+let allBranchOptions=[];
+let branchActiveIndex=-1;
+let branchBlurTimer=null;
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function branchLabel(b){return `${String(b.BranchName??'')} (${String(b.BranchCode??'')})`;}
+function closeBranchResults(){const box=$('branchResults');if(box){box.classList.remove('open');box.innerHTML='';$('branchPicker').setAttribute('aria-expanded','false');}branchActiveIndex=-1;}
+function chooseBranch(branch){
+ if(!branch||branchLinkLocked)return;
+ $('branchCode').value=String(branch.BranchCode??'');
+ $('branchPicker').value=branchLabel(branch);
+ $('branchPicker').setCustomValidity('');
+ closeBranchResults();
+ $('branchPicker').dispatchEvent(new Event('branchselected',{bubbles:true}));
+}
+function renderBranchResults(query){
+ const box=$('branchResults'), q=String(query??'').trim().toLowerCase();
+ if(!box)return;
+ const matches=allBranchOptions.filter(b=>!q||String(b.BranchName??'').toLowerCase().includes(q)||String(b.BranchCode??'').toLowerCase().includes(q)).slice(0,60);
+ branchActiveIndex=-1;
+ if(!matches.length){box.innerHTML='<div class="branch-empty">No matching branch found.</div>';box.classList.add('open');$('branchPicker').setAttribute('aria-expanded','true');return;}
+ box.innerHTML=matches.map((b,i)=>`<button type="button" class="branch-result" role="option" data-branch-index="${i}">${escapeHtml(b.BranchName)}<small>Branch Code: ${escapeHtml(b.BranchCode)}</small></button>`).join('');
+ box.querySelectorAll('[data-branch-index]').forEach((button,i)=>{
+  button.addEventListener('pointerdown',e=>{e.preventDefault();chooseBranch(matches[i]);});
+  button.addEventListener('mouseenter',()=>setBranchActive(i));
+ });
+ box.classList.add('open');$('branchPicker').setAttribute('aria-expanded','true');
+}
+function setBranchActive(index){
+ const box=$('branchResults'), items=[...box.querySelectorAll('.branch-result')];
+ if(!items.length)return;
+ branchActiveIndex=Math.max(0,Math.min(index,items.length-1));
+ items.forEach((el,i)=>{el.classList.toggle('active',i===branchActiveIndex);el.setAttribute('aria-selected',i===branchActiveIndex?'true':'false');});
+ items[branchActiveIndex]?.scrollIntoView({block:'nearest'});
+}
+function renderBranchOptions(){
+ const sel=$('branchCode'), previous=sel.value;
+ sel.innerHTML='<option value="">Select your branch</option>'+allBranchOptions.map(b=>`<option value="${escapeHtml(b.BranchCode)}">${escapeHtml(branchLabel(b))}</option>`).join('');
+ if(allBranchOptions.some(b=>String(b.BranchCode)===previous))sel.value=previous;
+ syncBranchPickerFromCode();
+}
+function syncBranchPickerFromCode(){
+ const code=$('branchCode')?.value||'';
+ const branch=allBranchOptions.find(b=>String(b.BranchCode)===String(code));
+ if(branch){$('branchPicker').value=branchLabel(branch);$('branchPicker').setCustomValidity('');}
+}
+function applyBranchFromLink(){
+ const picker=$('branchPicker');
+ if(!LINK_BRANCH_CODE)return true;
+ const branch=allBranchOptions.find(b=>String(b.BranchCode).trim().toLowerCase()===LINK_BRANCH_CODE.toLowerCase());
+ const wrap=picker.closest('.branch-search-wrap');
+ if(!branch){
+  $('branchCode').value='';picker.value='';picker.disabled=true;picker.setCustomValidity('The branch in this link is invalid or is not accepting applications.');
+  if(wrap)wrap.classList.add('is-locked');
+  showStatus('This application link contains an invalid or unavailable branch code. Please contact your branch administrator for the correct link.','error');
+  branchLinkLocked=true;return false;
+ }
+ $('branchCode').value=String(branch.BranchCode);
+ picker.value=branchLabel(branch);picker.readOnly=true;picker.disabled=false;picker.setCustomValidity('');
+ picker.setAttribute('aria-readonly','true');picker.setAttribute('title','Branch is fixed by the application link');
+ if(wrap)wrap.classList.add('is-locked');
+ branchLinkLocked=true;closeBranchResults();
+ return true;
+}
+function resolveBranchPicker(){
+ if(branchLinkLocked)return !!$('branchCode').value;
+ const text=$('branchPicker').value.trim().toLowerCase();
+ const found=allBranchOptions.find(b=>branchLabel(b).toLowerCase()===text)
+  || allBranchOptions.find(b=>String(b.BranchCode).toLowerCase()===text)
+  || allBranchOptions.find(b=>String(b.BranchName).toLowerCase()===text);
+ $('branchCode').value=found?String(found.BranchCode):'';
+ $('branchPicker').setCustomValidity(found?'':'Please select a branch from the matching branch list.');
+ if(found)closeBranchResults();
+ return !!found;
+}
+$('branchPicker')?.addEventListener('input',()=>{
+ if(branchLinkLocked)return;
+ clearTimeout(branchBlurTimer);
+ $('branchCode').value='';$('branchPicker').setCustomValidity('');
+ renderBranchResults($('branchPicker').value);
+});
+$('branchPicker')?.addEventListener('focus',()=>{if(!branchLinkLocked)renderBranchResults($('branchPicker').value);});
+$('branchPicker')?.addEventListener('click',()=>{if(!branchLinkLocked&&!$('branchResults').classList.contains('open'))renderBranchResults($('branchPicker').value);});
+$('branchPicker')?.addEventListener('keydown',e=>{
+ if(branchLinkLocked){e.preventDefault();return;}
+ const items=[...$('branchResults').querySelectorAll('.branch-result')];
+ if(e.key==='ArrowDown'&&items.length){e.preventDefault();setBranchActive(branchActiveIndex+1);}
+ else if(e.key==='ArrowUp'&&items.length){e.preventDefault();setBranchActive(branchActiveIndex<0?items.length-1:branchActiveIndex-1);}
+ else if(e.key==='Enter'&&items.length){e.preventDefault();const item=items[branchActiveIndex>=0?branchActiveIndex:0];const idx=Number(item.dataset.branchIndex);const q=$('branchPicker').value.trim().toLowerCase();const matches=allBranchOptions.filter(b=>String(b.BranchName??'').toLowerCase().includes(q)||String(b.BranchCode??'').toLowerCase().includes(q)).slice(0,60);chooseBranch(matches[idx]);}
+ else if(e.key==='Escape')closeBranchResults();
+});
+$('branchPicker')?.addEventListener('blur',()=>{
+ branchBlurTimer=setTimeout(()=>{closeBranchResults();resolveBranchPicker();},180);
+});
+async function loadBranches(){
+ const hiddenSelect=$('branchCode');
+ try{
+  const endpoint=STAFF_MODE?'/api/loan-staff/branches':'/api/loan-public/branches';
+  const response=await fetch(endpoint,{headers:STAFF_MODE?{'Authorization':'Bearer '+SESSION_TOKEN}:{}});
+  const result=await response.json();
+  if(!response.ok||!result.ok)throw new Error(result.error||'Unable to load branches.');
+  allBranchOptions=Array.isArray(result.data)?result.data.filter(b=>b&&String(b.BranchCode??'').trim()&&String(b.BranchName??'').trim()):[];
+  renderBranchOptions();
+  if(!allBranchOptions.length){
+   hiddenSelect.innerHTML='<option value="">No branches are accepting applications</option>';
+   $('branchPicker').placeholder='No branches available';
+   $('branchPicker').disabled=true;
+   showStatus('No branches are currently available for loan applications.','error');
+  }else{
+   $('branchPicker').disabled=false;
+   $('branchPicker').placeholder='Select or type to search branches...';
+  }
+  branchListReady=true;
+  // Restore a previously selected branch before requesting its branch-specific products.
+  if(LINK_BRANCH_CODE)applyBranchFromLink();
+  else if(typeof restoreDraft==='function'){restoreDraft();syncBranchPickerFromCode();}
+  if($('branchCode').value){loadLoanProducts();loadLoanAdvertisements($('branchCode').value);}
+  else{
+   $('loanBorrowerGroup').innerHTML='<option value="">Select a branch first</option>';
+   $('loanBorrowerGroup').disabled=true;
+   $('loanCategory').innerHTML='<option value="">Select borrower group first</option>';
+   $('loanCategory').disabled=true;
+   $('loanProductId').innerHTML='<option value="">Select a branch first</option>';
+   $('loanProductId').disabled=true;
+  }
+ }catch(error){
+  allBranchOptions=[];
+  hiddenSelect.innerHTML='<option value="">Branch list unavailable</option>';
+  $('branchPicker').disabled=true;
+  $('branchPicker').placeholder='Branch list unavailable';
+  showStatus(error.message||'Unable to load branches.','error');
+  if(typeof restoreDraft==='function')restoreDraft();
+  if(LINK_BRANCH_CODE){branchLinkLocked=true;$('branchPicker').disabled=true;}
+ }
+}
+function showStatus(msg,type){const el=$('status');el.className='status '+type;el.textContent=msg;}
+
+let availableLoanProducts=[],selectedLoanProduct=null,loanProductsReady=false,branchListReady=false,draftRestoredAfterProducts=false;
+function restoreLoanDraftWhenReady(){
+ if(!loanProductsReady||!branchListReady||draftRestoredAfterProducts)return;
+ draftRestoredAfterProducts=true;
+ restoreLoanProductSelections();
+ applyBranchFromLink();
+}
+function restoreLoanProductSelections(){
+ const groupSel=$('loanBorrowerGroup'),categorySel=$('loanCategory'),productSel=$('loanProductId');
+ let savedFields={};
+ try{savedFields=JSON.parse(localStorage.getItem(DRAFT_STORAGE_KEY)||'{}').fields||{};}catch{}
+ const savedGroup=String(savedFields.loanBorrowerGroup||'');
+ const savedCategory=String(savedFields.loanCategory||'');
+ const savedProduct=String(savedFields.loanProductId||'');
+ const savedAmount=String(savedFields.amountApplied??'');
+ const savedTerm=String(savedFields.desiredLoanTerm??'');
+ const savedGroupIsAvailable=!!savedGroup && [...groupSel.options].some(o=>o.value===savedGroup);
+
+ // Restore in dependency order: group -> category -> product -> amount and term.
+ if(savedGroupIsAvailable){
+  groupSel.value=savedGroup;
+  groupSel.dispatchEvent(new Event('change',{bubbles:true}));
+  if(savedCategory && [...categorySel.options].some(o=>o.value===savedCategory)){
+   categorySel.value=savedCategory;
+   categorySel.dispatchEvent(new Event('change',{bubbles:true}));
+   if(savedProduct && [...productSel.options].some(o=>o.value===savedProduct)){
+    productSel.value=savedProduct;
+    productSel.dispatchEvent(new Event('change',{bubbles:true}));
+    $('amountApplied').value=savedAmount;
+    $('desiredLoanTerm').value=savedTerm;
+    calculateLoanEstimate();
+    setDraftStatus('Your unfinished application and loan selections were restored. Please review the details and reselect any supporting documents.');
+    return;
+   }
+  }
+  setDraftStatus('Your unfinished application was restored. Please review the loan category and product selection.');
+  return;
+ }
+
+ // If this branch offers only one borrower group, select it automatically.
+ if(!savedGroupIsAvailable && groupSel.options.length===2){
+  groupSel.selectedIndex=1;
+  groupSel.dispatchEvent(new Event('change',{bubbles:true}));
+  setDraftStatus('Borrower group selected automatically because only one group is available for this branch.');
+ }
+}
+const peso=v=>'₱'+Number(v||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+async function loadLoanProducts(){
+ const sel=$('loanProductId'),branchCode=String($('branchCode')?.value||'').trim();
+ selectedLoanProduct=null;availableLoanProducts=[];
+ $('loanBorrowerGroup').innerHTML='<option value="">Select borrower group</option>';
+ $('loanBorrowerGroup').disabled=true;
+ $('loanCategory').innerHTML='<option value="">Select borrower group first</option>';
+ $('loanCategory').disabled=true;
+ sel.innerHTML=branchCode?'<option value="">Loading branch loan products...</option>':'<option value="">Select a branch first</option>';
+ sel.disabled=true;
+ $('amountApplied').disabled=true;$('desiredLoanTerm').disabled=true;$('loanEstimate').style.display='none';
+ if(!branchCode){loanProductsReady=false;return;}
+ loanProductsReady=false;
+ try{
+  const r=await fetch('/api/loan-public/products?branchCode='+encodeURIComponent(branchCode),{cache:'no-store'}),j=await r.json();
+  if(!r.ok||!j.ok)throw new Error(j.error||'Unable to load loan products.');
+  availableLoanProducts=Array.isArray(j.data)?j.data:[];
+  const groups=[...new Set(availableLoanProducts.map(p=>String(p.BorrowerGroup||'General').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));const groupSel=$('loanBorrowerGroup');groupSel.innerHTML='<option value="">Select borrower group</option>'+groups.map(g=>`<option value="${g.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}">${g}</option>`).join('');groupSel.disabled=!groups.length;sel.innerHTML='<option value="">Select group and category first</option>';sel.disabled=true;if(!availableLoanProducts.length){sel.innerHTML='<option value="">No active loan products available</option>';showStatus('Loan products are not yet configured. Please contact the branch or Head Office.','error');}
+  loanProductsReady=true;restoreLoanDraftWhenReady();
+ }catch(e){sel.innerHTML='<option value="">Loan products unavailable</option>';showStatus(e.message,'error');loanProductsReady=true;restoreLoanDraftWhenReady();}
+}
+function getLoanCalculation(){
+ const p=selectedLoanProduct,amount=Number($('amountApplied').value),term=parseInt($('desiredLoanTerm').value,10);
+ if(!p||!Number.isFinite(amount)||amount<=0||!Number.isFinite(term)||term<=0)return null;
+ if(amount<Number(p.MinLoanAmount||0)||(p.MaxLoanAmount!=null&&amount>Number(p.MaxLoanAmount)))return null;
+ const configuredRate=Number(p.InterestRate||0)/100;
+ const basis=String(p.RateBasis||'monthly').toLowerCase().replace(/[\s_-]/g,'');
+ // For semi-monthly repayment, the configured percentage is the monthly rate.
+ // Split that month's interest across the 11th and 26th installments.
+ const isSemiMonthly=['semimonthly','twiceamonth'].includes(basis);
+ const monthlyRate=isSemiMonthly?configuredRate:({daily:configuredRate*30,weekly:configuredRate*52/12,biweekly:configuredRate*26/12,monthly:configuredRate,quarterly:configuredRate/3,semiannual:configuredRate/6,annual:configuredRate/12})[basis]??configuredRate;
+ const method=p.ComputationMethod;
+ const supportedMethods=['Diminishing Balance','Add-on Interest','Flat Rate','Monthly Interest','Daily Interest','Annual Interest'];
+ if(!supportedMethods.includes(method))return {unsupported:true,method,p,amount,term};
+ const paymentCount=isSemiMonthly?term*2:term;
+ const periodRate=isSemiMonthly?monthlyRate/2:monthlyRate;
+ let installment=0,totalInterest=0;
+ if(method==='Diminishing Balance'){
+  installment=periodRate===0?amount/paymentCount:amount*periodRate/(1-Math.pow(1+periodRate,-paymentCount));
+  totalInterest=installment*paymentCount-amount;
+ }else{
+  let periodInterestRate=monthlyRate,periodCount=term;
+  if(method==='Daily Interest'){periodInterestRate=monthlyRate/30;periodCount=term*30;}
+  else if(method==='Annual Interest'){periodInterestRate=monthlyRate*12;periodCount=term/12;}
+  totalInterest=amount*periodInterestRate*periodCount;
+  installment=(amount+totalInterest)/paymentCount;
+ }
+ totalInterest=Math.max(0,totalInterest);
+ const rows=[];let balance=amount;
+ const loanDateRaw=$('applicationDate')?.value||new Date().toISOString().slice(0,10);
+ const parseLocalDate=s=>{const a=String(s).split('-').map(Number);return new Date(a[0],a[1]-1,a[2],12,0,0);};
+ const formatDate=d=>`${String(d.getFullYear())}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ const addMonths=(date,n)=>{const day=date.getDate(),d=new Date(date.getFullYear(),date.getMonth()+n,1,12);const last=new Date(d.getFullYear(),d.getMonth()+1,0,12).getDate();d.setDate(Math.min(day,last));return d;};
+ const addDays=(date,n)=>{const d=new Date(date.getTime());d.setDate(d.getDate()+n);return d;};
+ let dueDate=isSemiMonthly?addDays(parseLocalDate(loanDateRaw),15):addMonths(parseLocalDate(loanDateRaw),1);
+ for(let i=1;i<=paymentCount;i++){
+  const beginning=balance;let interest,principal,payment;
+  if(method==='Diminishing Balance'){
+   interest=beginning*periodRate;payment=i===paymentCount?beginning+interest:installment;principal=payment-interest;
+   if(principal>beginning)principal=beginning;
+  }else{
+   interest=totalInterest/paymentCount;principal=amount/paymentCount;payment=principal+interest;
+   if(i===paymentCount){principal=beginning;interest=Math.max(0,totalInterest-rows.reduce((a,r)=>a+r.interest,0));payment=principal+interest;}
+  }
+  balance=Math.max(0,beginning-principal);
+  if(i===paymentCount)balance=0;
+  rows.push({period:i,date:formatDate(dueDate),beginning,payment,principal,interest,ending:balance});
+  dueDate=isSemiMonthly?addDays(dueDate,15):addMonths(dueDate,1);
+ }
+ const scheduleInterest=rows.reduce((a,r)=>a+r.interest,0),scheduleTotal=rows.reduce((a,r)=>a+r.payment,0);
+ return {p,amount,term,monthlyRate,installment,totalInterest:scheduleInterest,total:scheduleTotal,rows,method,isSemiMonthly,loanDate:loanDateRaw,paymentCount};
+}
+function calculateLoanEstimate(){
+ const box=$('loanEstimate'),p=selectedLoanProduct,amount=Number($('amountApplied').value),term=parseInt($('desiredLoanTerm').value,10);
+ if(!p||!Number.isFinite(amount)||amount<=0||!Number.isFinite(term)||term<=0){box.style.display='none';return;}const productMaxTerm=Number(p.MaxTermMonths??Math.max(0,...(p.AllowedTerms||[])));if(productMaxTerm&&term>productMaxTerm){box.style.display='none';$('loanProductHint').textContent=`Maximum term for this product is ${productMaxTerm} months.`;return;}
+ if(amount<Number(p.MinLoanAmount||0)||(p.MaxLoanAmount!=null&&amount>Number(p.MaxLoanAmount))){box.style.display='none';$('loanProductHint').textContent=`Allowed amount: ${peso(p.MinLoanAmount)} to ${p.MaxLoanAmount==null?'no maximum':peso(p.MaxLoanAmount)}.`;return;}
+ const calc=getLoanCalculation();
+ if(!calc||calc.unsupported){box.style.display='none';$('loanProductHint').textContent=`${p.ProductName} uses the custom computation method "${p.ComputationMethod}". The estimate calculator does not have a formula configured for this method; the loan will require the official processing computation.`;return;}
+ $('loanEstimateInstallment').textContent=peso(calc.installment);
+ $('loanEstimateInterest').textContent=peso(calc.totalInterest);
+ $('loanEstimateTotal').textContent=peso(calc.total);
+ $('loanEstimateDetails').textContent=`${p.ProductName} · ${p.InterestRate}% ${({daily:'daily',weekly:'weekly',biweekly:'bi-weekly',semimonthly:'semi-monthly',monthly:'monthly',quarterly:'quarterly',semiannual:'semi-annual',annual:'annual'})[p.RateBasis]||p.RateBasis} rate · ${calc.method} · ${term} months · ${calc.paymentCount} installments${calc.isSemiMonthly?' · every 15 days':''}`;
+ $('loanProductHint').textContent=`${p.BorrowerGroup} · ${p.LoanCategory} · ${p.InterestRate}% (${p.RateBasis}). Allowed amount: ${peso(p.MinLoanAmount)} to ${p.MaxLoanAmount==null?'no maximum':peso(p.MaxLoanAmount)}. ${p.MaxApplicantAge==null?'':'Maximum age: '+p.MaxApplicantAge+'.'}`;
+ box.style.display='block';
+}
+function openAmortizationSchedule(){
+ const calc=getLoanCalculation();if(!calc||calc.unsupported){alert('Please select a supported loan product, amount, and term before viewing the amortization schedule.');return;}
+ const p=calc.p,escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ $('amortMeta').textContent=`${p.ProductName} · ${p.BorrowerGroup} · ${p.LoanCategory} · ${p.InterestRate}% ${p.RateBasis} · ${calc.term} months · Loan date: ${calc.loanDate}`;
+ $('amortPrincipal').textContent=peso(calc.amount);$('amortInterest').textContent=peso(calc.totalInterest);$('amortTotal').textContent=peso(calc.total);$('amortInstallment').textContent=peso(calc.installment);
+ $('amortRows').innerHTML=calc.rows.map(r=>`<tr><td>${r.period}</td><td>${new Date(r.date+'T12:00:00').toLocaleDateString('en-PH',{year:'numeric',month:'short',day:'2-digit'})}</td><td>${peso(r.beginning)}</td><td>${peso(r.payment)}</td><td>${peso(r.principal)}</td><td>${peso(r.interest)}</td><td>${peso(r.ending)}</td></tr>`).join('');
+ $('amortFoot').innerHTML=`<tr><th>Total</th><th></th><th></th><th>${peso(calc.total)}</th><th>${peso(calc.amount)}</th><th>${peso(calc.totalInterest)}</th><th>${peso(0)}</th></tr>`;
+ window.currentAmortization={...calc,productName:p.ProductName,borrowerGroup:p.BorrowerGroup,loanCategory:p.LoanCategory,rateBasis:p.RateBasis,interestRate:p.InterestRate};
+ $('amortModal').classList.add('open');document.body.style.overflow='hidden';
+}
+function closeAmortizationSchedule(){ $('amortModal').classList.remove('open');document.body.style.overflow='';document.body.classList.remove('amort-print'); }
+function exportAmortizationCsv(){
+ const c=window.currentAmortization;if(!c)return;const rows=[['Loan Amortization Schedule'],['Product',c.productName],['Borrower Group',c.borrowerGroup],['Loan Category',c.loanCategory],['Interest Rate',`${c.interestRate}% ${c.rateBasis}`],['Loan Date',c.loanDate],['Loan Term (Months)',c.term],['Principal',c.amount],['Total Interest',c.totalInterest],['Total Repayment',c.total],[''],['Installment No.','Payment Date','Beginning Balance','Installment','Principal','Interest','Ending Balance'],...c.rows.map(r=>[r.period,r.date,r.beginning.toFixed(2),r.payment.toFixed(2),r.principal.toFixed(2),r.interest.toFixed(2),r.ending.toFixed(2)])];
+ const csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='loan-amortization-schedule.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+$('openAmortization').addEventListener('click',openAmortizationSchedule);
+$('closeAmortization').addEventListener('click',closeAmortizationSchedule);$('closeAmortizationBottom').addEventListener('click',closeAmortizationSchedule);
+$('exportAmortCsv').addEventListener('click',exportAmortizationCsv);
+$('printAmortization').addEventListener('click',()=>{document.body.classList.add('amort-print');window.print();setTimeout(()=>document.body.classList.remove('amort-print'),500);});
+$('amortModal').addEventListener('click',e=>{if(e.target===$('amortModal'))closeAmortizationSchedule();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('amortModal').classList.contains('open'))closeAmortizationSchedule();});
+
+function refreshLoanProductChoices(){const group=$('loanBorrowerGroup').value,category=$('loanCategory').value,sel=$('loanProductId');selectedLoanProduct=null;sel.title='';sel.innerHTML='<option value="">Select loan product</option>';const matches=availableLoanProducts.filter(p=>String(p.BorrowerGroup||'General')===group&&String(p.LoanCategory||'Salary Loan')===category);sel.innerHTML+=matches.map(p=>{const full=String(p.ProductName||'');const shown=full.length>58?full.slice(0,55)+'…':full;const esc=v=>v.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));return `<option value="${p.LoanProductID}" title="${esc(full)}">${esc(shown)}</option>`;}).join('');sel.disabled=!matches.length;if(!matches.length&&group&&category)$('loanProductHint').textContent='No active products are configured for this borrower group and loan category.';$('loanProductId').dispatchEvent(new Event('change'));}
+$('loanBorrowerGroup').addEventListener('change',()=>{const g=$('loanBorrowerGroup').value,cats=[...new Set(availableLoanProducts.filter(p=>String(p.BorrowerGroup||'General')===g).map(p=>String(p.LoanCategory||'Salary Loan')))].sort();const c=$('loanCategory');c.innerHTML='<option value="">Select loan category</option>'+cats.map(v=>`<option>${v}</option>`).join('');c.disabled=!cats.length;$('loanProductId').disabled=true;$('loanProductId').innerHTML='<option value="">Select loan category first</option>';selectedLoanProduct=null;$('loanEstimate').style.display='none';});$('loanCategory').addEventListener('change',refreshLoanProductChoices);
+$('loanProductId').addEventListener('change',()=>{
+ selectedLoanProduct=availableLoanProducts.find(p=>String(p.LoanProductID)===$('loanProductId').value)||null;
+ $('loanProductId').title=selectedLoanProduct?.ProductName||'';
+ $('loanType').value=selectedLoanProduct?.ProductName||'';
+ $('loanProductCode').value=selectedLoanProduct?.ProductCode||'';
+ const amount=$('amountApplied'),term=$('desiredLoanTerm');
+ if(!selectedLoanProduct){amount.disabled=true;term.disabled=true;term.value='';$('loanProductHint').textContent='Select an available loan product.';$('loanEstimate').style.display='none';return;}
+ amount.disabled=false;amount.min=String(selectedLoanProduct.MinLoanAmount||0);amount.max=selectedLoanProduct.MaxLoanAmount==null?'':String(selectedLoanProduct.MaxLoanAmount);amount.value='';
+ const maxTerm=Number(selectedLoanProduct.MaxTermMonths??Math.max(0,...(selectedLoanProduct.AllowedTerms||[])));term.disabled=false;term.min='1';term.max=String(maxTerm||600);term.step='1';term.value='';term.placeholder=maxTerm?`Enter 1 to ${maxTerm} months`:'Enter term in months';
+ const basisLabel=({daily:'Daily',weekly:'Weekly',biweekly:'Bi-weekly',semimonthly:'Semi-monthly',monthly:'Monthly',quarterly:'Quarterly',semiannual:'Semi-annual',annual:'Annual'})[selectedLoanProduct.RateBasis]||selectedLoanProduct.RateBasis;$('loanProductHint').textContent=`${selectedLoanProduct.BorrowerGroup} · ${selectedLoanProduct.LoanCategory} · Rate: ${selectedLoanProduct.InterestRate}% (${basisLabel}) · ${selectedLoanProduct.ComputationMethod}${selectedLoanProduct.MaxApplicantAge==null?'':' · Maximum age '+selectedLoanProduct.MaxApplicantAge}`;
+ if(selectedLoanProduct.MaxApplicantAge!=null&&$('birthday').value){const bd=new Date($('birthday').value+'T00:00:00'),now=new Date();let applicantAge=now.getFullYear()-bd.getFullYear();if(now.getMonth()<bd.getMonth()||(now.getMonth()===bd.getMonth()&&now.getDate()<bd.getDate()))applicantAge--;if(applicantAge>Number(selectedLoanProduct.MaxApplicantAge))$('loanProductHint').textContent+=` · AGE LIMIT NOT MET (your age: ${applicantAge})`;}
+ calculateLoanEstimate();
+});
+$('amountApplied').addEventListener('input',calculateLoanEstimate);
+$('desiredLoanTerm').addEventListener('input',calculateLoanEstimate);
+$('birthday').addEventListener('change',()=>{if(selectedLoanProduct&&selectedLoanProduct.MaxApplicantAge!=null&&$('birthday').value){const d=new Date($('birthday').value+'T00:00:00'),now=new Date();let age=now.getFullYear()-d.getFullYear();if(now.getMonth()<d.getMonth()||(now.getMonth()===d.getMonth()&&now.getDate()<d.getDate()))age--;if(age>Number(selectedLoanProduct.MaxApplicantAge))$('loanProductHint').textContent=`This product has a maximum applicant age of ${selectedLoanProduct.MaxApplicantAge}. Your current age is ${age}.`;}});
+$('branchPicker').addEventListener('branchselected',()=>{
+  $('loanBorrowerGroup').value='';
+  $('loanCategory').value='';
+  loadLoanProducts();
+});
+
+function collect(){const ids=[...document.querySelectorAll('#loanForm input:not([type=radio]):not([type=checkbox]):not([type=file]),#loanForm select,#loanForm textarea')].map(x=>x.id).filter(Boolean);const d={};for(const id of ids)d[id]=value(id);d.branchCode=value('branchCode');d.applicationType=value('applicationType');d.releaseMethod=document.querySelector('input[name="releaseMethod"]:checked')?.value||'CASH';d.consentAccepted=$('consentAccepted').checked;d.submissionKey=submissionKey;d.submissionMode=STAFF_MODE?'STAFF':'PUBLIC';d.applicantFullName=[d.lastName,d.firstName,d.middleName,d.nameExtension].filter(Boolean).join(' ');d.mobileNumber=d.mobileNumber||'';d.emailAddress=d.emailAddress||'';return d;}
+
+// Automatic local draft recovery. Drafts stay in this browser/device and are not uploaded.
+const DRAFT_STORAGE_KEY='alc_loan_application_draft_v1_'+(STAFF_MODE?'STAFF':'PUBLIC');
+let draftSaveTimer=null;
+let restoringDraft=false;
+function setDraftStatus(message){const el=$('draftStatus');if(el)el.textContent=message;}
+function draftControls(){
+  return [...document.querySelectorAll('#loanForm input, #loanForm select, #loanForm textarea')]
+    .filter(el=>el.type!=='file' && el.id!=='consentAccepted');
+}
+function saveDraftNow(){
+  if(restoringDraft)return;
+  try{
+    const fields={};
+    for(const el of draftControls()){
+      if(el.type==='radio'){
+        if(el.checked)fields['radio:'+el.name]=el.value;
+      }else if(el.type==='checkbox'){
+        fields[el.id]=el.checked;
+      }else if(el.id){
+        fields[el.id]=el.value;
+      }
+    }
+    document.querySelectorAll('#additionalBanks [data-bank]').forEach((el,i)=>{fields['extraBank:'+i+':'+el.dataset.bank]=el.value;});
+    const draft={version:1,savedAt:new Date().toISOString(),fields,submissionKey};
+    localStorage.setItem(DRAFT_STORAGE_KEY,JSON.stringify(draft));
+    setDraftStatus('Draft saved automatically at '+new Date(draft.savedAt).toLocaleString()+'.');
+  }catch(err){
+    setDraftStatus('Unable to save draft in this browser. Please avoid refreshing until you submit.');
+  }
+}
+function scheduleDraftSave(){
+  if(restoringDraft)return;
+  setDraftStatus('Saving your draft...');
+  clearTimeout(draftSaveTimer);
+  draftSaveTimer=setTimeout(saveDraftNow,500);
+}
+function restoreDraft(){
+  let draft;
+  try{draft=JSON.parse(localStorage.getItem(DRAFT_STORAGE_KEY)||'null');}catch{return;}
+  if(!draft||!draft.fields)return;
+  restoringDraft=true;
+  try{
+    for(const el of draftControls()){
+      if(el.type==='radio'){
+        const saved=draft.fields['radio:'+el.name];
+        if(saved!==undefined)el.checked=(el.value===saved);
+      }else if(el.type==='checkbox'){
+        if(Object.prototype.hasOwnProperty.call(draft.fields,el.id))el.checked=!!draft.fields[el.id];
+      }else if(el.id && Object.prototype.hasOwnProperty.call(draft.fields,el.id)){
+        el.value=String(draft.fields[el.id]??'');
+      }
+    }
+    // Rebuild additional ID fields saved in this browser draft.
+    const idNumbers=[...new Set(Object.keys(draft.fields).filter(k=>/^validId\d+$/.test(k)&&Number(k.replace('validId',''))>2).map(k=>Number(k.replace('validId',''))))].sort((a,b)=>a-b);
+    for(const n of idNumbers){
+      $('addIdBtn').click();
+      const row=$('additionalIds').lastElementChild;
+      const typeInput=row.querySelector('input[id^="validId"]');
+      const noInput=row.querySelector('input[id$="No"]');
+      if(typeInput)typeInput.value=draft.fields['validId'+n]||'';
+      if(noInput)noInput.value=draft.fields['validId'+n+'No']||'';
+    }
+    // Rebuild additional bank rows saved in this browser draft.
+    const bankIndexes=[...new Set(Object.keys(draft.fields).filter(k=>k.startsWith('extraBank:')).map(k=>k.split(':')[1]))].sort((a,b)=>Number(a)-Number(b));
+    for(const index of bankIndexes){
+      $('addBankBtn').click();
+      const row=$('additionalBanks').lastElementChild;
+      for(const kind of ['name','account','card','branch']){
+        const target=row.querySelector('[data-bank="'+kind+'"]');
+        if(target)target.value=draft.fields['extraBank:'+index+':'+kind]||'';
+      }
+    }
+    // Require the applicant to actively accept the authorization again.
+    $('consentAccepted').checked=false;
+    if(draft.submissionKey)submissionKey=draft.submissionKey;
+    $('age').textContent=calculateAge($('birthday').value)||'—';
+    $('spouseAge').textContent=calculateAge($('spouseBirthday').value)||'—';
+    refreshSectionProgress();
+    const savedDate=draft.savedAt?new Date(draft.savedAt).toLocaleString():'previously';
+    setDraftStatus('Your unfinished application was restored (last saved '+savedDate+'). Loan selections will be restored when branch products finish loading. Please reselect any supporting documents.');
+  }finally{restoringDraft=false;}
+  if(typeof updateSpouseEmploymentFields==='function')updateSpouseEmploymentFields();
+  if($('applicantSignature').value && typeof drawSignatureImage==='function')drawSignatureImage($('applicantSignature').value);
+}
+function clearDraft(showMessage=true){
+  clearTimeout(draftSaveTimer);
+  try{localStorage.removeItem(DRAFT_STORAGE_KEY);}catch{}
+  if(showMessage)setDraftStatus('Saved draft cleared. You can start a new application.');
+}
+
+// Calculate ages from the selected date of birth.
+function calculateAge(dateValue){
+  if(!dateValue)return '';
+  const birth=new Date(dateValue+'T00:00:00');
+  if(Number.isNaN(birth.getTime()))return '';
+  const today=new Date();
+  let age=today.getFullYear()-birth.getFullYear();
+  if(today.getMonth()<birth.getMonth() || (today.getMonth()===birth.getMonth() && today.getDate()<birth.getDate()))age--;
+  return age>=0?age:'';
+}
+function bindAge(birthdayId,ageId){
+  const birth=$(birthdayId),age=$(ageId);
+  const update=()=>{age.textContent=calculateAge(birth.value)||'—';scheduleDraftSave();};
+  birth.addEventListener('change',update);
+  birth.addEventListener('input',update);
+  update();
+}
+bindAge('birthday','age');
+bindAge('spouseBirthday','spouseAge');
+
+// Spouse employment details are unnecessary when the spouse is unemployed.
+function updateSpouseEmploymentFields(){
+  const status=String($('spouseEmploymentStatus').value||'').trim().toLowerCase();
+  const details=$('spouseEmploymentDetails');
+  const hide=status==='unemployed' || status==='not applicable';
+  details.hidden=hide;
+  if(hide){
+    // Keep existing values intact so changing the status later does not erase them.
+    details.setAttribute('aria-hidden','true');
+  }else{
+    details.removeAttribute('aria-hidden');
+  }
+}
+$('spouseEmploymentStatus').addEventListener('change',()=>{updateSpouseEmploymentFields();scheduleDraftSave();});
+updateSpouseEmploymentFields();
+
+// Add further ID records while retaining the original first and second ID fields.
+let extraIdCount=2;
+$('addIdBtn').addEventListener('click',()=>{
+  extraIdCount++;
+  const n=extraIdCount;
+  const row=document.createElement('div');
+  row.className='form-table-wrap';
+  row.style.marginTop='7px';
+  row.innerHTML=`<table class="form-table"><tbody><tr><td><input id="validId${n}" aria-label="${n}th Valid ID" placeholder="ID type"></td><td><input id="validId${n}No" aria-label="${n}th ID Number"></td><td style="width:90px"><button type="button" class="remove-row" aria-label="Remove ID">Remove</button></td></tr></tbody></table>`;
+  row.querySelector('button').addEventListener('click',()=>{row.remove();scheduleDraftSave();});
+  $('additionalIds').appendChild(row);
+  scheduleDraftSave();
+});
+
+// Add additional bank account rows. First account keeps the original API field names.
+let extraBankCount=1;
+$('addBankBtn').addEventListener('click',()=>{
+  const n=++extraBankCount;
+  const row=document.createElement('div');
+  row.className='form-table-wrap';row.style.marginTop='7px';
+  row.innerHTML=`<table class="form-table"><tbody><tr><td><input data-bank="name" aria-label="Additional Bank Name" placeholder="Bank name"></td><td><input data-bank="account" aria-label="Additional Account Number" placeholder="Account number"></td><td><input data-bank="card" aria-label="Additional Card Number" placeholder="Optional"></td><td><input data-bank="branch" aria-label="Additional Bank Branch" placeholder="Branch"></td><td style="width:90px"><button type="button" class="remove-row">Remove</button></td></tr></tbody></table>`;
+  row.querySelector('button').addEventListener('click',()=>{row.remove();scheduleDraftSave();});
+  $('additionalBanks').appendChild(row);
+  scheduleDraftSave();
+});
+
+// Optional geolocation helper: only use while physically at the applicant's residence.
+$('getLocationBtn').addEventListener('click',()=>{
+  if(!navigator.geolocation){showStatus('Location is not supported by this browser. You may paste a Google Maps link instead.','error');return;}
+  $('getLocationBtn').disabled=true;
+  $('getLocationBtn').textContent='Getting location...';
+  navigator.geolocation.getCurrentPosition(pos=>{
+    $('mapCoordinates').value=pos.coords.latitude.toFixed(6)+', '+pos.coords.longitude.toFixed(6);
+    $('getLocationBtn').disabled=false;
+    $('getLocationBtn').textContent="Use this device's current location";
+    scheduleDraftSave();
+  },err=>{
+    $('getLocationBtn').disabled=false;
+    $('getLocationBtn').textContent="Use this device's current location";
+    showStatus('Unable to get location. Please allow location access or paste a Google Maps link.','error');
+  },{enableHighAccuracy:true,timeout:12000,maximumAge:0});
+});
+
+// Signature pad supports mouse, touch, and stylus.
+const signatureCanvas=$('signatureCanvas');
+const signatureCtx=signatureCanvas.getContext('2d');
+let signatureDrawing=false,signatureHasInk=false;
+function resizeSignatureCanvas(){
+  const saved=$('applicantSignature').value;
+  const ratio=Math.max(window.devicePixelRatio||1,1);
+  const rect=signatureCanvas.getBoundingClientRect();
+  signatureCanvas.width=Math.max(1,Math.round(rect.width*ratio));
+  signatureCanvas.height=Math.max(1,Math.round(rect.height*ratio));
+  signatureCtx.setTransform(ratio,0,0,ratio,0,0);
+  signatureCtx.lineWidth=2.2;signatureCtx.lineCap='round';signatureCtx.lineJoin='round';signatureCtx.strokeStyle='#20242a';
+  if(saved)drawSignatureImage(saved);
+}
+function drawSignatureImage(data){
+  const img=new Image();
+  img.onload=()=>{const r=signatureCanvas.getBoundingClientRect();signatureCtx.clearRect(0,0,r.width,r.height);signatureCtx.drawImage(img,0,0,r.width,r.height);signatureHasInk=true;};
+  img.src=data;
+}
+function signaturePoint(e){
+  const r=signatureCanvas.getBoundingClientRect();
+  return {x:e.clientX-r.left,y:e.clientY-r.top};
+}
+signatureCanvas.addEventListener('pointerdown',e=>{
+  e.preventDefault();signatureDrawing=true;signatureCanvas.setPointerCapture(e.pointerId);
+  const p=signaturePoint(e);signatureCtx.beginPath();signatureCtx.moveTo(p.x,p.y);
+});
+signatureCanvas.addEventListener('pointermove',e=>{
+  if(!signatureDrawing)return;e.preventDefault();const p=signaturePoint(e);signatureCtx.lineTo(p.x,p.y);signatureCtx.stroke();signatureHasInk=true;
+});
+function finishSignature(){
+  if(!signatureDrawing)return;signatureDrawing=false;
+  if(signatureHasInk){
+    $('applicantSignature').value=signatureCanvas.toDataURL('image/png');
+    $('signatureStatus').textContent='Signature captured.';
+    scheduleDraftSave();
+  }
+}
+signatureCanvas.addEventListener('pointerup',finishSignature);
+signatureCanvas.addEventListener('pointercancel',finishSignature);
+$('clearSignatureBtn').addEventListener('click',()=>{
+  const r=signatureCanvas.getBoundingClientRect();signatureCtx.clearRect(0,0,r.width,r.height);
+  signatureHasInk=false;$('applicantSignature').value='';$('signatureStatus').textContent='Signature is required.';scheduleDraftSave();
+});
+window.addEventListener('resize',()=>{const saved=$('applicantSignature').value;resizeSignatureCanvas();if(saved)drawSignatureImage(saved);});
+setTimeout(resizeSignatureCanvas,0);
+
+// Include all additional bank account rows in the submitted application data.
+const originalCollect=collect;
+collect=function(){
+  const d=originalCollect();
+  d.bankAccounts=[];
+  if(value('bankName')||value('bankAccountNumber')||value('bankBranch')||value('cardNumber')){
+    d.bankAccounts.push({bankName:value('bankName'),accountNumber:value('bankAccountNumber'),bankBranch:value('bankBranch'),cardNumber:value('cardNumber')});
+  }
+  document.querySelectorAll('#additionalBanks .repeat-row').forEach(row=>{
+    const bankName=row.querySelector('[data-bank="name"]')?.value.trim()||'';
+    const accountNumber=row.querySelector('[data-bank="account"]')?.value.trim()||'';
+    const bankBranch=row.querySelector('[data-bank="branch"]')?.value.trim()||'';
+    const cardNumber=row.querySelector('[data-bank="card"]')?.value.trim()||'';
+    if(bankName||accountNumber||bankBranch||cardNumber)d.bankAccounts.push({bankName,accountNumber,bankBranch,cardNumber});
+  });
+  d.age=$('age').textContent==='—'?'':$('age').textContent;
+  d.spouseAge=$('spouseAge').textContent==='—'?'':$('spouseAge').textContent;
+  d.applicantSignature=$('applicantSignature').value;
+  return d;
+};
+
+$('loanForm').addEventListener('input',scheduleDraftSave);
+$('loanForm').addEventListener('change',scheduleDraftSave);
+window.addEventListener('beforeunload',saveDraftNow);
+$('clearDraftBtn').addEventListener('click',()=>{
+  if(!confirm('Clear the saved application draft and erase all entered information from this browser?'))return;
+  // Keep the currently selected branch; only clear the applicant's draft fields.
+  const preservedBranchCode=$('branchCode').value;
+  clearDraft();
+  $('loanForm').reset();
+  if(preservedBranchCode){
+    $('branchCode').value=preservedBranchCode;
+    syncBranchPickerFromCode();
+  }
+  // A branch-specific application link remains locked to its original branch.
+  if(branchLinkLocked&&LINK_BRANCH_CODE)applyBranchFromLink();
+  submissionKey=crypto.randomUUID();
+  $('applicationDate').value=new Date().toISOString().slice(0,10);
+  $('dateSigned').value=new Date().toISOString().slice(0,10);
+  refreshSectionProgress();
+});
+
+$('applicationType').addEventListener('change',()=>{});
+// Section shortcuts keep the complete form on one page while making long forms easier to navigate.
+const applicationSections=[...document.querySelectorAll('#loanForm > .panel')];
+const sectionNavList=$('sectionNavList');
+const sectionNames=['Loan Details','Personal Information','Credit & Expenses','Employment','Spouse Details','References','Release & Documents','Authorization'];
+const requiredSections=applicationSections.filter(section=>section.querySelector('[required]'));
+applicationSections.forEach((section,index)=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=(index+1)+'. '+(sectionNames[index]||'Section '+(index+1));
+  button.addEventListener('click',()=>{
+    applicationSections.forEach(x=>x.classList.remove('nav-current'));
+    section.classList.add('nav-current');
+    button.classList.add('active');
+    section.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  sectionNavList.appendChild(button);
+});
+function refreshSectionProgress(){
+  let completed=0;
+  applicationSections.forEach((section,index)=>{
+    const button=sectionNavList.children[index];
+    const required=[...section.querySelectorAll('[required]')].filter(el=>!el.disabled);
+    const done=required.length>0&&required.every(el=>el.type==='checkbox'?el.checked:!!String(el.value||'').trim());
+    button.classList.toggle('complete',done);
+    if(required.length&&done)completed++;
+  });
+  $('sectionProgress').textContent='Required sections completed: '+completed+' of '+requiredSections.length;
+}
+$('loanForm').addEventListener('input',refreshSectionProgress);
+$('loanForm').addEventListener('change',refreshSectionProgress);
+const sectionObserver=new IntersectionObserver(entries=>{
+  const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+  if(!visible)return;
+  const index=applicationSections.indexOf(visible.target);
+  [...sectionNavList.children].forEach((button,i)=>button.classList.toggle('active',i===index));
+},{rootMargin:'-20% 0px -65% 0px',threshold:[0,.1,.4]});
+applicationSections.forEach(section=>sectionObserver.observe(section));
+refreshSectionProgress();
+
+$('loanForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('submitBtn');btn.disabled=true;btn.textContent='Submitting...';try{if(!resolveBranchPicker())throw new Error('Please select a branch from the dropdown list.');const data=collect();if(!$('applicantSignature').value)throw new Error('Please provide the applicant signature before submitting.');if(STAFF_MODE&&!SESSION_TOKEN)throw new Error('Your GA Monitor session was not found. Please sign in first, then reopen this form.');
+const fd=new FormData();fd.append('applicationData',JSON.stringify(data));for(const f of $('documents').files)fd.append('documents',f,f.name);const endpoint=STAFF_MODE?'/api/loan-staff/submit':'/api/loan-public/submit';
+const headers=STAFF_MODE?{'Authorization':'Bearer '+SESSION_TOKEN}:{};
+const r=await fetch(endpoint,{method:'POST',headers,body:fd});const j=await r.json();if(!r.ok||!j.ok)throw new Error(j.error||'Submission failed.');clearDraft(false);$('loanForm').reset();if(branchLinkLocked&&LINK_BRANCH_CODE)applyBranchFromLink();$('age').textContent='—';$('spouseAge').textContent='—';submissionKey=crypto.randomUUID();$('applicationDate').value=new Date().toISOString().slice(0,10);showStatus((STAFF_MODE?'Staff-assisted application successfully recorded. ':'Application successfully received. ')+'Reference number: '+j.data.applicationNo+'.','success');const ref=document.createElement('div');ref.className='ref';ref.textContent=j.data.applicationNo;$('status').appendChild(ref);btn.textContent='Application Submitted';setDraftStatus('Application submitted successfully. The saved draft has been cleared.');}catch(err){showStatus(err.message,'error');btn.disabled=false;btn.textContent='Submit Loan Application';}});
+$('applicationDate').value=new Date().toISOString().slice(0,10);$('dateSigned').value=new Date().toISOString().slice(0,10);$('branchPicker')?.addEventListener('branchselected',()=>loadLoanAdvertisements($('branchCode').value));
+loadLoanAdvertisements(LINK_BRANCH_CODE);
+loadBranches();
+// Load the Philippine school directory from a companion JSON file. A matched school fills its address.
+let philippineSchools=[];
+async function loadPhilippineSchoolDirectory(){
+  const status=$('schoolDirectoryStatus');
+  try{
+    const response=await fetch('./philippine-schools.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('School directory file not found');
+    const payload=await response.json();
+    philippineSchools=Array.isArray(payload)?payload:(Array.isArray(payload.schools)?payload.schools:[]);
+    const list=$('philippineSchoolOptions');list.replaceChildren();
+    philippineSchools.forEach(school=>{if(!school||!school.name)return;const option=document.createElement('option');option.value=school.name;option.label=[school.type,school.address].filter(Boolean).join(' — ');list.appendChild(option);});
+    status.textContent=philippineSchools.length?`${philippineSchools.length.toLocaleString()} school records loaded. Select a school to fill its address.`:'School directory is ready, but it currently contains no school records. You can still enter the employer or school manually.';
+  }catch(error){status.textContent='Philippine school directory JSON was not found. You can still enter the employer or school and address manually.';}
+}
+$('employer').addEventListener('change',()=>{
+  const selected=philippineSchools.find(s=>String(s.name||'').toLowerCase()===String($('employer').value||'').trim().toLowerCase());
+  if(selected&&selected.address)$('employerAddress').value=selected.address;
+  scheduleDraftSave();
+});
+loadPhilippineSchoolDirectory();
+
+</script></body></html>
