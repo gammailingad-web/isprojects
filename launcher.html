@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#68172b">
-  <title>ISProjects | Secure Portal Gateway</title>
+  <title>GA Monitor | Secure Portal Gateway</title>
   <style>
     :root {
       color-scheme: light;
@@ -132,7 +132,7 @@
           <path d="M8 9h8M8 12h8M8 15h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
         </svg>
       </span>
-      ISProjects Gateway
+      GA Monitor Gateway
     </div>
 
     <main>
@@ -144,7 +144,7 @@
           </svg>
         </div>
         <p class="eyebrow">Secure access point</p>
-        <h1>Welcome to ISProjects</h1>
+        <h1>Welcome to GA Monitor</h1>
         <p class="intro">Connecting you to the current portal address. Please keep this page open while the connection is verified.</p>
       </header>
 
@@ -153,31 +153,31 @@
           <div class="statusicon" id="statusIcon" aria-hidden="true"><span class="spinner"></span></div>
           <div class="statuscopy">
             <p class="statuslabel" id="statusLabel">Establishing connection</p>
-            <p id="status" role="status" aria-live="polite">Connecting to the current ISProjects portal…</p>
+            <p id="status" role="status" aria-live="polite">Connecting to the current GA Monitor portal…</p>
           </div>
         </div>
         <div class="steps" aria-label="Connection process">
           <div class="step"><span class="stepnum">01</span><span>Retrieve the latest portal address</span></div>
           <div class="step"><span class="stepnum">02</span><span>Verify the secure connection</span></div>
-          <div class="step"><span class="stepnum">03</span><span>Open your requested ISProjects page</span></div>
+          <div class="step"><span class="stepnum">03</span><span>Open your requested GA Monitor page</span></div>
         </div>
         <button id="retry" type="button" onclick="openPortal()">Try connecting again</button>
       </section>
     </main>
 
-    <p class="footer"><strong>ISProjects</strong> &nbsp;·&nbsp; Portal connection service</p>
+    <p class="footer"><strong>GA Monitor</strong> &nbsp;·&nbsp; Portal connection service</p>
   </div>
 
   <script>
     // Public GitHub Raw URL containing the current portal addresses.
     const URL_FILE =
-      "https://raw.githubusercontent.com/gammailingad-web/ISProjects-URL-Manager/main/isportal-url.txt";
+      "https://raw.githubusercontent.com/gammailingad-web/GA Monitor-URL-Manager/main/isportal-url.txt";
 
     async function openPortal() {
       const status = document.getElementById("status");
       const retry = document.getElementById("retry");
       retry.style.display = "none";
-      status.textContent = "Connecting to the current ISProjects portal…";
+      status.textContent = "Connecting to the current GA Monitor portal…";
 
       try {
         // Read the public GitHub text file; no GitHub token is needed.
@@ -191,7 +191,7 @@
 
         const fileText = await response.text();
 
-        // Use ONLY line 1 (ISProjects URL). Ignore line 2 (COC Portal URL).
+        // Use ONLY line 1 (GA Monitor URL). Ignore line 2 (COC Portal URL).
         const firstLine = (fileText.split(/\r?\n/)[0] || "").trim();
         const parsed = new URL(firstLine);
 
@@ -233,7 +233,7 @@
       } catch (error) {
         status.textContent =
           "Unable to read the first line of the GitHub URL file. Check that the repository is public " +
-          "and line 1 of isportal-url.txt contains a valid ISProjects HTTPS trycloudflare.com URL.";
+          "and line 1 of isportal-url.txt contains a valid GA Monitor HTTPS trycloudflare.com URL.";
         retry.style.display = "inline-block";
         console.error("Could not read the GitHub URL file:", error);
       }
