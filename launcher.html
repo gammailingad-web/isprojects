@@ -214,7 +214,18 @@
         const requestedModule = (params.get("module") || "").trim().toLowerCase();
 
         let destination;
-        if (assignedQr) {
+        const modulePaths = {
+          "loan-application": "/loan-application",
+          "reloan-application": "/reloan-application"
+        };
+
+        if (requestedModule && modulePaths[requestedModule]) {
+          // Explicit module links open the requested loan form on the current portal.
+          // Keep the branch context when it was supplied by the originating page.
+          const target = new URL(modulePaths[requestedModule], parsed.origin);
+          if (assignedBranch) target.searchParams.set("branch", assignedBranch);
+          destination = target.toString();
+        } else if (assignedQr) {
           // Assigned Monitoring QR: preserve the type token and branch.
           const target = new URL("/assigned-monitoring.html", parsed.origin);
           target.searchParams.set("qr", assignedQr);
@@ -225,16 +236,12 @@
           const target = new URL("/car-monitoring.html", parsed.origin);
           target.searchParams.set("vehicle", vehicleId);
           destination = target.toString();
-        } else if (requestedModule === "reloan-application" || requestedModule === "reloan") {
-          // Permanent Reloan Application links are routed through this launcher.
-          const target = new URL("/reloan-application", parsed.origin);
-          if (assignedBranch) target.searchParams.set("branch", assignedBranch);
-          destination = target.toString();
         } else {
-          // Keep the original default behavior for ordinary portal access.
+          // Default and unknown module values retain the original GA Monitor landing page.
           destination = new URL("/ga-monitor", parsed.origin).toString();
         }
 
+        status.textContent = "Connection verified. Opening your requested page…";
         window.location.replace(destination);
       } catch (error) {
         status.textContent =
